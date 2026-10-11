@@ -52,6 +52,8 @@ def paths(name):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--check', action='store_true', help='verify inputs and print commands')
+    ap.add_argument('--blend-only', action='store_true',
+                    help='finish blending existing verified B3/B4 continuations')
     ap.add_argument('--wait-for-round10', action='store_true',
                     help='start sampling only after the B5 chain completes')
     ap.add_argument('--threads', type=int, default=2)
@@ -87,6 +89,17 @@ def main():
         print(name, label, ' '.join(command), flush=True)
     if args.check:
         return
+    if args.blend_only:
+        progress = json.loads((OUT / 'progress.json').read_text())
+        if set(progress.get('outputs', {})) != {'B3.fit', 'B3.a', 'B4.fit', 'B4.a'}:
+            raise ValueError('all four continuation outputs are required')
+        for name in ('B3', 'B4'):
+            for label in ('fit', 'a'):
+                key = f'{name}.{label}'
+                if digest(paths(name)[label]) != progress['outputs'][key]:
+                    raise ValueError(f'continuation output changed: {key}')
+        run_blend(progress)
+        return
     if args.wait_for_round10:
         status = SOURCE / 'experiments/B5-chain.status.json'
         while True:
@@ -109,11 +122,15 @@ def main():
         report.setdefault('outputs', {})[f'{name}.{label}'] = digest(paths(name)[label])
         (OUT / 'progress.json').write_text(json.dumps(report, indent=2) + '\n')
     (OUT / 'spec.json').write_text(json.dumps(spec, indent=2) + '\n')
-    blend = [sys.executable, str(ROOT / 'scripts/rehearsal_blend.py'),
+    run_blend(report)
+
+
+def run_blend(report):
+    blend = [sys.executable, str(SOURCE / 'scripts/rehearsal_blend.py'),
              '--spec', str(OUT / 'spec.json'), '--output', str(OUT / 'P0-core-B34'),
              '--threads', '1', '--processes', '3']
-    with (OUT / 'blend.log').open('x') as log:
-        subprocess.run(blend, check=True, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+    with (OUT / 'blend.log').open('w') as log:
+        subprocess.run(blend, check=True, cwd=SOURCE, stdout=log, stderr=subprocess.STDOUT)
     report['blend'] = str(OUT / 'P0-core-B34.json')
     (OUT / 'complete.json').write_text(json.dumps(report, indent=2) + '\n')
 

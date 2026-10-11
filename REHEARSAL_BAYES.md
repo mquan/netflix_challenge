@@ -27,6 +27,13 @@ python3 scripts/rehearsal_bayes.py --check
 /Users/quan/.cache/netflix-venv/bin/python scripts/rehearsal_bayes.py --wait-for-round10
 ```
 
-The final report is `artifacts/rehearsal-bayes/P0-core-B34.json`. Compare its
-`a_minus_b` and `c_minus_b` with `artifacts/rehearsal/P0-core.json`. This is an
-11-column calibration, not a measurement of the full current prediction bank.
+The first report is `artifacts/rehearsal-bayes/P0-core-B34.json`. It combines
+the new 161–192 sweep P2 columns with existing 17–160 sweep full-train columns.
+Its `a_minus_b` is 0.007598, close to the original core's 0.007547, but the
+different averaging windows limit that comparison. The P2 Bayesian predictions
+from the two windows differ substantially (RMSE of their difference ≈0.11).
+
+`scripts/rehearsal_bayes_match.py` continues the full-train B3/B4 checkpoints
+over sweeps 161–192 as well, then reblends. Its report will be
+`artifacts/rehearsal-bayes/P0-core-B34-matched.json`. This remains an 11-column
+calibration, not a measurement of the full current prediction bank.
