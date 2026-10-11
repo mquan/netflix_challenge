@@ -33,7 +33,19 @@ Its `a_minus_b` is 0.007598, close to the original core's 0.007547, but the
 different averaging windows limit that comparison. The P2 Bayesian predictions
 from the two windows differ substantially (RMSE of their difference ≈0.11).
 
-`scripts/rehearsal_bayes_match.py` continues the full-train B3/B4 checkpoints
-over sweeps 161–192 as well, then reblends. Its report will be
-`artifacts/rehearsal-bayes/P0-core-B34-matched.json`. This remains an 11-column
-calibration, not a measurement of the full current prediction bank.
+`scripts/rehearsal_bayes_match.py` continued the full-train B3/B4 checkpoints
+over sweeps 161–192 as well, then reblended. The completed report is
+`artifacts/rehearsal-bayes/P0-core-B34-matched.json`:
+
+| Rehearsal bank | a | b | c | a − b | c − b |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original nine-column core | 0.8834993 | 0.8759524 | 0.8757703 | 0.0075469 | −0.0001821 |
+| Core + B3/B4, matched windows | 0.8804136 | 0.8729840 | 0.8727271 | 0.0074297 | −0.0002568 |
+
+The 11-column retraining gain is 0.0001172 smaller. Applying the same Phase 0
+mapping gives an offset of about 0.00717 (a − b + c − b), versus 0.00736 for
+the original core. This is calibration evidence from an 11-column bank, not a
+measurement of the full current 79-column prediction bank. The continuation
+window has 32 posterior samples, whereas original full-train columns averaged
+144 samples; matched windows remove that asymmetry between a and b, but the
+resulting column noise can still change blend weights.
