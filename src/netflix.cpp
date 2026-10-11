@@ -1703,7 +1703,7 @@ void usage() {
          "[--samples N] [--burn-in N] [--threads N] [--seed N] [--init-std X] [--aux-init-std X] [--bag-power X] "
          "[--user-bag 0..2] [--item-bag 0..2] [--day 0..2] [--item-bin 0..2] [--session 0..2] "
          "[--drift 0..2] [--snapshot-every N] [--checkpoint-every N] [--init-model FILE] "
-         "[--check-residuals] [--profile]\n"
+         "[--check-residuals] [--profile] [--reset-probe-mean] [--fingerprint-data FILE]\n"
       << "  netflix check-implicit\n";
 }
 

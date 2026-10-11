@@ -670,15 +670,29 @@ void command(const std::vector<std::string> &args) {
   if (d.train_items.empty()) fail("empty training set");
   const auto t = build_temporal_index(d);
   const auto feats = joint_features(d, t);
-  const uint64_t fingerprint = joint_fingerprint(d);
+  const bool reset_probe_mean =
+      std::find(args.begin(), args.end(), "--reset-probe-mean") != args.end();
+  const std::string fingerprint_data = optional_value_after(args, "--fingerprint-data");
+  if (!fingerprint_data.empty() && !reset_probe_mean)
+    fail("--fingerprint-data requires --reset-probe-mean");
+  uint64_t fingerprint = joint_fingerprint(d);
+  if (!fingerprint_data.empty()) {
+    const Dataset source = load_dataset(fingerprint_data);
+    if (source.header.mean != d.header.mean || source.train_offsets != d.train_offsets ||
+        source.train_items != d.train_items || source.train_days != d.train_days ||
+        source.train_ratings != d.train_ratings || source.implicit_offsets != d.implicit_offsets ||
+        source.implicit_items != d.implicit_items || source.implicit_days != d.implicit_days)
+      fail("--fingerprint-data must differ from --data only in probe rows");
+    fingerprint = joint_fingerprint(source);
+  }
   const uint32_t threads = std::max(1U, uint_after(args, "--threads", 1));
   const uint32_t total = uint_after(args, "--samples", 128);
-  const uint32_t burn_in = uint_after(args, "--burn-in", 8);
   const uint32_t snapshot_every = uint_after(args, "--snapshot-every", 0);
   const uint32_t checkpoint_every = uint_after(args, "--checkpoint-every", 16);
   const bool check = std::find(args.begin(), args.end(), "--check-residuals") != args.end();
   const bool profile = std::find(args.begin(), args.end(), "--profile") != args.end();
   const std::string init = optional_value_after(args, "--init-model");
+  if (reset_probe_mean && init.empty()) fail("--reset-probe-mean requires --init-model");
   Model m;
   if (!init.empty()) {
     m = load(init, fingerprint);
@@ -722,6 +736,12 @@ void command(const std::vector<std::string> &args) {
     m.pred_sum.assign(d.probe.size(), 0);
     std::ostringstream state; state << init_rng; m.rng_state = state.str();
   }
+  if (reset_probe_mean) {
+    if (total <= m.sweep) fail("--reset-probe-mean requires more sweeps than the checkpoint");
+    m.pred_sum.assign(d.probe.size(), 0);
+    m.kept = 0;
+  }
+  const uint32_t burn_in = reset_probe_mean ? m.sweep : uint_after(args, "--burn-in", 8);
   if (m.pred_sum.size() != d.probe.size()) fail("bayes model probe size mismatch");
   if (m.size[kSession] != t.session_days.size() || m.size[kUser] != d.header.users)
     fail("bayes model dimensions differ from dataset");

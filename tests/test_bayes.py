@@ -129,6 +129,27 @@ class BayesTests(unittest.TestCase):
             run('bayes', '--data', p/'b.bin', '--model', p/'x.model', '--init-model', p/'a.model',
                 '--samples', 4, ok=False)
 
+    def test_rebase_probe_mean_on_matching_training_data(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p = pathlib.Path(temp)
+            dataset(p/'source.bin')
+            dataset(p/'view.bin', probe_is_train=True)
+            dataset(p/'flipped.bin', flip_probe=True)
+            run('bayes', '--data', p/'source.bin', '--model', p/'source.model',
+                '--samples', 3, '--burn-in', 1, '--factors', 3)
+            common = ('--init-model', p/'source.model', '--fingerprint-data', p/'source.bin',
+                      '--reset-probe-mean', '--samples', 5, '--threads', 1)
+            run('bayes', '--data', p/'view.bin', '--model', p/'view.model',
+                '--predictions', p/'view.f32', *common)
+            self.assertEqual(len(floats(p/'view.f32')), 120*10)
+            run('bayes', '--data', p/'flipped.bin', '--model', p/'flipped.model',
+                '--predictions', p/'flipped.f32', *common)
+            run('bayes', '--data', p/'source.bin', '--model', p/'same.model',
+                '--predictions', p/'same.f32', *common)
+            self.assertEqual((p/'flipped.f32').read_bytes(), (p/'same.f32').read_bytes())
+            run('bayes', '--data', p/'view.bin', '--model', p/'bad.model',
+                '--init-model', p/'source.model', '--samples', 5, ok=False)
+
     def test_resume_and_snapshots(self):
         with tempfile.TemporaryDirectory() as temp:
             p = pathlib.Path(temp); dataset(p/'d.bin')
