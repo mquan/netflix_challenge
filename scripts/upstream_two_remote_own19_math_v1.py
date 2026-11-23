@@ -1,7 +1,6 @@
 """Original known-only simplex and ridge objectives with nineteen matched families."""
 
 import numpy as np
-from scipy.optimize import minimize
 
 
 FAMILIES = 19
@@ -88,14 +87,8 @@ def polish(gram, rhs, starting, guard):
 def fit(columns, labels, guard):
     gram, rhs, raw, target = statistics(columns, labels, guard)
     initial = np.full(FAMILIES, 1. / FAMILIES)
-    result = minimize(lambda w: float(w @ gram @ w - 2 * rhs @ w), initial,
-                      jac=lambda w: 2 * (gram @ w - rhs), bounds=[(0., 1.)] * FAMILIES,
-                      constraints=[dict(type='eq', fun=lambda w: float(w.sum() - 1.),
-                                        jac=lambda w: np.ones(FAMILIES))],
-                      method='SLSQP', options=dict(ftol=1e-17, maxiter=1000))
-    if not result.success or result.x.min() < -1e-12 or abs(result.x.sum() - 1.) > 1e-10:
-        raise ValueError('Complete original known-only simplex convergence required')
-    simplex, solver = polish(gram, rhs, result.x, guard)
+    simplex, solver = polish(gram, rhs, initial, guard)
+    solver['method'] = 'feasible_active_face_KKT'
     penalty = np.diag([RIDGE_LAMBDA] * FAMILIES + [0.])
     ridge = np.linalg.solve(raw + penalty, target)
     guard()
