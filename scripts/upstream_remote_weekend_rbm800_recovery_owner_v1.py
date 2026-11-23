@@ -22,6 +22,11 @@ QUEUE, REPORT, ARTIFACTS = recovery.QUEUE, recovery.REPORT, recovery.ARTIFACTS
 BASELINE = recovery.OLD_QUEUE / 'first-scientific-baseline.json'
 LANE = runtime.ROOT / 'experiments/full-upstream-reproduction/runner.lock'
 PROGRAM = Path(__file__).resolve()
+LOCAL_PRIORITY = (
+    runtime.ROOT / 'experiments/upstream-rbm400-bag-execution-reference-v4',
+    runtime.ROOT / 'experiments/upstream-rbm400-own17-execution-reference-v4',
+)
+LOCAL_SUCCESS = 'all_original_scientific_children_terminal_after_independent_verification'
 PHASE_RESULT = {
     'transport': 'transport-verification.json',
     'independent_admission': 'independent-verification.json',
@@ -38,7 +43,8 @@ def declaration():
     _, spec, _, bindings = recovery.prepare_context()
     runtime.ops.merge_bindings(bindings, original_queue.prerequisite())
     bind(bindings, PROGRAM, Path(supervision.__file__),
-         Path(supervision.family.__file__), Path(resources.__file__), Path(resources.native.__file__))
+         Path(supervision.family.__file__), Path(resources.__file__), Path(resources.native.__file__),
+         *(path / 'monitor.json' for path in LOCAL_PRIORITY))
     return dict(job=recovery.JOB, revision=recovery.REVISION,
                 phases=list(runtime.PHASES), source_sha256=bindings,
                 baseline_sha256=recovery.TERMINAL_RECEIPTS[BASELINE],
@@ -119,6 +125,31 @@ def wait_headroom(limits, phase, child=None):
         status(state, phase=phase, stable_samples=good, **observed)
         if good < 3:
             time.sleep(10)
+
+
+def local_priority_owner():
+    """Give the existing bag and own17 chain first use of the original lane."""
+    for path in LOCAL_PRIORITY:
+        owner = runtime.read(path / 'monitor.json')
+        release = path / 'owner-release.json'
+        if release.exists() and runtime.read(release)['state'] == LOCAL_SUCCESS:
+            continue
+        if runtime.identity.same_owner(owner, runtime.identity.process(owner['pid'])):
+            return owner
+        # If a stage ended without success, its dependents may wait
+        # indefinitely. The lane lock still protects any preserved worker.
+        break
+    return None
+
+
+def await_local_priority(limits):
+    while True:
+        limits.check()
+        owner = local_priority_owner()
+        if owner is None:
+            return
+        status('waiting_preexisting_local_bag_and_own17_priority', ahead_pid=owner['pid'])
+        time.sleep(10)
 
 
 def watch(lane_fd):
@@ -265,6 +296,7 @@ def start():
             if watchdog['pid'] != watch_process.pid:
                 raise RuntimeError('Exact watchdog registration required')
             limits = Limits(plan, owner, watchdog)
+            await_local_priority(limits)
             while True:
                 limits.check()
                 try:

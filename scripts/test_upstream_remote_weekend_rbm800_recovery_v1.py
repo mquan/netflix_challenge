@@ -51,6 +51,27 @@ class RecoveryTests(unittest.TestCase):
         measure.assert_called_with(limits, child['pid'], admission=True)
         self.assertEqual(sleep.call_args_list, [call(10)] * 4)
 
+    def test_queued_recovery_yields_to_existing_scoring_chain(self):
+        with tempfile.TemporaryDirectory() as directory:
+            from json import dumps
+            root = Path(directory)
+            bag, own17 = root / 'bag', root / 'own17'
+            existing = [dict(pid=i, started='fixture', command=str(i)) for i in (11, 17)]
+            for folder, process in zip((bag, own17), existing):
+                folder.mkdir()
+                (folder / 'monitor.json').write_text(dumps(process))
+            with patch.object(owner, 'LOCAL_PRIORITY', (bag, own17)), \
+                 patch.object(owner.runtime.identity, 'process', side_effect={p['pid']: p for p in existing}.get):
+                self.assertEqual(owner.local_priority_owner(), existing[0])
+                (bag / 'owner-release.json').write_text(dumps(dict(state=owner.LOCAL_SUCCESS)))
+                self.assertEqual(owner.local_priority_owner(), existing[1])
+                (own17 / 'owner-release.json').write_text(dumps(dict(state=owner.LOCAL_SUCCESS)))
+                self.assertIsNone(owner.local_priority_owner())
+            (bag / 'owner-release.json').write_text(dumps(dict(state='terminal_failure')))
+            with patch.object(owner, 'LOCAL_PRIORITY', (bag, own17)), \
+                 patch.object(owner.runtime.identity, 'process', return_value=None):
+                self.assertIsNone(owner.local_priority_owner())
+
     def test_disk_reserve_uses_only_distinct_existing_materialized_files(self):
         plan = {'output_reserve_bytes': 128 * 2**20}
         with tempfile.TemporaryDirectory() as directory:
