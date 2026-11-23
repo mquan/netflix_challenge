@@ -118,11 +118,12 @@ def pairs(proof, spec, revision, artifact_root):
             query: str((artifact_root / 'native/preds_3' / (column + '.' + suffix + '.npy')).relative_to(ROOT))
             for query, suffix in (('probex', 'probe_3'), ('qual', 'qual'))
         }
+        compact = str((artifact_root / (column + '.npz')).relative_to(ROOT))
         digests = proof['clipped_pair_sha256'][column]
         if (set(digests) != set(paths) or any(not inputs.digest_ok(value) for value in digests.values())
-                or any(path not in proof['source_sha256'] for path in paths.values())):
+                or any(path not in proof['source_sha256'] for path in (*paths.values(), compact))):
             raise ValueError('Both immutable full query files and clipped hashes required for every pair')
-        rows.append(dict(id='weekend:' + column, paired_files=paths, known_row_map=ROW_MAP,
+        rows.append(dict(id='weekend:' + column, paired_files=paths, compact_pair=compact, known_row_map=ROW_MAP,
                          clipped_pair_sha256=digests))
     return rows
 

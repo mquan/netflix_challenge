@@ -14,6 +14,8 @@ class PairAdmissionTests(unittest.TestCase):
             str((root / 'native/preds_3' / (column + suffix)).relative_to(sources.ROOT)): 'c' * 64
             for column in columns for suffix in ('.probe_3.npy', '.qual.npy')
         }
+        hashes.update({str((root / (column + '.npz')).relative_to(sources.ROOT)): 'd' * 64
+                       for column in columns})
         proof = dict(state=sources.PROOF_STATE, job=job, remote_commit=sources.TX_REVISION,
                      all_pairs=columns[:], rows=dict(sources.ROWS), qualifying_labels_read=False,
                      numerical_public_features_read=False, score_claimed=False,
