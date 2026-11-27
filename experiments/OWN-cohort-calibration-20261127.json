@@ -1,0 +1,42 @@
+{
+  "model": "Own-trained cohort calibration",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8564169222184035
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8575021476890231
+    }
+  },
+  "development": {
+    "pooled": 0.8537435593661019,
+    "folds": [
+      0.8526649878092921,
+      0.8512326830115781,
+      0.8541335721179935,
+      0.8563553715208879,
+      0.8543308077596722
+    ]
+  },
+  "protocol": {
+    "design": "Estimate differences between donor mean observed star residuals and target mean ensemble-minus-anchor forecasts. Use 50% joint factors, 30% history networks, 20% native RBM as the same unupdated anchor for both roles.",
+    "order": [
+      "anchor score x activity (ridge 1200)",
+      "calendar quarter x movie popularity (ridge 1200)",
+      "individual movie (ridge 800)"
+    ],
+    "gate": "One fixed half dose, cap 0.05 stars. Lower pooled RMSE and four better user folds. Original Probe donors always exclude target user's fold. Target group means use only unlabeled forecasts within the target fold."
+  },
+  "parent_sha256": "3a2a078cf1b29e30e7f02a255aa51b0d86e0d7082638304108db1250ae31b9f3",
+  "selected_sha256": "4f2649233605214fc7b8a9f4db5134fc6f0d0825377450877494440098c17dbb",
+  "qualifying_vector": "artifacts/own-cohort-calibration-20261127/selected.f32",
+  "known_vector": "artifacts/own-cohort-calibration-20261127/known-selected.npy",
+  "known_sha256": "408fe74c1e1efd3fb26a93b280c5feb6a22225d693b2aaff3d32989e67362961",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "independent_scores_recomputed": true,
+  "recipe_sha256": "fbdb1a35dc684eecfae48b8b380fd42935e0a316d21faccaff83be47369799cb",
+  "verifier_sha256": "4fa27d6dff72c965a732eed1537e480fac07ae5071f1df6a60d7afec7966f851"
+}

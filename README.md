@@ -27,10 +27,15 @@ predictions from models we trained on the Netflix ratings.
 | Own17x + CF96 starting point | 0.85956670 | 0.86059917 |
 | Prespecified primary, including the 202-forecast neural stack | 0.85716467 | 0.85824108 |
 | Prespecified comparison, omitting that stack | 0.85647508 | 0.85755131 |
-| Exploratory blend using forecast contrasts with similar variance on ProbeX and qualifying | **0.85644155** | **0.85752135** |
+| Exploratory blend using forecast contrasts with similar variance on ProbeX and qualifying | 0.85644155 | 0.85752135 |
+| Cohort calibration using original Probe ratings and local forecasts | **0.85641692** | **0.85750215** |
 
-The exploratory blend clears source0 and is **0.00027135 above target on
-source1**. The primary and its comparison used pooled ProbeX RMSE and five
+The cohort calibration clears source0 and is **0.00025215 above target on
+source1**. It estimates group corrections from original Probe ratings and
+unlabeled target forecasts, excluding the target user's fold from the labeled
+donors. A separate implementation reproduced all 2,817,131 predictions. [Calibration receipt](experiments/OWN-cohort-calibration-20261127.json)
+
+The stable-subspace blend was the parent of this experiment. The primary and its comparison used pooled ProbeX RMSE and five
 user folds to admit new forecasts before scoring frozen qualifying predictions.
 Every ProbeX target had at most one visible original Probe rating from the
 same user. About 80% of qualifying targets had two or more, which limits how
