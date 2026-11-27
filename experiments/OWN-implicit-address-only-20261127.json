@@ -1,0 +1,54 @@
+{
+  "model": "Implicit contribution from neighbors with no observed training rating",
+  "parent_sha256": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588",
+  "control": {
+    "pooled": 0.8533594182193697,
+    "folds": [
+      0.8522406287664428,
+      0.8508248254185081,
+      0.8538619938594667,
+      0.8559281690871328,
+      0.8539421326935757
+    ]
+  },
+  "development": {
+    "pooled": 0.8533389065878023,
+    "folds": [
+      0.8522187605300015,
+      0.8507880335441932,
+      0.8538253873521519,
+      0.8559248373874763,
+      0.8539379593365692
+    ]
+  },
+  "weights": [
+    0.1446301567101717,
+    0.06422766312886521,
+    -0.0600316377177691,
+    0.009449201799196649
+  ],
+  "accepted": true,
+  "native_effect_check_max": 6.258487701416016e-07,
+  "native_effect_check_rows": 4225526,
+  "development_nonzero": 686326,
+  "qualifying_nonzero": 1691590,
+  "qualifying_hashes": {
+    "selected": "4bde6d47e1a17ea55d2394c154259c03883e43bbd507f723f82061edc165d520"
+  },
+  "selected_sha256": "4bde6d47e1a17ea55d2394c154259c03883e43bbd507f723f82061edc165d520",
+  "qualifying_vector": "artifacts/own-implicit-address-only-20261127/selected.f32",
+  "known_vector": "artifacts/own-implicit-address-only-20261127/known-selected.npy",
+  "known_sha256": "24ad1ccd44db257e5ea3f3ee3e32058d56305dab6ee427914baf38f165a2e838",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.856166964836374
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572694475893936
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

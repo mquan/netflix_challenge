@@ -1,0 +1,54 @@
+{
+  "model": "Implicit contribution from neighbors with an observed training rating on the query day",
+  "parent_sha256": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588",
+  "control": {
+    "pooled": 0.8533594182193697,
+    "folds": [
+      0.8522406287664428,
+      0.8508248254185081,
+      0.8538619938594667,
+      0.8559281690871328,
+      0.8539421326935757
+    ]
+  },
+  "development": {
+    "pooled": 0.8533572209745828,
+    "folds": [
+      0.8522386407468729,
+      0.8508182074297421,
+      0.8538542645242844,
+      0.855934930907361,
+      0.8539406375192355
+    ]
+  },
+  "weights": [
+    0.05029902915173045,
+    0.032588475766822354,
+    -0.0012711074059737876,
+    0.035678304332349066
+  ],
+  "accepted": true,
+  "native_effect_check_max": 6.258487701416016e-07,
+  "native_effect_check_rows": 4225526,
+  "development_nonzero": 368758,
+  "qualifying_nonzero": 737642,
+  "qualifying_hashes": {
+    "selected": "48b1e1de0e26b31b18280d9764eb35a621a46f1eaf6c8c1176e185f6d2ef5530"
+  },
+  "selected_sha256": "48b1e1de0e26b31b18280d9764eb35a621a46f1eaf6c8c1176e185f6d2ef5530",
+  "qualifying_vector": "artifacts/own-implicit-same-day-20261127/selected.f32",
+  "known_vector": "artifacts/own-implicit-same-day-20261127/known-selected.npy",
+  "known_sha256": "403bc2bab7f6cb450b27f957e339400222f0d2316d22304b381f8a076b6c3bd2",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561540607603498
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572597777097904
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

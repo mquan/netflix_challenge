@@ -15,7 +15,7 @@ PARENT = Path('experiments/OWN-neighbor-omit-implicit-20261127.json')
 RESULT = Path('experiments/OWN-implicit-neighbor-support-20261127.json')
 
 
-def main():
+def main(split=False):
     ROOT.mkdir(exist_ok=True)
     parent = stable.read(PARENT)
     static = joint.read_float(continuation.OUT/'combined.f32',parent['reference_sha256'])
@@ -44,7 +44,11 @@ def main():
     libpath = ROOT/'support.dylib'
     subprocess.run(['c++','-O3','-std=c++17','-shared','-fPIC','scripts/own_implicit_neighbor_support.cpp','-o',str(libpath)],check=True)
     func = ctypes.CDLL(str(libpath.resolve())).neighbor_support
-    arrays = [data['implicit_offsets'],data['implicit_items'],offsets,rows,items,adj,similarity,weights,direct,counts]
+    address_only = np.empty_like(direct)
+    same_day = np.empty_like(direct)
+    query_day = np.r_[data['probe']['day'],queries['day']]
+    arrays = [data['implicit_offsets'],data['implicit_items'],offsets,rows,items,adj,similarity,weights,direct,counts,
+              data['train_offsets'],data['train_items'],data['train_days'],query_day,address_only,same_day]
     assert all(a.flags.c_contiguous for a in arrays)
     func.argtypes = [ctypes.c_int]*2+[ctypes.c_void_p]*len(arrays)
     func.restype = None
@@ -59,6 +63,22 @@ def main():
         coverage = np.tanh(np.log1p(counts[index].astype(float))-2.)
         return np.column_stack((np.ones(len(coverage)),coverage,coverage**2))
     assert ne.sha(parent['known_vector'])==parent['known_sha256']
+    if split:
+        arms = [('address-only',address_only,'Implicit contribution from neighbors with no observed training rating'),
+                ('same-day',same_day,'Implicit contribution from neighbors with an observed training rating on the query day')]
+        for name,signal,description in arms:
+            output = Path(f'artifacts/own-implicit-{name}-20261127')
+            result = Path(f'experiments/OWN-implicit-{name}-20261127.json')
+            held,ctrl,score,w,ok = screen(parent,np.load(parent['known_vector']),signal[ix].astype(float))
+            rec = dict(model=description,parent_sha256=parent['selected_sha256'],control=ctrl,development=score,
+                       weights=w.tolist(),accepted=bool(ok),native_effect_check_max=largest,native_effect_check_rows=len(effect),
+                       development_nonzero=int(np.count_nonzero(signal[ix])),qualifying_nonzero=int(np.count_nonzero(signal[n:])))
+            if ok:
+                q=joint.read_float(parent['qualifying_vector'],parent['selected_sha256']).astype(float)
+                freeze(output,rec,held,q,signal[n:].astype(float),w)
+            save(result,rec)
+            print(name,ok,score,rec.get('qualifying'),flush=True)
+        return
     held,ctrl,score,w,ok = screen(parent,np.load(parent['known_vector']),effect[ix],design)
     rec = dict(model=__doc__,parent_sha256=parent['selected_sha256'],weights=w.tolist(),control=ctrl,development=score,
                accepted=bool(ok),native_effect_check_max=largest,native_effect_check_rows=len(effect))
@@ -70,4 +90,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--split', action='store_true')
+    main(parser.parse_args().split)
