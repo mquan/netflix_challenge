@@ -1,0 +1,56 @@
+{
+  "model": "Mean rank-256 minus mean rank-128 forecast by user and movie rating support",
+  "parent_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "signals": {
+    "J3-joint128-reg005": "734ab73bfc65e63ee173c202d16adc8b808a69a9573dc6feddebac314dbe7f42",
+    "J2-joint128-reg02": "b078cc3df02a797045e179b9fddf8d149e5d7a9daff2536292bf3ac503bda2a8",
+    "J5-joint256-reg01": "49d77cd5093f8687f7cc38a0da7b31438c6ec75ea31503ca0680558e96fd96a5",
+    "K1-joint256-reg02-d97-mt": "aad0a37bb84d39b926828242144fbd60c9e3e6fc7f270cc694720441027df820"
+  },
+  "control": {
+    "pooled": 0.8533707555141048,
+    "folds": [
+      0.8522515507375726,
+      0.8508460249409586,
+      0.8538683842394786,
+      0.8559316164607668,
+      0.8539568760790612
+    ]
+  },
+  "development": {
+    "pooled": 0.8533675570889497,
+    "folds": [
+      0.8522503178794186,
+      0.8508305960011485,
+      0.8538682378236794,
+      0.8559397184682169,
+      0.8539495382777451
+    ]
+  },
+  "weights": [
+    0.012074300950819334,
+    0.04827164926448583,
+    0.01722761494213218,
+    0.019637705562999295
+  ],
+  "accepted": true,
+  "qualifying_hashes": {
+    "selected": "d9295f4e0c92073d60b16afb7d8bbe16915eebc0ccd157d7ff6852196b622803"
+  },
+  "selected_sha256": "d9295f4e0c92073d60b16afb7d8bbe16915eebc0ccd157d7ff6852196b622803",
+  "qualifying_vector": "artifacts/own-factor-rank-average-20261127/selected.f32",
+  "known_vector": "artifacts/own-factor-rank-average-20261127/known-selected.npy",
+  "known_sha256": "623dadf8d343cdaafac61d783ebbbf1cf878e830f3d50170ab7ca3ad140f71d9",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561756331724968
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572776571580352
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

@@ -1,0 +1,36 @@
+{
+  "model": "Gate the rank-128 regularization correction by disagreement within and across ranks.",
+  "parent_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "signals": {
+    "J3-joint128-reg005": "734ab73bfc65e63ee173c202d16adc8b808a69a9573dc6feddebac314dbe7f42",
+    "J2-joint128-reg02": "b078cc3df02a797045e179b9fddf8d149e5d7a9daff2536292bf3ac503bda2a8",
+    "J5-joint256-reg01": "49d77cd5093f8687f7cc38a0da7b31438c6ec75ea31503ca0680558e96fd96a5",
+    "K1-joint256-reg02-d97-mt": "aad0a37bb84d39b926828242144fbd60c9e3e6fc7f270cc694720441027df820"
+  },
+  "control": {
+    "pooled": 0.8533707555141048,
+    "folds": [
+      0.8522515507375726,
+      0.8508460249409586,
+      0.8538683842394786,
+      0.8559316164607668,
+      0.8539568760790612
+    ]
+  },
+  "development": {
+    "pooled": 0.8533726457039738,
+    "folds": [
+      0.8522515415289541,
+      0.8508508777590982,
+      0.8538673022651142,
+      0.8559355006326059,
+      0.8539586656247028
+    ]
+  },
+  "weights": [
+    0.02519928543692019,
+    -0.03920247906252497,
+    0.0073478833029921135
+  ],
+  "accepted": false
+}
