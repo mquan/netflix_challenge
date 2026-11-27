@@ -1,0 +1,91 @@
+{
+  "selected": "candidate",
+  "candidate": {
+    "pooled": 0.8535088310007857,
+    "folds": [
+      0.8523604103860603,
+      0.8510211159653307,
+      0.8540031836549801,
+      0.8561125654196868,
+      0.8540475616733478
+    ]
+  },
+  "control": {
+    "pooled": 0.8535162558095323,
+    "folds": [
+      0.8523928328166205,
+      0.8510295835209557,
+      0.8540068106095774,
+      0.85607960389712,
+      0.8540731702012712
+    ]
+  },
+  "weight": 0.0291663473512197,
+  "arms": [
+    {
+      "arm": "same-day",
+      "own_trained": true,
+      "selected": "control",
+      "weight": 0.0,
+      "raw_probex_rmse": 0.8934611141137212,
+      "control": {
+        "pooled": 0.8538197205067323,
+        "folds": [
+          0.8527074831715631,
+          0.8512800238163005,
+          0.85417511181372,
+          0.856519391465255,
+          0.854415681751888
+        ]
+      },
+      "candidate": {
+        "pooled": 0.8538231468790848,
+        "folds": [
+          0.852713731327048,
+          0.8512800238163005,
+          0.85417511181372,
+          0.856519391465255,
+          0.8544265348316178
+        ]
+      },
+      "parent_sha256": "3a2a078cf1b29e30e7f02a255aa51b0d86e0d7082638304108db1250ae31b9f3",
+      "probex_sha256": "7bee709122e3212cd2b498d38494bbed9a9451e1a8a107c91db8b3fe03f2fe85",
+      "qualifying_hashes": {}
+    },
+    {
+      "arm": "ordinal-same-day",
+      "own_trained": true,
+      "selected": "control",
+      "weight": 0.005026609533502266,
+      "raw_probex_rmse": 0.8952867949679533,
+      "control": {
+        "pooled": 0.8538197205067323,
+        "folds": [
+          0.8527074831715631,
+          0.8512800238163005,
+          0.85417511181372,
+          0.856519391465255,
+          0.854415681751888
+        ]
+      },
+      "candidate": {
+        "pooled": 0.8538309766831823,
+        "folds": [
+          0.8527165835144852,
+          0.851283879237908,
+          0.8541874241361673,
+          0.856519391465255,
+          0.8544467291768713
+        ]
+      },
+      "parent_sha256": "3a2a078cf1b29e30e7f02a255aa51b0d86e0d7082638304108db1250ae31b9f3",
+      "probex_sha256": "45ad618e2f3e3618e89f834103186e2c43547a87f93c94ab5388e20cb2a704b6",
+      "qualifying_hashes": {}
+    }
+  ],
+  "parent_sha256": "fe7e09524918e7a79e87c06d262476212b8eb5ca1e16a6aaf906f4b5d2478bab",
+  "qualifying_hashes": {},
+  "protocol": {
+    "rule": "Add ordinal session forecast minus squared-error session forecast. Fit one weight between -0.5 and 0.5 with ridge 150 and cross-fit by user. Both arms use 48 epochs and the same query addresses. Require lower pooled RMSE and at least four improving user folds."
+  }
+}

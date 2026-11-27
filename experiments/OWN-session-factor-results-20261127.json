@@ -1,0 +1,74 @@
+{
+  "same-day": {
+    "arm": "same-day",
+    "own_trained": true,
+    "selected": "control",
+    "weight": 0.0,
+    "raw_probex_rmse": 0.8934611141137212,
+    "control": {
+      "pooled": 0.8538197205067323,
+      "folds": [
+        0.8527074831715631,
+        0.8512800238163005,
+        0.85417511181372,
+        0.856519391465255,
+        0.854415681751888
+      ]
+    },
+    "candidate": {
+      "pooled": 0.8538231468790848,
+      "folds": [
+        0.852713731327048,
+        0.8512800238163005,
+        0.85417511181372,
+        0.856519391465255,
+        0.8544265348316178
+      ]
+    },
+    "parent_sha256": "3a2a078cf1b29e30e7f02a255aa51b0d86e0d7082638304108db1250ae31b9f3",
+    "probex_sha256": "7bee709122e3212cd2b498d38494bbed9a9451e1a8a107c91db8b3fe03f2fe85",
+    "qualifying_hashes": {}
+  },
+  "ordinal-same-day": {
+    "arm": "ordinal-same-day",
+    "own_trained": true,
+    "selected": "control",
+    "weight": 0.005026609533502266,
+    "raw_probex_rmse": 0.8952867949679533,
+    "control": {
+      "pooled": 0.8538197205067323,
+      "folds": [
+        0.8527074831715631,
+        0.8512800238163005,
+        0.85417511181372,
+        0.856519391465255,
+        0.854415681751888
+      ]
+    },
+    "candidate": {
+      "pooled": 0.8538309766831823,
+      "folds": [
+        0.8527165835144852,
+        0.851283879237908,
+        0.8541874241361673,
+        0.856519391465255,
+        0.8544467291768713
+      ]
+    },
+    "parent_sha256": "3a2a078cf1b29e30e7f02a255aa51b0d86e0d7082638304108db1250ae31b9f3",
+    "probex_sha256": "45ad618e2f3e3618e89f834103186e2c43547a87f93c94ab5388e20cb2a704b6",
+    "qualifying_hashes": {}
+  },
+  "protocol": {
+    "arms": [
+      "same-day",
+      "ordinal-same-day"
+    ],
+    "rank": 64,
+    "epochs": 48,
+    "input": "Only local trainx or fulltrain stars. Query IDs and dates contribute implicit movie-set membership.",
+    "parent": "3a2a078cf1b29e30e7f02a255aa51b0d86e0d7082638304108db1250ae31b9f3",
+    "gate": "Single positive weight fitted on development users, pooled gain and four of five improved user folds. Fulltrain refit and independent audit for each admitted arm.",
+    "source_sha256": "64d52338d0bc42f64f3e2042db5f8f87274e86b89a7a26641a1d1c14c0e2674e"
+  }
+}
