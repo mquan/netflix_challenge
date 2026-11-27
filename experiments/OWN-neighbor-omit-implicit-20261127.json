@@ -1,0 +1,69 @@
+{
+  "model": "Reweight the isolated implicit neighborhood contribution from integrated epoch 32",
+  "command": [
+    "build/netflix",
+    "eval-integrated",
+    "--data",
+    "data/processed/netflix.bin",
+    "--model",
+    "artifacts/own-neighbor-omit-implicit-20261127/model.bin",
+    "--graph",
+    "artifacts/neighbors64.bin",
+    "--append-unlabeled-queries",
+    "artifacts/own-joint-cohort-source-20261126/zero-queries.bin",
+    "--predictions",
+    "artifacts/own-neighbor-omit-implicit-20261127/combined.f32"
+  ],
+  "parent_sha256": "2a59d464b98b6c7b259f3f1f44a9a7572c0d77b789085e123361593a7c77f743",
+  "checkpoint_sha256": "99afcbb202e702fc0901c075d852b8e04a8d490d547a13a43b8d4da3acda9a61",
+  "static_neighbors_sha256": "ccf81bfa29d3be643948e11658047ab537059b0336bbd9caefd0999e079800a7",
+  "source_sha256": "0c18c78a4c47c641e7e721c21a9c267ef4605173d4b2b26c9a86b2cb83c8b934",
+  "reference_sha256": "33d41b34633df71e24723b5bdc1d61eaa935163a7a15c03a1d44221e0550adcb",
+  "control": {
+    "pooled": 0.8533653959272369,
+    "folds": [
+      0.8522424180173863,
+      0.8508406421558241,
+      0.8538617565144577,
+      0.8559332892334793,
+      0.8539495265174604
+    ]
+  },
+  "development": {
+    "pooled": 0.8533594182193697,
+    "folds": [
+      0.8522406287664428,
+      0.8508248254185081,
+      0.8538619938594667,
+      0.8559281690871328,
+      0.8539421326935757
+    ]
+  },
+  "weights": [
+    -0.037000521178955206,
+    0.016710286868224167,
+    0.043545852561781145,
+    -0.039669819011799015
+  ],
+  "accepted": true,
+  "modified_neighbors_sha256": "cd84ae0020313a0bdf6d98a4e8c1dab3cdbcc97e0de527b36024571506ded89d",
+  "qualifying_hashes": {
+    "selected": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588"
+  },
+  "selected_sha256": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588",
+  "qualifying_vector": "artifacts/own-neighbor-omit-implicit-20261127/selected.f32",
+  "known_vector": "artifacts/own-neighbor-omit-implicit-20261127/known-selected.npy",
+  "known_sha256": "57f72e847f7082c7ced58defb78f12ad10e535acd476e68784abe6fa62dd285d",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561575008410504
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572618883748392
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

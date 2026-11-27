@@ -56,9 +56,10 @@ predictions from models we trained on the Netflix ratings.
 | Epoch-23 ensemble with activity-weighted K1 user-neighborhood correction | 0.85618063 | 0.85729052 |
 | K1 ensemble with matched J6 and J7 frequency-factor correction | 0.85617920 | 0.85728793 |
 | Frequency-factor ensemble with activity-weighted J3 minus J2 | 0.85617210 | 0.85727759 |
-| Regularization ensemble with rank-64 epoch-32 minus epoch-23 correction | **0.85617022** | **0.85727367** |
+| Regularization ensemble with rank-64 epoch-32 minus epoch-23 correction | 0.85617022 | 0.85727367 |
+| Epoch-32 ensemble with activity-weighted implicit neighborhood | **0.85615750** | **0.85726189** |
 
-The lowest verified worst-group RMSE is **0.85727367**, leaving **0.00002367** on source1. The ensemble weights the change from epoch 23 to epoch 32 of the locally trained rank-64 integrated model by user and movie rating counts. All 2,817,131 frozen predictions were reconstructed. [Epoch-32 continuation receipt](experiments/OWN-regularization-continuation-20261127.json)
+The lowest verified worst-group RMSE is **0.85726189**, leaving **0.00001189** on source1. The ensemble isolates the contribution of movies a viewer rated, independent of the stars they gave, and weights it by user and movie rating counts. All 2,817,131 frozen predictions were reconstructed. [Implicit-neighborhood receipt](experiments/OWN-neighbor-omit-implicit-20261127.json)
 
 Its parent uses a cosine similarity kernel on 16 movie coordinates. A separate correction for the direction of time achieves 0.85622689 on source0. [Cosine similarity receipt](experiments/OWN-cosine-affinity-20261127.json) · [Directional timing receipt](experiments/OWN-directional-neighbors-20261127.json)
 

@@ -1,0 +1,51 @@
+{
+  "model": "Test a 180-day half-life for the learned rank-64 neighborhood at inference.",
+  "half_life_days": 180,
+  "command": [
+    "build/netflix",
+    "eval-integrated",
+    "--data",
+    "data/processed/netflix.bin",
+    "--model",
+    "artifacts/own-fixed-neighbor-decay-20261127/model.bin",
+    "--graph",
+    "artifacts/neighbors64.bin",
+    "--append-unlabeled-queries",
+    "artifacts/own-joint-cohort-source-20261126/zero-queries.bin",
+    "--predictions",
+    "artifacts/own-fixed-neighbor-decay-20261127/combined.f32"
+  ],
+  "parent_sha256": "2a59d464b98b6c7b259f3f1f44a9a7572c0d77b789085e123361593a7c77f743",
+  "checkpoint_sha256": "99afcbb202e702fc0901c075d852b8e04a8d490d547a13a43b8d4da3acda9a61",
+  "static_neighbors_sha256": "ccf81bfa29d3be643948e11658047ab537059b0336bbd9caefd0999e079800a7",
+  "temporal_neighbors_sha256": "e2cca1f17af8801306c700044b2ea25e2305e5ae801d226caca539948bc8aecb",
+  "source_sha256": "e9ab6918f7cea2cc6d2e74f793e045fdb05925f15b0e51902e4d9659d5861e2a",
+  "reference_sha256": "33d41b34633df71e24723b5bdc1d61eaa935163a7a15c03a1d44221e0550adcb",
+  "control": {
+    "pooled": 0.8533653959272369,
+    "folds": [
+      0.8522424180173863,
+      0.8508406421558241,
+      0.8538617565144577,
+      0.8559332892334793,
+      0.8539495265174604
+    ]
+  },
+  "development": {
+    "pooled": 0.85336595287251,
+    "folds": [
+      0.8522625027803976,
+      0.8508356409969731,
+      0.8538590264106766,
+      0.8559233857912917,
+      0.8539498014988982
+    ]
+  },
+  "weights": [
+    -0.0002796864733687827,
+    -0.02342276494175183,
+    0.021049026047723584,
+    -0.015568379137207381
+  ],
+  "accepted": false
+}
