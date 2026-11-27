@@ -1,0 +1,34 @@
+{
+  "model": "Date-local user rating thresholds",
+  "development": {
+    "pooled": 0.8534482722590406,
+    "folds": [
+      0.8523289970382085,
+      0.8509516429955408,
+      0.8539886003613919,
+      0.8559380646156238,
+      0.8540353493907317
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562399975938775
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573463254476125
+    }
+  },
+  "protocol": {
+    "design": "Use original training ratings to estimate movie probabilities of exceeding the four star thresholds, leaving out the current training observation. Compare a user\u2019s deviations from those probabilities on the query day and within 45 days with their lifetime deviations. Match residuals on these shifts, target movie probabilities and forecast level using the standard held-user ridge correction."
+  },
+  "parent_sha256": "3dc2ffed5553777167c7197cc694e6149ee1814ebd8afcb7a004b39743c4873a",
+  "selected_sha256": "1e2d53b04daa05d88b402437afe91845bf323d04ac63cf48e2bc891d6167683a",
+  "qualifying_vector": "artifacts/own-local-ordinal-20261127/selected.f32",
+  "known_vector": "artifacts/own-local-ordinal-20261127/known-selected.npy",
+  "known_sha256": "3b33ecb0184cb3a30ab7fe19806065e35483e7cd472e4310ecbdc311e1ebdce7",
+  "fit_sha256": "eeb7e9d8571105d111a9d8918d01c643aa0b1d2dcb1aaefe4fd1f91cc23c70e1",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
