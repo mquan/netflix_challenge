@@ -1,0 +1,47 @@
+{
+  "model": "Squared-error session factor by query-day slate size",
+  "parent_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "source_development_sha256": "7bee709122e3212cd2b498d38494bbed9a9451e1a8a107c91db8b3fe03f2fe85",
+  "size_lower_bounds": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "development_rows": [
+    538901,
+    403302,
+    185458,
+    503,
+    0
+  ],
+  "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "control": {
+    "pooled": 0.8534301227295137,
+    "folds": [
+      0.8523208981444496,
+      0.8509321405228472,
+      0.8539694096171828,
+      0.8559010082570354,
+      0.8540284713605024
+    ]
+  },
+  "candidate": {
+    "pooled": 0.8534331484643122,
+    "folds": [
+      0.8523210152935625,
+      0.850932479898089,
+      0.8539694096171828,
+      0.855901261211722,
+      0.854042879065807
+    ]
+  },
+  "accepted": false
+}
