@@ -1,0 +1,54 @@
+{
+  "model": "Contribution from observed same-day neighbor rating residuals",
+  "parent_sha256": "48b1e1de0e26b31b18280d9764eb35a621a46f1eaf6c8c1176e185f6d2ef5530",
+  "control": {
+    "pooled": 0.8533572209745828,
+    "folds": [
+      0.8522386407468729,
+      0.8508182074297421,
+      0.8538542645242844,
+      0.855934930907361,
+      0.8539406375192355
+    ]
+  },
+  "development": {
+    "pooled": 0.8533564206416564,
+    "folds": [
+      0.8522356129505227,
+      0.8508176489524822,
+      0.8538493275268941,
+      0.8559320674731123,
+      0.8539480061437404
+    ]
+  },
+  "weights": [
+    0.014385218554960623,
+    -0.041043001007031385,
+    -0.05127042031645035,
+    0.023502275662540786
+  ],
+  "accepted": true,
+  "native_effect_check_max": 5.960464477539062e-07,
+  "native_effect_check_rows": 4225526,
+  "development_nonzero": 368758,
+  "qualifying_nonzero": 737642,
+  "qualifying_hashes": {
+    "selected": "91a50721b6601bd5b1c3dd06b3c6453f8ef7e12b97c41a681c8bae25935d0db2"
+  },
+  "selected_sha256": "91a50721b6601bd5b1c3dd06b3c6453f8ef7e12b97c41a681c8bae25935d0db2",
+  "qualifying_vector": "artifacts/own-implicit-explicit-day-20261127/selected.f32",
+  "known_vector": "artifacts/own-implicit-explicit-day-20261127/known-selected.npy",
+  "known_sha256": "2cb7a969023db6d9185f93dae5d73d6a595496bfd15b623a2b9b37ad71686cdc",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561505844730932
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572547994740795
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

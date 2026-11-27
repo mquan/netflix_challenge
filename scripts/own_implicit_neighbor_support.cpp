@@ -45,3 +45,53 @@ extern "C" void neighbor_support(int users, int movies, const uint64_t* offsets,
         }
     }
 }
+
+extern "C" void explicit_signals(int users, int movies, double mean,
+    const uint64_t* train_offsets, const uint16_t* items, const uint16_t* days,
+    const uint8_t* ratings, const int64_t* query_offsets, const int32_t* order,
+    const uint16_t* query_item, const uint16_t* query_day, const uint16_t* neighbors,
+    const float* similarity, const float* weights, float* full, float* same_day,
+    float* below_mean, float* direction) {
+    std::vector<double> sums(movies, 0);
+    std::vector<int> counts(movies, 0);
+    for (uint64_t j = 0; j < train_offsets[users]; ++j) {
+        sums[items[j]-1] += ratings[j]-mean;
+        ++counts[items[j]-1];
+    }
+    std::vector<float> movie_bias(movies), residual(movies);
+    std::vector<int> rated(movies, -1), day(movies);
+    for (int m = 0; m < movies; ++m) movie_bias[m] = sums[m]/(25+counts[m]);
+    for (int u = 0; u < users; ++u) {
+        if (query_offsets[u] == query_offsets[u+1]) continue;
+        const auto first = train_offsets[u], end = train_offsets[u+1];
+        double sum = 0;
+        for (auto j = first; j < end; ++j) sum += ratings[j]-mean-movie_bias[items[j]-1];
+        const float bias = sum/(10+end-first);
+        for (auto j = first; j < end; ++j) {
+            const int m = items[j]-1;
+            rated[m] = u;
+            day[m] = days[j];
+            residual[m] = ratings[j]-mean-movie_bias[m]-bias;
+        }
+        for (auto j = query_offsets[u]; j < query_offsets[u+1]; ++j) {
+            const int row = order[j], start = 64*(query_item[row]-1);
+            int n = 0;
+            float total = 0, today = 0, negative = 0, signed_time = 0;
+            for (int k = start; k < start+64; ++k) {
+                const int m = neighbors[k];
+                if (!similarity[k] || rated[m] != u) continue;
+                ++n;
+                const float v = weights[k]*residual[m];
+                total += v;
+                if (day[m]==query_day[row]) today += v;
+                else signed_time += day[m]<query_day[row] ? v : -v;
+                if (residual[m]<0) negative += v;
+            }
+            const float norm = n ? 1/std::sqrt(float(n)) : 0;
+            full[row] = norm*total;
+            same_day[row] = norm*today;
+            below_mean[row] = norm*negative;
+            direction[row] = norm*signed_time;
+        }
+    }
+}

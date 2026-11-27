@@ -15,7 +15,7 @@ PARENT = Path('experiments/OWN-neighbor-omit-implicit-20261127.json')
 RESULT = Path('experiments/OWN-implicit-neighbor-support-20261127.json')
 
 
-def main(split=False, temporal=False):
+def main(split=False, temporal=False, explicit=False):
     ROOT.mkdir(exist_ok=True)
     parent = stable.read(PARENT)
     static = joint.read_float(continuation.OUT/'combined.f32',parent['reference_sha256'])
@@ -64,15 +64,32 @@ def main(split=False, temporal=False):
         coverage = np.tanh(np.log1p(counts[index].astype(float))-2.)
         return np.column_stack((np.ones(len(coverage)),coverage,coverage**2))
     assert ne.sha(parent['known_vector'])==parent['known_sha256']
-    if split or temporal:
+    if split or temporal or explicit:
         arms = [('address-only',address_only,'Implicit contribution from neighbors with no observed training rating'),
                 ('same-day',same_day,'Implicit contribution from neighbors with an observed training rating on the query day')]
-        if temporal:
+        if temporal or explicit:
             p = stable.read(Path('experiments/OWN-implicit-same-day-20261127.json'))
             assert p['parent_sha256']==parent['selected_sha256'] and ne.sha(p['known_vector'])==p['known_sha256']
             parent = p
             arms = [('direction',direction,'Earlier minus later observed implicit neighbor weights, excluding the query day'),
                     ('adjacent-week',adjacent,'Observed implicit neighbor weights within seven days, excluding the query day')]
+        if explicit:
+            weights = np.fromfile(sidecar,'<f4',count=movies*k,offset=16)
+            full,today,low,when = [np.empty_like(direct) for _ in range(4)]
+            lib = ctypes.CDLL(str(libpath.resolve()))
+            ptrs = [data['train_offsets'],data['train_items'],data['train_days'],data['train_ratings'],
+                    offsets,rows,items,query_day,adj,similarity,weights,full,today,low,when]
+            assert all(a.flags.c_contiguous for a in ptrs)
+            lib.explicit_signals.argtypes = [ctypes.c_int,ctypes.c_int,ctypes.c_double]+[ctypes.c_void_p]*len(ptrs)
+            lib.explicit_signals.restype = None
+            lib.explicit_signals(data['users'],movies,data['mean'],*[a.ctypes.data for a in ptrs])
+            receipt = stable.read(Path('experiments/OWN-neighbor-omit-explicit-20261127.json'))
+            no_stars = joint.read_float(ne.ROOT/'own-neighbor-omit-explicit-20261127/combined.f32',receipt['source_sha256'])
+            largest = float(np.max(np.abs(static.astype(float)-no_stars-full)))
+            assert largest < 2e-6
+            arms = [('explicit-day',today,'Contribution from observed same-day neighbor rating residuals'),
+                    ('explicit-below',low,'Contribution from below-baseline neighbor ratings'),
+                    ('explicit-direction',when,'Earlier minus later observed neighbor rating residuals')]
         for name,signal,description in arms:
             output = Path(f'artifacts/own-implicit-{name}-20261127')
             result = Path(f'experiments/OWN-implicit-{name}-20261127.json')
@@ -101,5 +118,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--split', action='store_true')
     parser.add_argument('--temporal', action='store_true')
+    parser.add_argument('--explicit', action='store_true')
     args = parser.parse_args()
-    main(args.split,args.temporal)
+    main(args.split,args.temporal,args.explicit)
