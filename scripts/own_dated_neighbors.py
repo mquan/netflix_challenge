@@ -19,6 +19,13 @@ class Design(history.Design):
     symbol = 'dated_neighbors'
     width = 6
 
+    def signatures(self, emb):
+        proj = np.random.default_rng(724623).normal(size=(emb.shape[1],32))
+        bits = emb@proj>0
+        signatures = np.zeros(len(emb)+1,'<u4')
+        signatures[1:] = np.sum(bits*(np.uint32(1)<<np.arange(32,dtype='u4')),axis=1,dtype='u4')
+        return signatures
+
     def features(self, data, probe, queries, users):
         source = self.source
         libpath = self.library
@@ -28,10 +35,7 @@ class Design(history.Design):
         native.argtypes = [ctypes.c_int]+[ctypes.c_void_p]*11
         native.restype = None
         emb = self.embedding(data)
-        proj = np.random.default_rng(724623).normal(size=(emb.shape[1],32))
-        bits = emb@proj>0
-        signatures = np.zeros(len(emb)+1,'<u4')
-        signatures[1:] = np.sum(bits*(np.uint32(1)<<np.arange(32,dtype='u4')),axis=1,dtype='u4')
+        signatures = self.signatures(emb)
         size = len(signatures)
         sums, counts = np.zeros((2,size))
         for a in range(0,len(data['train_items']),500000):
