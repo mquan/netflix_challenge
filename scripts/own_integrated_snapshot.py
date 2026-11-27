@@ -7,7 +7,7 @@ from own_early_integrated import integrated, joint, ne, ret, save, stable
 RECEIPT = Path('experiments/OWN-integrated-snapshot-screen-20261127.json')
 
 
-def main():
+def inputs():
     arm = stable.read(integrated.OUT/'selection.json')['arms']['I2R']
     ref = stable.read(ne.ROOT/'own-extra-joint-20261126/manifest.json')['inputs'][arm['anchor']]
     parent = stable.read(early.PARENT)
@@ -20,6 +20,11 @@ def main():
     later = joint.read_float(integrated.bayes.BANK/'051.f32',arm['source_sha256'])[rows].astype(float)
     y = ne.history('probex','ratings').astype(float)
     folds = ne.user_folds(ne.history('probex','user_idxs'))
+    return parent, saved, arm, base, anchor, older, later, y, folds
+
+
+def main():
+    parent, saved, arm, base, anchor, older, later, y, folds = inputs()
     results = {}
     for name, raw in [('epoch17',older), ('epoch23',later), ('mean',(older+later)/2)]:
         _, weights, score = early.evaluate(base,(raw-anchor)[:,None],y,folds)

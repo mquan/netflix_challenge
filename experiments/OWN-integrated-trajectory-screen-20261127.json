@@ -1,0 +1,31 @@
+{
+  "rule": "Add a separately fitted nonnegative coefficient on the epoch23 minus epoch17 change. Ridge 100, pooled and at least four better user folds against epoch23 and parent.",
+  "parent_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "epoch17_sha256": "abcf12e9c3e2f294ffe722bd34f7c45d985e13ae980247365f3d6fdad81e58e4",
+  "historical_epoch23_sha256": "5be4f366ea8c88d56a2603c09f5015620360edb6b156941aeec3c357af480d17",
+  "candidate": {
+    "pooled": 0.8534065610485384,
+    "folds": [
+      0.8522878664230705,
+      0.8508780728486836,
+      0.8539149934154135,
+      0.855943578475432,
+      0.8540091170561968
+    ]
+  },
+  "epoch23": {
+    "pooled": 0.8534103917189803,
+    "folds": [
+      0.8522930755619013,
+      0.8508923795074385,
+      0.8539233908529026,
+      0.8559463390453359,
+      0.8539976559911683
+    ]
+  },
+  "weights": [
+    0.027382430413317393,
+    0.05234609758034736
+  ],
+  "accepted": true
+}
