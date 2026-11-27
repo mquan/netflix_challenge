@@ -1,0 +1,34 @@
+{
+  "model": "Time-banded similar-movie rating history",
+  "development": {
+    "pooled": 0.8534343812582699,
+    "folds": [
+      0.8523239085352176,
+      0.8509390670935665,
+      0.8539715723963156,
+      0.8559107700148052,
+      0.8540278796581425
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.856230505139915
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573371453511022
+    }
+  },
+  "protocol": {
+    "design": "Project movie co-rating coordinates onto 32 seeded hyperplanes. Use exponential Hamming similarity to weight original training residuals in same-day, 1\u201360 day and more distant bands. Subtract the personal residual mean. Exclude the target movie. Use the standard user-fold gate before qualifying scoring."
+  },
+  "parent_sha256": "466e438ae050d56dffb2fe9d902ec0a9bb6b8f16a275ebf98b459d9c0e60d6e7",
+  "selected_sha256": "3637e713b43ca2d879f94e68adf6e253e066d838398eef11c8ea9199d473c4bb",
+  "qualifying_vector": "artifacts/own-dated-neighbors-20261127/selected.f32",
+  "known_vector": "artifacts/own-dated-neighbors-20261127/known-selected.npy",
+  "known_sha256": "486dfe4bb62ce87f3cba1812ad5f0160644f8d31a7bc7ec466b3095242c20996",
+  "fit_sha256": "aa24f63b5c9c3dfe841255c11ac6b1c50a143783605e571651789475f00e91cc",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

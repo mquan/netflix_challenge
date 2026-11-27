@@ -1,0 +1,34 @@
+{
+  "model": "User response to similar movies in learned factor space",
+  "development": {
+    "pooled": 0.8534408466949259,
+    "folds": [
+      0.852329417599641,
+      0.8509420107181559,
+      0.853978669937829,
+      0.8559197857088058,
+      0.8540356313850045
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562363736359389
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573407990873495
+    }
+  },
+  "protocol": {
+    "design": "Compare user rating biases within movie neighborhoods defined by the movie factors of J2 and PQ2. Center movie factors and normalize each movie within each model before concatenation. Use the same seeded random partitions and held-user calibration protocol as the co-rating graph experiment. Test on top of that verified ensemble."
+  },
+  "parent_sha256": "466e438ae050d56dffb2fe9d902ec0a9bb6b8f16a275ebf98b459d9c0e60d6e7",
+  "selected_sha256": "c899ab0115b4b8856f5be3aaeeb55a0f678fbf02eceb1b617552b36ad6c36a36",
+  "qualifying_vector": "artifacts/own-factor-history-20261127/selected.f32",
+  "known_vector": "artifacts/own-factor-history-20261127/known-selected.npy",
+  "known_sha256": "181d4a9b1bce232fcecbfc1b708e924a1f5dd7f407c951d9ef0a81c929107c10",
+  "fit_sha256": "cbc3446f2f9c3d499d861d792df3e4538b945568674ed188a7bc326cbc854810",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
