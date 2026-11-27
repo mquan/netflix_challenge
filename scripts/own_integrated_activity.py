@@ -4,19 +4,28 @@ import importlib.util
 import numpy as np
 import own_epoch17_export as previous
 from own_bayes_activity import contexts
-from own_integrated_snapshot import inputs, joint, ne, ret, save, stable
+from own_integrated_snapshot import integrated, inputs, joint, ne, ret, save, stable
 from own_early_integrated import blend
 
 ROOT = Path('artifacts/own-integrated-activity-20261127')
 RESULT = Path('experiments/OWN-integrated-activity-20261127.json')
 
 
-def main(score_level=False):
+def main(score_level=False, epoch23=None):
     root = Path("artifacts/own-integrated-level-20261127") if score_level else ROOT
     result = Path("experiments/OWN-integrated-level-20261127.json") if score_level else RESULT
     incumbent=stable.read(previous.RECEIPT)
-    control = stable.read(RESULT) if score_level else incumbent
-    parent,_,arm,base,anchor,older,_,y,folds=inputs()
+    control = stable.read(RESULT) if score_level or epoch23 else incumbent
+    parent,_,arm,base,anchor,older,later,y,folds=inputs()
+    if epoch23:
+        root=Path('artifacts/own-integrated-activity-epoch23-20261127')
+        result=Path('experiments/OWN-integrated-activity-epoch23-20261127.json')
+        screen=result.with_name('OWN-integrated-activity-epoch23-screen-20261127.json')
+        older=later
+        if epoch23=='replay':
+            assert stable.read(screen)['accepted']
+            actual=np.fromfile(integrated.OUT/'stage-1.f32','<f4')
+            older=actual[ret.map_rows()].astype(float)
     assert incumbent['parent_sha256']==parent['selected_sha256']
     # The integrated model uses the original rating history for both query roles.
     def design(role,forecast):
@@ -41,20 +50,40 @@ def main(score_level=False):
     ok=ret.qualifies(score,control['development'])
     w=fit(slice(None))
     name='Epoch-17 integrated correction weighted by user and movie rating counts'
+    if epoch23:
+        name=name.replace('Epoch-17','Epoch-23')
     if score_level:
         name+=' and forecast level'
     rec=dict(model=name,
              parent_sha256=parent['selected_sha256'],incumbent_sha256=control['selected_sha256'],
              control=control['development'],development=score,weights=w.tolist(),accepted=bool(ok))
+    if epoch23=='screen':
+        rec['historical_sha256']=arm['source_sha256']
+        save(screen,rec)
+        print(score,ok)
+        return
     if ok:
         root.mkdir(exist_ok=True)
         q=joint.read_float(parent['qualifying_vector'],parent['selected_sha256']).astype(float)
         ref=stable.read(ne.ROOT/'own-extra-joint-20261126/manifest.json')['inputs'][arm['anchor']]
         anchor=joint.read_float(ref['vector'],arm['reference_sha256'])[1408395:]
-        raw=joint.read_float(previous.ROOT/'combined.f32',incumbent['combined_sha256'])[1408395:]
+        if epoch23:
+            replay=stable.read(integrated.OUT/'freeze.json')
+            assert replay['selected']=='candidate'
+            combined=np.memmap(integrated.OUT/'combined.f32','<f4','r')
+            np.testing.assert_array_equal(combined[:1408395],actual)
+            raw=combined[1408395:]
+            original=stable.read(integrated.PARENT)
+            check_base=joint.read_float(original['qualifying_vector'],original['selected_sha256']).astype(float)
+            check_selected=joint.read_float(integrated.OUT/'selected.f32',replay['qualifying_hashes']['selected'])
+            check_weight=replay['weight']
+        else:
+            raw=joint.read_float(previous.ROOT/'combined.f32',incumbent['combined_sha256'])[1408395:]
+            check_base=q
+            check_selected=joint.read_float(incumbent['qualifying_vector'],incumbent['selected_sha256'])
+            check_weight=incumbent['weight']
         delta=raw.astype(float)-anchor
-        np.testing.assert_array_equal(ne.clipped(q+incumbent['weight']*delta).astype('<f4'),
-                                      joint.read_float(incumbent['qualifying_vector'],incumbent['selected_sha256']))
+        np.testing.assert_array_equal(ne.clipped(check_base+check_weight*delta).astype('<f4'),check_selected)
         g=design('qual',q)
         path=root/'selected.f32'
         ne.clipped(q+delta*(g@w).clip(0,1)).astype('<f4').tofile(path)
@@ -79,5 +108,8 @@ def main(score_level=False):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--score-level',action='store_true')
-    main(parser.parse_args().score_level)
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument('--epoch23',choices=['screen','replay'])
+    modes.add_argument('--score-level',action='store_true')
+    args=parser.parse_args()
+    main(args.score_level,args.epoch23)
