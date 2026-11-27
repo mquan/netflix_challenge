@@ -1,0 +1,51 @@
+{
+  "selected": "candidate",
+  "control": {
+    "pooled": 0.8535260345298161,
+    "folds": [
+      0.8523674868367103,
+      0.8510486387482733,
+      0.8539003167764504,
+      0.8562867918931796,
+      0.8540262332503851
+    ]
+  },
+  "candidate": {
+    "pooled": 0.8534584751344652,
+    "folds": [
+      0.8522438407672678,
+      0.8509606405103147,
+      0.853828516539402,
+      0.8562697849489853,
+      0.8539887829672632
+    ]
+  },
+  "weight": 0.050648516227139465,
+  "parent_known_sha256": "1677f53a94ca741e986ba0e6ad8beb9adbca620b38f5fd84d6b536934d04345d",
+  "qualifying_hashes": {},
+  "original_probe_ratings_visible_to_target_user": {
+    "zero": {
+      "development_rows": 458457,
+      "qualifying_rows": 121512,
+      "rmse_delta": -0.00011049926039474744,
+      "clustered_95_interval": [
+        -0.00014992737410960902,
+        -7.107114667988587e-05
+      ]
+    },
+    "one": {
+      "development_rows": 669707,
+      "qualifying_rows": 448771,
+      "rmse_delta": -3.875138809428247e-05,
+      "clustered_95_interval": [
+        -7.076210646229022e-05,
+        -6.740669726274709e-06
+      ]
+    },
+    "two_or_more": {
+      "development_rows": 0,
+      "qualifying_rows": 2246848
+    }
+  },
+  "uncertainty": "Conditional user-clustered development intervals. No adjustment for candidate selection."
+}
