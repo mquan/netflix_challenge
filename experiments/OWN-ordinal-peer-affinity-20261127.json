@@ -1,0 +1,34 @@
+{
+  "model": "Ordinal surprise from visible peer ratings",
+  "development": {
+    "pooled": 0.8534301227295137,
+    "folds": [
+      0.8523208981444496,
+      0.8509321405228472,
+      0.8539694096171828,
+      0.8559010082570354,
+      0.8540284713605024
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562253272879377
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573296432801599
+    }
+  },
+  "protocol": {
+    "design": "Estimate movie star frequencies on original training ratings. Exponentially tilt each peer movie distribution toward its own-model forecast. For each of four rating thresholds aggregate observed-minus-expected indicators over visible peers, over similar peers and over peers rated near the query date. Always exclude the target. Replicate peer visibility in both roles and apply the standard user-fold gate."
+  },
+  "parent_sha256": "470687b7ea99010c18000725e3da3d3d31e29557afcd7dd0814e98d74eb9f6cb",
+  "selected_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "qualifying_vector": "artifacts/own-ordinal-peer-affinity-20261127/selected.f32",
+  "known_vector": "artifacts/own-ordinal-peer-affinity-20261127/known-selected.npy",
+  "known_sha256": "fca45505ce3d4588ab0eea0c8d5c833a7a3e5842899576e66e57e91649ba8066",
+  "fit_sha256": "23c27ad85724432f8a067b5cf43ced302026a85635b705565d3b2d086757aae0",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

@@ -48,9 +48,12 @@ predictions from models we trained on the Netflix ratings.
 | User ratings of similar movies in the co-rating graph | 0.85623632 | 0.85734211 |
 | Date-dependent similarity to movies in the user’s history | 0.85623051 | 0.85733715 |
 | Separate decaying weights for earlier and later ratings | 0.85622689 | 0.85733414 |
-| Cosine similarity in the leading movie co-rating coordinates | **0.85622741** | **0.85733347** |
+| Cosine similarity in the leading movie co-rating coordinates | 0.85622741 | 0.85733347 |
+| Rating-threshold surprises from other visible ratings by the same user | **0.85622533** | **0.85732964** |
 
-The lowest verified worst-group RMSE is **0.85733347**, leaving **0.00008347** on source1. It uses a cosine similarity kernel on 16 movie coordinates. A separate correction for the direction of time achieves 0.85622689 on source0. [Cosine similarity receipt](experiments/OWN-cosine-affinity-20261127.json) · [Directional timing receipt](experiments/OWN-directional-neighbors-20261127.json)
+The lowest verified worst-group RMSE is **0.85732964**, leaving **0.00007964** on source1. The correction uses how often a user’s other observed ratings cross each star threshold compared with the probabilities predicted for those movies. [Ordinal peer receipt](experiments/OWN-ordinal-peer-affinity-20261127.json)
+
+Its parent uses a cosine similarity kernel on 16 movie coordinates. A separate correction for the direction of time achieves 0.85622689 on source0. [Cosine similarity receipt](experiments/OWN-cosine-affinity-20261127.json) · [Directional timing receipt](experiments/OWN-directional-neighbors-20261127.json)
 
 Their common parent weights a user’s ratings by movie similarity and estimates separate corrections for ratings made the same day, within 60 days, and farther apart. [Date-dependent neighborhood receipt](experiments/OWN-dated-neighbors-20261127.json)
 
