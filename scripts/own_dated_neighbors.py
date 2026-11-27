@@ -14,12 +14,17 @@ DESCRIPTION = ('Project movie co-rating coordinates onto 32 seeded hyperplanes. 
 
 
 class Design(history.Design):
+    source = Path('scripts/own_dated_neighbors.cpp')
+    library = OUT/'neighbors.dylib'
+    symbol = 'dated_neighbors'
+    width = 6
+
     def features(self, data, probe, queries, users):
-        source = Path('scripts/own_dated_neighbors.cpp')
-        libpath = OUT/'neighbors.dylib'
+        source = self.source
+        libpath = self.library
         if not libpath.exists():
             subprocess.run(['c++','-std=c++17','-O3','-shared','-fPIC',str(source),'-o',str(libpath)],check=True)
-        native = ctypes.CDLL(str(libpath.resolve())).dated_neighbors
+        native = getattr(ctypes.CDLL(str(libpath.resolve())), self.symbol)
         native.argtypes = [ctypes.c_int]+[ctypes.c_void_p]*11
         native.restype = None
         emb = self.embedding(data)
@@ -36,7 +41,7 @@ class Design(history.Design):
             counts += np.bincount(m,minlength=size)
         items = np.r_[probe['item'],queries['item']]
         days = np.r_[probe['day'],queries['day']]
-        output = np.empty((len(users),6),'f')
+        output = np.empty((len(users),self.width),'f')
         args = [data['train_offsets'],data['train_items'],data['train_days'],data['train_ratings'],
                 signatures,sums,counts,users,items,days,output]
         dtypes = ['<u8','<u2','<u2','u1','<u4','<f8','<f8','<u4','<u2','<u2','<f4']
