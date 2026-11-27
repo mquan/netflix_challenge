@@ -1,0 +1,34 @@
+{
+  "model": "Direct cosine movie affinity",
+  "development": {
+    "pooled": 0.853431839987481,
+    "folds": [
+      0.8523236746366895,
+      0.8509325740231417,
+      0.8539686865303275,
+      0.855906496208081,
+      0.8540290465369749
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562274075134427
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.857333466591074
+    }
+  },
+  "protocol": {
+    "design": "Use a degree-eight shifted cosine kernel on the leading sixteen normalized movie co-rating coordinates, quantized to signed bytes. Estimate user residual affinity in three date bands, exclude the target movie and apply the usual held-user gate."
+  },
+  "parent_sha256": "3637e713b43ca2d879f94e68adf6e253e066d838398eef11c8ea9199d473c4bb",
+  "selected_sha256": "470687b7ea99010c18000725e3da3d3d31e29557afcd7dd0814e98d74eb9f6cb",
+  "qualifying_vector": "artifacts/own-cosine-affinity-20261127/selected.f32",
+  "known_vector": "artifacts/own-cosine-affinity-20261127/known-selected.npy",
+  "known_sha256": "0307547786c776d80693f5d67e16bef32ce7baac1209de622e9b015c232cf4ac",
+  "fit_sha256": "0256d5a1896a0a872b3f3808804a0fd587f3e18e3a66d337bcf204175975e402",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

@@ -1,0 +1,34 @@
+{
+  "model": "Directional time-decayed movie affinity",
+  "development": {
+    "pooled": 0.853428108885119,
+    "folds": [
+      0.852323517113906,
+      0.8509281482754774,
+      0.8539649861584723,
+      0.8559018002597989,
+      0.8540233618434238
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562268900451578
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573341359089759
+    }
+  },
+  "protocol": {
+    "design": "Separate original user history before, on, and after each target date. Apply reciprocal time decay with scale 30 days to movie-similarity-weighted residuals and estimate a separate local baseline in each direction. Exclude the target movie. Use the established held-user gate before qualifying scoring."
+  },
+  "parent_sha256": "3637e713b43ca2d879f94e68adf6e253e066d838398eef11c8ea9199d473c4bb",
+  "selected_sha256": "7d389b918a38d3f0b5ced03bcca9e1e949a68c4b4a0c5f15545f5aced83524a5",
+  "qualifying_vector": "artifacts/own-directional-neighbors-20261127/selected.f32",
+  "known_vector": "artifacts/own-directional-neighbors-20261127/known-selected.npy",
+  "known_sha256": "47f9d794fb12da5776fd6b99cc1f64967d3430c0b6c8ac40eb2becca1a903a80",
+  "fit_sha256": "100a08ef9a2ac7a2ec1bfc323bd6d261018ab6c53ba7455dd511aae311b0e9e4",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
