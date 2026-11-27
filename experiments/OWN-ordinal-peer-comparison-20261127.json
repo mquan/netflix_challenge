@@ -1,0 +1,49 @@
+{
+  "model": "ordinal-peer-affinity",
+  "model_hash": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "comparisons": {
+    "cosine-affinity": {
+      "hash": "470687b7ea99010c18000725e3da3d3d31e29557afcd7dd0814e98d74eb9f6cb",
+      "scores": {
+        "source0": {
+          "delta": -2.0802255050744733e-06,
+          "interval": [
+            -5.37170741895582e-06,
+            1.2112564088068734e-06
+          ],
+          "users": 463122
+        },
+        "source1": {
+          "delta": -3.823310914086164e-06,
+          "interval": [
+            -7.10562270103201e-06,
+            -5.409991271403189e-07
+          ],
+          "users": 462664
+        }
+      }
+    },
+    "local-calibration-weights": {
+      "hash": "3afda9c3b4d52fb7ae3e9cf7aeb823120404cc6cbc29934ad247556705ad9f54",
+      "scores": {
+        "source0": {
+          "delta": -1.436352093941995e-05,
+          "interval": [
+            -2.0603877290674668e-05,
+            -8.123164588165228e-06
+          ],
+          "users": 463122
+        },
+        "source1": {
+          "delta": -1.6504183993903965e-05,
+          "interval": [
+            -2.2748628940794244e-05,
+            -1.0259739047013686e-05
+          ],
+          "users": 462664
+        }
+      }
+    }
+  },
+  "interpretation": "Paired user-clustered 95% normal intervals conditional on frozen forecasts and exploratory model selection."
+}
