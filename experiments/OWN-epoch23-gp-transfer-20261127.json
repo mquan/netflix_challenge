@@ -1,0 +1,33 @@
+{
+  "model": "Gaussian process correction conditioned on original user and movie rating counts",
+  "parent_sha256": "c097447ab24d4297c062aaf03548a08bffa8c67918970864373f041b16edf885",
+  "source_sha256": "ccebe4fc32d5664faf8ddb10beeac0598f249e5a10300d1793817c90f70e3b42",
+  "reference_sha256": "734ab73bfc65e63ee173c202d16adc8b808a69a9573dc6feddebac314dbe7f42",
+  "control": {
+    "pooled": 0.853390577166735,
+    "folds": [
+      0.8522580572395091,
+      0.8508617029462121,
+      0.8538822656847948,
+      0.8559606234172702,
+      0.8539908651483215
+    ]
+  },
+  "development": {
+    "pooled": 0.8533955082960148,
+    "folds": [
+      0.8522578795654551,
+      0.8508602142301592,
+      0.8538828734934008,
+      0.8559899208166334,
+      0.853987166754563
+    ]
+  },
+  "weights": [
+    0.025224201572265695,
+    -0.007105192315694798,
+    -0.03712307984258592,
+    -0.028246207311460547
+  ],
+  "accepted": false
+}
