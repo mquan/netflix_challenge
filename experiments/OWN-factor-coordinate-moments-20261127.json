@@ -1,0 +1,34 @@
+{
+  "model": "User and movie factor coordinate calibration",
+  "development": {
+    "pooled": 0.853483715233448,
+    "folds": [
+      0.8523644301918796,
+      0.8509939149572198,
+      0.8539979876998961,
+      0.8560012511721029,
+      0.8540620209368383
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562629187573226
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573639580150813
+    }
+  },
+  "protocol": {
+    "design": "Read explicit user and movie factors and user drift from J2 and PQ2 trained on original Netflix ratings. Project them onto eight leading movie-factor axes per model. Match residuals by these coordinates, the user-movie products and forecast level; use users outside each target fold as donors. Fixed ridge .0025 per row, 35% dose, .063 maximum, lower pooled RMSE and four improving user folds."
+  },
+  "parent_sha256": "5918e149ca98c1c5e6bbbee993f5fba0b3cca80e0626e07398f9fcf2383a0c4d",
+  "selected_sha256": "619dbc0f4f6a085b34038b3542646131f5d336701925948aa7a1e1d57ac9ce87",
+  "qualifying_vector": "artifacts/own-factor-coordinate-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-factor-coordinate-moments-20261127/known-selected.npy",
+  "known_sha256": "4ce73fc903cba052ecc78ef0a71080e026ab3530079c5a7816c5a12d75d082ee",
+  "fit_sha256": "7784e3c7365a0f3f447f85b451b617b52e3b54fd8669e56cf1d6d4c69b1d08fa",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

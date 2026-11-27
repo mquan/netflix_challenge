@@ -1,0 +1,52 @@
+{
+  "model": "Group-weighted calibration updates",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.856254540291083
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.857360398809577
+    }
+  },
+  "development": {
+    "pooled": 0.8534643000898622,
+    "folds": [
+      0.8523401074490177,
+      0.8509768322696395,
+      0.8540051156906764,
+      0.8559570788675795,
+      0.8540436899771325
+    ]
+  },
+  "parent_sha256": "619dbc0f4f6a085b34038b3542646131f5d336701925948aa7a1e1d57ac9ce87",
+  "qualifying_vector": "artifacts/own-calibration-groups-20261127/selected.f32",
+  "selected_sha256": "6dc2b569d3696dd80ae786ef799557131e55db3990ae86c25c8c6c5a2afc1b31",
+  "known_vector": "artifacts/own-calibration-groups-20261127/known-selected.npy",
+  "known_sha256": "df866333ddda8be85f9ec5925625f5c5938865f1984bf9d4779cd2a46e69f636",
+  "weights": [
+    0.2472353074369897,
+    0.2025309741657154,
+    0.19713456593860867
+  ],
+  "protocol": {
+    "groups": [
+      [
+        "cohort-calibration",
+        "calibration-dose"
+      ],
+      [
+        "k1-session",
+        "profile-pair"
+      ],
+      [
+        "profile-gp",
+        "factor-coordinate-moments"
+      ]
+    ],
+    "rule": "Sum disjoint increments from three calibration periods. Exclude the K1 and GP model additions. Learn an additional weight per increment using ridge 12 per independent user fold, bounded from -0.35 to 0.75. For each held fold take the componentwise median of training-fold fits. Use the median of all five for qualifying. Require lower pooled error and four improved folds."
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

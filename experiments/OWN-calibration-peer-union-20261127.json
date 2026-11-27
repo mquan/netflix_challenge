@@ -1,0 +1,53 @@
+{
+  "model": "Group-weighted factor calibration with similar-movie peer corrections",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562483926609268
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573523512696167
+    }
+  },
+  "development": {
+    "pooled": 0.8534615424474681,
+    "folds": [
+      0.852337624918975,
+      0.8509727885049793,
+      0.8540061574169999,
+      0.8559506555708041,
+      0.854041845331134
+    ]
+  },
+  "parent_sha256": "6dc2b569d3696dd80ae786ef799557131e55db3990ae86c25c8c6c5a2afc1b31",
+  "peer_sha256": "2fdd8007ba6b7329a3e15cc47ec17de466526cde63d62bd6e2efd18eb7f3c666",
+  "peer_parent_sha256": "5918e149ca98c1c5e6bbbee993f5fba0b3cca80e0626e07398f9fcf2383a0c4d",
+  "qualifying_vector": "artifacts/own-calibration-peer-union-20261127/selected.f32",
+  "selected_sha256": "8242e86fe15ec0ade7071c025397f26772b45c9d555337229870e517a646a1b3",
+  "known_vector": "artifacts/own-calibration-peer-union-20261127/known-selected.npy",
+  "known_sha256": "3797428d6945ab968bbdf4a56a4ba258b9f4b1f101ecf8d938a5a50c3e9ec067",
+  "protocol": {
+    "rule": "Add the fixed, unscaled peer-geometry update to the group-weighted factor calibration ensemble. Admit only if pooled RMSE and four held-user folds improve against each component."
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "comparison_sha256": "fe7e09524918e7a79e87c06d262476212b8eb5ca1e16a6aaf906f4b5d2478bab",
+  "paired_deltas": {
+    "source0": {
+      "delta": -4.162947677610607e-05,
+      "user_clustered_95_interval": [
+        -5.592775151180245e-05,
+        -2.7331202040409684e-05
+      ]
+    },
+    "source1": {
+      "delta": -2.6179306825468984e-05,
+      "user_clustered_95_interval": [
+        -4.0444255815899396e-05,
+        -1.1914357835038572e-05
+      ]
+    }
+  },
+  "interpretation": "Exploratory selection. Intervals describe user sampling conditional on the fitted forecasts."
+}

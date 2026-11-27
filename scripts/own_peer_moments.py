@@ -50,14 +50,14 @@ class Design:
         return x,self.anchor[rows]
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    save(OUT/'protocol.json',dict(design="Estimate residual regression differences between donors and target forecasts, matching the peer visibility policy within each role. Development uses trainx-visible original Probe peers. Qualifying uses every available original Probe peer. Always remove the target itself. Include peer counts, observed peer residuals, recency, activity and three physically replayed history-network updates. Fixed 35% dose with absolute cap .063 and ridge .0025 per row. Require lower pooled RMSE and four better user folds."))
-    d = Design()
+def run(design_type,output,parent_path,description):
+    output.mkdir(exist_ok=True)
+    save(output/'protocol.json',dict(design=description))
+    d = design_type()
     ix = d.c.ix
     f = d.fold[ix]
     np.testing.assert_array_equal(f,ne.user_folds(ne.history('probex','user_idxs')))
-    parent = stable.read(PARENT)
+    parent = stable.read(parent_path)
     path = Path(parent['known_vector'])
     assert ne.sha(path) == parent['known_sha256']
     base = np.load(path)
@@ -73,23 +73,27 @@ def main():
     ok = ret.qualifies(new,ctrl)
     rec = dict(selected='candidate' if ok else 'control', control=ctrl, candidate=new,
                parent_sha256=parent['selected_sha256'],qualifying_hashes={})
-    save(OUT/'selection.json',rec)
+    save(output/'selection.json',rec)
     print(rec,flush=True)
     if ok:
         path = Path(parent['qualifying_vector'])
         assert ne.sha(path) == parent['selected_sha256']
         q,w = apply(np.arange(d.c.n,len(d.fold)),np.fromfile(path,'<f4').astype(float),2)
-        q.astype('<f4').tofile(OUT/'selected.f32')
-        np.save(OUT/'known-selected.npy',held)
-        np.savez(OUT/'fit.npz',development=dw,qualifying=w)
-        rec['qualifying_hashes']['selected'] = ne.sha(OUT/'selected.f32')
-    save(OUT/'freeze.json',rec)
+        q.astype('<f4').tofile(output/'selected.f32')
+        np.save(output/'known-selected.npy',held)
+        np.savez(output/'fit.npz',development=dw,qualifying=w)
+        rec['qualifying_hashes']['selected'] = ne.sha(output/'selected.f32')
+    save(output/'freeze.json',rec)
     if ok:
-        ne.audit(OUT,ne.LABELS)
+        ne.audit(output,ne.LABELS)
         spec = importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        mod.verify_audit(OUT,rec['qualifying_hashes'])
+        mod.verify_audit(output,rec['qualifying_hashes'])
+
+
+def main():
+    run(Design,OUT,PARENT,'Estimate residual regression differences between donors and target forecasts, matching the peer visibility policy within each role. Development uses trainx-visible original Probe peers. Qualifying uses every available original Probe peer. Always remove the target itself. Include peer counts, observed peer residuals, recency, activity and three physically replayed history-network updates. Fixed 35% dose with absolute cap .063 and ridge .0025 per row. Require lower pooled RMSE and four better user folds.')
 
 
 if __name__ == '__main__':

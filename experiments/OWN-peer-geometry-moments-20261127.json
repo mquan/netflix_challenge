@@ -1,0 +1,34 @@
+{
+  "model": "Calibration by similarity of peer ratings",
+  "development": {
+    "pooled": 0.8534967851539486,
+    "folds": [
+      0.8523787885546621,
+      0.8510025207121343,
+      0.8540072006138146,
+      0.8560368257906571,
+      0.8540595012771792
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562621656497913
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573563009287455
+    }
+  },
+  "protocol": {
+    "design": "Estimate residual calibration as a function of other original Probe ratings available for the target user, weighted by cosine similarity in our address-only movie co-rating graph, same-session membership and recency. Always exclude the target and the target user fold from labeled donors. Donor peer visibility matches target visibility in each role. Ridge .0025 per row, 35% dose, cap .063. Require lower pooled RMSE and four better user folds."
+  },
+  "parent_sha256": "5918e149ca98c1c5e6bbbee993f5fba0b3cca80e0626e07398f9fcf2383a0c4d",
+  "selected_sha256": "2fdd8007ba6b7329a3e15cc47ec17de466526cde63d62bd6e2efd18eb7f3c666",
+  "qualifying_vector": "artifacts/own-peer-geometry-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-peer-geometry-moments-20261127/known-selected.npy",
+  "known_sha256": "73681ab96c2a7435a01c3d94390efd3b0b11f4c7f032a5c389050c269724dbde",
+  "fit_sha256": "ec81a4967de380e600e363e8e96f5d320076eb9f90c7371f90b377b40c762831",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

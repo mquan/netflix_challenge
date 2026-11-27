@@ -5,7 +5,7 @@ import numpy as np
 import own_session_moments as experiment
 
 
-def verify(design_type,out,parent_path,name,receipt_path):
+def verify(design_type,out,parent_path,name,receipt_path,peer_modes=None):
     read = experiment.stable.read
     sha = experiment.ne.sha
     parent = read(parent_path)
@@ -14,6 +14,8 @@ def verify(design_type,out,parent_path,name,receipt_path):
     model = design_type()
     with np.load(out/'fit.npz') as fit:
         for role in ('development','qualifying'):
+            if peer_modes is not None:
+                model.mode=peer_modes[role]
             if role=='development':
                 path = Path(parent['known_vector'])
                 assert sha(path)==parent['known_sha256']
