@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse
 import importlib.util
-import subprocess
+import own_epoch17_export as epoch17
 import numpy as np
 from own_integrated_snapshot import early, inputs, integrated, joint, ne, ret, save, stable
 
@@ -48,13 +48,9 @@ def export():
     save(root/'selection.json',rec)
     if not accepted:
         return
-    output=root/'stage-0-combined.f32'
-    cmd=['build/netflix','eval-integrated','--data','data/processed/netflix.bin','--model',str(integrated.OUT/'stage-0.bin'),
-         '--graph','artifacts/neighbors64.bin','--append-unlabeled-queries',str(ne.ROOT/'own-joint-cohort-source-20261126/zero-queries.bin'),
-         '--predictions',str(output)]
-    assert ne.sha(cmd[0])==stable.read(integrated.OUT/'refit.json')['binary_sha256']
-    subprocess.run(cmd,check=True)
-    first=np.memmap(output,'<f4','r')
+    first_receipt=stable.read(epoch17.RECEIPT)
+    assert first_receipt['parent_sha256']==parent['selected_sha256']
+    first=joint.read_float(epoch17.ROOT/'combined.f32',first_receipt['combined_sha256'])
     last=np.memmap(integrated.OUT/'combined.f32','<f4','r')
     n=len(later_all)
     assert len(first)==len(last)==n+2817131
