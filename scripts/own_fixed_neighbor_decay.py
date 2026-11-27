@@ -16,7 +16,9 @@ def main(mode='decay'):
     root = ROOT if mode=='decay' else Path(f'artifacts/own-neighbor-{mode}-20261127')
     result = RESULT if mode=='decay' else Path(f'experiments/OWN-neighbor-{mode}-20261127.json')
     root.mkdir(exist_ok=True)
-    parent = stable.read(PARENT)
+    separate = mode=='implicit-decay'
+    parent_path = Path('experiments/OWN-neighbor-omit-implicit-20261127.json') if separate else PARENT
+    parent = stable.read(parent_path)
     protocol = stable.read(continuation.OUT/'protocol.json')
     assert protocol == stable.read(Path('experiments/OWN-integrated-continuation-protocol-20261127.json'))
     binary = protocol['command'][0]
@@ -38,8 +40,11 @@ def main(mode='decay'):
         edges = len(ne.history('trainx','item_cnts'))*64
         assert len(original)==16+2*edges*4
         weights = np.frombuffer(original,dtype='<f4',offset=16).copy().reshape(2,edges)
-        weights[0 if mode=='omit-explicit' else 1].fill(0)
-        sidecar.write_bytes(original[:16]+weights.tobytes())
+        weights[0 if mode in ('omit-explicit','implicit-decay') else 1].fill(0)
+        if separate:
+            sidecar.write_bytes(struct.pack('<Q',0x4E46494E54474E32)+original[8:16]+weights.tobytes()+beta.tobytes())
+        else:
+            sidecar.write_bytes(original[:16]+weights.tobytes())
     output = root/'combined.f32'
     cmd = [binary,'eval-integrated','--data','data/processed/netflix.bin','--model',str(local),
            '--graph','artifacts/neighbors64.bin','--append-unlabeled-queries',
@@ -49,16 +54,25 @@ def main(mode='decay'):
     ref = np.memmap(continuation.OUT/'combined.f32','<f4','r')
     n = 1408395
     assert len(raw)==len(ref)==4225526 and np.isfinite(raw).all()
-    np.testing.assert_array_equal(ref[:n],joint.read_float(continuation.OUT/'epoch32.f32',parent['probe_sha256']))
-    np.testing.assert_array_equal(ref,np.memmap(Path(parent['qualifying_vector']).parent/'combined.f32','<f4','r'))
+    previous = stable.read(PARENT)
+    np.testing.assert_array_equal(ref[:n],joint.read_float(continuation.OUT/'epoch32.f32',previous['probe_sha256']))
+    np.testing.assert_array_equal(ref,np.memmap(Path(previous['qualifying_vector']).parent/'combined.f32','<f4','r'))
+    reference_path = continuation.OUT/'combined.f32'
+    if separate:
+        reference_path = Path('artifacts/own-neighbor-omit-explicit-20261127/combined.f32')
+        check = stable.read(Path('experiments/OWN-neighbor-omit-explicit-20261127.json'))
+        assert check['checkpoint_sha256']==ne.sha(model) and check['parent_sha256']==previous['selected_sha256']
+        ref = joint.read_float(reference_path,check['source_sha256'])
     assert ne.sha(parent['known_vector']) == parent['known_sha256']
     rows = ret.map_rows()
     held,ctrl,score,w,ok = screen(parent,np.load(parent['known_vector']),raw[rows].astype(float)-ref[rows])
     rec = dict(model=__doc__,half_life_days=180,command=cmd,parent_sha256=parent['selected_sha256'],
                checkpoint_sha256=ne.sha(model),static_neighbors_sha256=ne.sha(str(model)+'.nbr'),
-               temporal_neighbors_sha256=ne.sha(sidecar),source_sha256=ne.sha(output),reference_sha256=ne.sha(continuation.OUT/'combined.f32'),
+               temporal_neighbors_sha256=ne.sha(sidecar),source_sha256=ne.sha(output),reference_sha256=ne.sha(reference_path),
                control=ctrl,development=score,weights=w.tolist(),accepted=bool(ok))
-    if mode!='decay':
+    if separate:
+        rec['model'] = '180-day half-life on implicit neighborhood weights only'
+    elif mode!='decay':
         rec.update(model=f'Reweight the isolated {mode[5:]} neighborhood contribution from integrated epoch 32')
         rec.pop('half_life_days')
         rec['modified_neighbors_sha256'] = rec.pop('temporal_neighbors_sha256')
@@ -72,5 +86,5 @@ def main(mode='decay'):
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--mode',choices=['decay','omit-explicit','omit-implicit'],default='decay')
+    parser.add_argument('--mode',choices=['decay','omit-explicit','omit-implicit','implicit-decay'],default='decay')
     main(parser.parse_args().mode)

@@ -1,0 +1,51 @@
+{
+  "model": "180-day half-life on implicit neighborhood weights only",
+  "half_life_days": 180,
+  "command": [
+    "build/netflix",
+    "eval-integrated",
+    "--data",
+    "data/processed/netflix.bin",
+    "--model",
+    "artifacts/own-neighbor-implicit-decay-20261127/model.bin",
+    "--graph",
+    "artifacts/neighbors64.bin",
+    "--append-unlabeled-queries",
+    "artifacts/own-joint-cohort-source-20261126/zero-queries.bin",
+    "--predictions",
+    "artifacts/own-neighbor-implicit-decay-20261127/combined.f32"
+  ],
+  "parent_sha256": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588",
+  "checkpoint_sha256": "99afcbb202e702fc0901c075d852b8e04a8d490d547a13a43b8d4da3acda9a61",
+  "static_neighbors_sha256": "ccf81bfa29d3be643948e11658047ab537059b0336bbd9caefd0999e079800a7",
+  "temporal_neighbors_sha256": "d4949041644d6509e5b747a355770b7984f3192cd488aa6e82c7641d2350446b",
+  "source_sha256": "17395cc20b547960280d0d9936458120d38daad04bf3c01cb4a1cd4df39ef8a2",
+  "reference_sha256": "067a348fb9b17629cffb1f2257a2ca9e351377c76e9ddf7c08cf7c753cc4f740",
+  "control": {
+    "pooled": 0.8533594182193697,
+    "folds": [
+      0.8522406287664428,
+      0.8508248254185081,
+      0.8538619938594667,
+      0.8559281690871328,
+      0.8539421326935757
+    ]
+  },
+  "development": {
+    "pooled": 0.8533604085615029,
+    "folds": [
+      0.852242086861187,
+      0.8508254258376009,
+      0.8538689447498362,
+      0.855926412327969,
+      0.8539398823559088
+    ]
+  },
+  "weights": [
+    0.019374258992063003,
+    0.019558255170792613,
+    -0.009755204976350492,
+    -0.019759191083456935
+  ],
+  "accepted": false
+}
