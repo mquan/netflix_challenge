@@ -20,7 +20,7 @@ def adjustment(base, delta, y, fold):
     return held, float(joint.fit(delta[:, None], y-base)[0]), blend.metrics(held, y, fold)
 
 
-def run(parent, output, previous_screen=None):
+def run(parent, output, previous_screen=None, screen_only=False):
     output.mkdir(exist_ok=True)
     save(output/'protocol.json', dict(parent_receipt_sha256=ne.sha(parent), previous_screen_sha256=ne.sha(previous_screen) if previous_screen else None, rule='Transfer the four frozen pending corrections onto the specified verified parent. Require pooled and four improved folds against both development parents. Screen the I2R minus J1 contrast against this combination, recheck on actual replay, refit its bounded ridge-100 weight and freeze development before reading either qualifying vector.'))
     p = stable.read(parent)
@@ -55,7 +55,7 @@ def run(parent, output, previous_screen=None):
                integrated_source_sha256=arm['source_sha256'],transferred=ctrl,transfer_admitted=admitted,
                historical=score,historical_weight=w,integrated_admitted=add)
     save(output/'screen.json',rec)
-    if not admitted:
+    if screen_only or not admitted:
         return
     rec['selected'] = 'candidate'
     final = base
@@ -102,5 +102,6 @@ if __name__=='__main__':
     parser.add_argument('--parent', type=Path, default=PARENT)
     parser.add_argument('--output', type=Path, default=OUT)
     parser.add_argument('--previous-screen', type=Path)
+    parser.add_argument('--screen-only', action='store_true')
     args = parser.parse_args()
-    run(args.parent, args.output, args.previous_screen)
+    run(args.parent, args.output, args.previous_screen, args.screen_only)

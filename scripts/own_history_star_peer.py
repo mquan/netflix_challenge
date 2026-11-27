@@ -24,7 +24,7 @@ class Design(ordinal.geometry.Design):
         assert not manifest['qualifying_ratings_read'] and manifest['query_self_excluded']
         info = manifest['models']['HN1-history']
         assert ne.sha(info['receipt'])==info['receipt_sha256']
-        receipt = stable.read(info['receipt'])
+        receipt = stable.read(Path(info['receipt']))
         cmd = receipt['command']
         assert cmd[1]=='scripts/history_model.py' and cmd[cmd.index('--data')+1]=='data/processed/netflix.bin'
         assert '--init-model' not in cmd
