@@ -66,13 +66,16 @@ def main(export=False):
         delta.append(d)
     a,b = delta
     common,slope = rec['weights']
+    fixed_prediction = ne.clipped(q+ref['arms']['mean']['weights'][0]*((a+b)/2))
     q = ne.clipped(q+(common*((a+b)/2)+slope*((b-a)/2)*history_span('qual')))
     root = Path('artifacts/own-bayes-temporal-mix-20261127')
     root.mkdir(exist_ok=True)
     path = root/'selected.f32'
     q.astype('<f4').tofile(path)
     np.save(root/'known-selected.npy',ne.clipped(held))
-    hashes = dict(selected=ne.sha(path))
+    fixed_path = root/'fixed.f32'
+    fixed_prediction.astype('<f4').tofile(fixed_path)
+    hashes = dict(selected=ne.sha(path),fixed=ne.sha(fixed_path))
     rec.update(development=score,selected_sha256=hashes['selected'],qualifying_vector=str(path),
                known_vector=str(root/'known-selected.npy'),known_sha256=ne.sha(root/'known-selected.npy'),
                qualifying_hashes=hashes)
@@ -81,7 +84,10 @@ def main(export=False):
     spec=importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
     verifier=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(verifier)
-    rec['qualifying']=verifier.verify_audit(root,hashes)['selected']
+    verified=verifier.verify_audit(root,hashes)
+    rec['qualifying']=verified['selected']
+    rec['fixed_qualifying']=verified['fixed']
+    rec['qualifying_delta']={k: v['rmse']-verified['fixed'][k]['rmse'] for k,v in verified['selected'].items()}
     save(Path('experiments/OWN-bayes-temporal-mix-20261127.json'),rec)
 
 
