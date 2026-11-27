@@ -1,0 +1,58 @@
+{
+  "model": "calibration-dose",
+  "development": {
+    "pooled": 0.8536542584861885,
+    "folds": [
+      0.852568174172629,
+      0.8511737964226866,
+      0.85409580501722,
+      0.8562135143921146,
+      0.8542202844905874
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563622786629249
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574501288575873
+    }
+  },
+  "protocol": {
+    "design": "Fit one incremental multiplier for the sum of frozen forecast and peer calibration updates. Estimate it independently in each training user fold with a ridge penalty 25, bounded at [0,1]. Use the minimum training-fold multiplier for a held fold and the minimum of all five for qualifying. Require four improved development folds and a lower pooled RMSE. Development predictions are exploratory and non-nested."
+  },
+  "parent_sha256": "72cc34557094415407dfb1da0d8761e01f137365bb3ccf8d68bab331ef267011",
+  "selected_sha256": "1ec574184e5112f0b6f8e2b854f54c0a81640620e35047a0e8b2412d87de162b",
+  "qualifying_vector": "artifacts/own-calibration-dose-20261127/selected.f32",
+  "known_vector": "artifacts/own-calibration-dose-20261127/known-selected.npy",
+  "known_sha256": "775ea5a54f420b8f1a73200fbb91082f131b2e769f3876cd73affe33f50e7924",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "weight": 0.15272321992421725,
+  "fold_weights": [
+    0.4486448046455186,
+    0.2685319159439477,
+    0.15272321992421725,
+    0.4954841489862819,
+    0.48971170814194576
+  ],
+  "paired_delta_vs_parent": {
+    "source0": {
+      "delta": -5.192278359822389e-06,
+      "clustered_95_interval": [
+        -6.5947307783085125e-06,
+        -3.789825941336265e-06
+      ]
+    },
+    "source1": {
+      "delta": -4.837538412072462e-06,
+      "clustered_95_interval": [
+        -6.252218382126156e-06,
+        -3.422858442018768e-06
+      ]
+    }
+  },
+  "interval_scope": "User-clustered, conditional on fitted predictions. No adjustment for adaptive experiment selection."
+}

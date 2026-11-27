@@ -1,0 +1,51 @@
+{
+  "model": "star-shape",
+  "development": {
+    "pooled": 0.8536474155234821,
+    "folds": [
+      0.8525777462301946,
+      0.8511775798065693,
+      0.8540898111385982,
+      0.8561736563227951,
+      0.8542186599046495
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.856364838465817
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574540060938747
+    }
+  },
+  "protocol": {
+    "design": "Use a common 96-factor ordinal model under native peer visibility. Match labeled donor and unlabeled target residuals conditional on star-probability variance, skew, endpoint mass, entropy and mean interactions. Donors are exclusively ProbeX targets held out of CF96 training. Exclude the target user fold. Ridge 0.0025 per row, dose 0.35 and maximum absolute change 0.063. Require lower pooled RMSE and four improving held-user folds."
+  },
+  "parent_sha256": "72cc34557094415407dfb1da0d8761e01f137365bb3ccf8d68bab331ef267011",
+  "selected_sha256": "f188f2c72896a7fb46d012524f6b961e04ca65dea36b8b6f11c3459c6b7f299a",
+  "qualifying_vector": "artifacts/own-star-shape-20261127/selected.f32",
+  "known_vector": "artifacts/own-star-shape-20261127/known-selected.npy",
+  "known_sha256": "4597b2699eefeb31feb0a97fb8c10ae0bb4d21717a4fe7ee63d4748126733d28",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "fit_sha256": "e9b5bc15b635393c13631a901e164fc5de9c960aad68c7eba7ce6d3f1803a4a1",
+  "paired_delta_vs_parent": {
+    "source0": {
+      "delta": -2.632475467723161e-06,
+      "clustered_95_interval": [
+        -5.472240982884663e-06,
+        2.0729004743834136e-07
+      ]
+    },
+    "source1": {
+      "delta": -9.603021247084342e-07,
+      "clustered_95_interval": [
+        -3.83642109697902e-06,
+        1.915816847562151e-06
+      ]
+    }
+  },
+  "interval_scope": "User-clustered, conditional on fitted predictions. No adjustment for adaptive experiment selection."
+}
