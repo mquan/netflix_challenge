@@ -1,0 +1,28 @@
+{
+  "model": "Standalone squared-error same-day session factor added to current ensemble",
+  "gate": "Positive weight bounded at one, ridge 50, pooled and four of five user folds must improve",
+  "parent_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "source_development_sha256": "7bee709122e3212cd2b498d38494bbed9a9451e1a8a107c91db8b3fe03f2fe85",
+  "weight": 0.0,
+  "candidate": {
+    "pooled": 0.8534303745760058,
+    "folds": [
+      0.8523208981444496,
+      0.8509321405228472,
+      0.8539694096171828,
+      0.8559010082570354,
+      0.8540297296698273
+    ]
+  },
+  "control": {
+    "pooled": 0.8534301227295137,
+    "folds": [
+      0.8523208981444496,
+      0.8509321405228472,
+      0.8539694096171828,
+      0.8559010082570354,
+      0.8540284713605024
+    ]
+  },
+  "accepted": false
+}
