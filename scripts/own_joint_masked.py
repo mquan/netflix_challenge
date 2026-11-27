@@ -61,9 +61,10 @@ def main(parent_receipt=None, output=OUT):
     print(rec, flush=True)
     if ok:
         np.save(output/'known-selected.npy',held)
+        del base, held, f, y, ix, ref, x, val
+        solo = joint.await_freeze(masked.OUT)
         qb = (joint.await_freeze(JOINT) if parent_receipt is None else
               joint.read_float(parent['qualifying_vector'],parent['selected_sha256'])).astype(float)
-        solo = joint.await_freeze(masked.OUT)
         r = stable.read(masked.OUT/'freeze.json')
         assert r['selection'] == source
         raw = joint.read_float(masked.OUT/'A2e/model.f32',r['model_sha256'])
