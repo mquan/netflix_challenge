@@ -187,6 +187,7 @@ void command_rbm(const std::vector<std::string> &args, bool eval_only) {
   const uint32_t epochs = uint_after(args, "--iterations", 60);
   const uint32_t patience = uint_after(args, "--patience", 6);
   // Save every epoch (ending at --iterations) instead of the best probe epoch.
+  const bool wait_for_space = std::find(args.begin(), args.end(), "--wait-for-checkpoint-space") != args.end();
   const bool fixed_epoch = std::find(args.begin(), args.end(), "--fixed-epoch") != args.end();
   const uint32_t batch = uint_after(args, "--batch", 1000);
   const uint32_t seed = uint_after(args, "--seed", 2026);
@@ -376,7 +377,18 @@ void command_rbm(const std::vector<std::string> &args, bool eval_only) {
     const double score = eval_rbm(d, m, threads, po, probe_order, pred, &f);
     if (!std::isfinite(score)) fail("non-finite rbm run");
     if (fixed_epoch || score < best) {
-      best = std::min(best, score); stale = 0; save_rbm(model_path, m, fingerprint); export_predictions();
+      best = std::min(best, score); stale = 0;
+      for (;;) {
+        try {
+          save_rbm(model_path, m, fingerprint);
+          export_predictions();
+          break;
+        } catch (const std::exception &) {
+          if (!wait_for_space || errno != ENOSPC) throw;
+          std::cerr << "Checkpoint write ran out of space; retrying epoch " << epoch << std::endl;
+          std::this_thread::sleep_for(std::chrono::seconds(60));
+        }
+      }
     } else {
       ++stale;
     }

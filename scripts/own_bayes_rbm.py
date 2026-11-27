@@ -118,7 +118,7 @@ def main():
             cmd[cmd.index(flag)+1]=str(value)
         if previous:
             cmd[cmd.index("--init-model")+1]=str(previous)
-        cmd+=["--fixed-epoch"]
+        cmd+=["--fixed-epoch","--wait-for-checkpoint-space"]
         save(OUT/("stage-"+str(j)+".json"),dict(command=cmd,data_sha256=meta["outputs"][data.name],binary_sha256=ne.sha(Path(cmd[0]))))
         with (OUT/("stage-"+str(j)+".log")).open("w") as log:
             subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,check=True)
