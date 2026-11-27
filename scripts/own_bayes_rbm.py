@@ -105,10 +105,13 @@ def main():
     ds=load(data)
     assert not ds["probe"]["rating"].any() and len(ds["probe"])==meta["qualifying_count"]
     del ds
-    subprocess.run(["make","build/netflix"],check=True)
+    binary=OUT/"fixed-rbm"
+    subprocess.run(["c++","-O3","-DNDEBUG","-std=c++17","-Wno-deprecated-declarations","scripts/own_fixed_rbm.cpp",
+                    "-framework","Accelerate","-o",str(binary)],check=True)
     previous=None
     for j,(original,epochs) in enumerate(recipes[best]):
         cmd=list(original)
+        cmd[0]=str(binary)
         model=OUT/(str(j)+".bin")
         pred=OUT/(str(j)+".f32")
         for flag,value in (("--data",data),("--model",model),("--predictions",pred),("--iterations",epochs)):

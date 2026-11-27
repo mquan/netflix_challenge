@@ -1697,7 +1697,7 @@ void usage() {
       << "  netflix temporal-neighborhood --data FILE --graph FILE --model FILE "
          "--predictions FILE [--time-model FILE] [--iterations N] [--fixed-epoch]\n"
       << "  netflix eval-temporal-neighborhood --data FILE --graph FILE --model FILE "
-         "--predictions FILE\n"
+         "--predictions FILE [--append-unlabeled-queries FILE]\n"
       << "  netflix knn --data FILE --graph FILE --time-model FILE "
          "--predictions FILE [--support FILE] [--neighbors N] [--power X] [--shrink X]\n"
       << "  netflix user-knn --data FILE --joint-model FILE --predictions FILE "
