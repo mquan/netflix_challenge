@@ -8,4 +8,8 @@ OUT = Path('artifacts/own-implicit-popularity-pair-20261127')
 
 if __name__ == '__main__':
     assert implicit.PARENT == popularity.PARENT
-    pair.run(implicit.PARENT, [implicit.OUT, popularity.OUT], ['implicit', 'popularity'], OUT)
+    stages = [implicit.OUT, popularity.OUT]
+    if all(pair.stable.read(stage/'freeze.json')['selected'] == 'candidate' for stage in stages):
+        pair.run(implicit.PARENT, stages, ['implicit', 'popularity'], OUT)
+    else:
+        print('Joint fit skipped because an individual correction failed the development gate.')
