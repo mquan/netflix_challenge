@@ -1,0 +1,34 @@
+{
+  "model": "Rating session calibration",
+  "development": {
+    "pooled": 0.8536393397800479,
+    "folds": [
+      0.8525610724589598,
+      0.8511463235225145,
+      0.854083766138318,
+      0.8561912709752536,
+      0.8542145399143223
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563568604390234
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574428674287395
+    }
+  },
+  "protocol": {
+    "design": "Match residual means conditional on same-day and nearby rating counts, within-profile date percentile, distances to preceding and following sessions, mean user rating, and shrinkage of same-day rating shifts. Use only the original base training ratings to construct features. Include fixed interactions with the common forecast. Exclude each user fold from donors. Fixed ridge .0025 per row, dose .35, cap .063. Require lower pooled RMSE and four improved folds."
+  },
+  "parent_sha256": "1ec574184e5112f0b6f8e2b854f54c0a81640620e35047a0e8b2412d87de162b",
+  "selected_sha256": "73f8dacbb90505d5bcc48884b41e64060a11e29f7a030676001a35fab76645f0",
+  "qualifying_vector": "artifacts/own-session-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-session-moments-20261127/known-selected.npy",
+  "known_sha256": "afad94a092d1b805d417630065eff5e73e27d1e5e960ea4b1c7fd3c922baad9b",
+  "fit_sha256": "0e576101178a20f32d40d1060b91a87534185d85f81249258d0c880f61a1dcff",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

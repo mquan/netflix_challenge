@@ -32,11 +32,14 @@ predictions from models we trained on the Netflix ratings.
 | Conditional calibration using disagreements among our trained models | 0.85638755 | 0.85747920 |
 | Calibration using the other original Probe ratings visible for each user | 0.85636747 | 0.85745497 |
 | CF96 star-probability calibration | 0.85636484 | 0.85745401 |
-| Increased forecast and peer calibration weights | **0.85636228** | **0.85745013** |
+| Increased forecast and peer calibration weights | 0.85636228 | 0.85745013 |
+| Rating-session calibration | **0.85635686** | **0.85744287** |
 
-The best frozen ensemble clears source0 and is **0.00020013 above target on source1**. Five development user folds favored increasing the two calibration updates. Applying the smallest of the five increases, 15.27%, improved both qualifying scores. [Calibration weight receipt](experiments/OWN-calibration-dose-20261127.json)
+The best frozen ensemble clears source0 and is **0.00019287 above target on source1**. Session calibration uses the dates and ratings in the original training history, including how many movies a user rated on the target date. [Session calibration receipt](experiments/OWN-session-moments-20261127.json)
 
-The two latest comparisons share the same peer-conditioned parent. That parent matches the visibility of other ratings when estimating user-level corrections and improved all five development folds. [Peer calibration receipt](experiments/OWN-peer-moments-20261127.json)
+For its parent, five development user folds favored increasing the two calibration updates. Applying the smallest of the five increases, 15.27%, improved both qualifying scores. [Calibration weight receipt](experiments/OWN-calibration-dose-20261127.json)
+
+The star-probability and calibration-weight comparisons share the same peer-conditioned parent. That parent matches the visibility of other ratings when estimating user-level corrections and improved all five development folds. [Peer calibration receipt](experiments/OWN-peer-moments-20261127.json)
 
 Its parent used disagreements among locally trained models to calibrate forecasts. [Conditional calibration receipt](experiments/OWN-forecast-moments-20261127.json)
 
