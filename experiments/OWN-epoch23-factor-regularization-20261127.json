@@ -1,0 +1,54 @@
+{
+  "model": "J3 minus J2 rank-128 correction weighted by user and movie activity",
+  "parent_sha256": "b59e7e729f8f186a2b3c822f3741a111c2e337aaa2ce3049d3ee60c715e84aef",
+  "signals": {
+    "J3-joint128-reg005": "734ab73bfc65e63ee173c202d16adc8b808a69a9573dc6feddebac314dbe7f42",
+    "J2-joint128-reg02": "b078cc3df02a797045e179b9fddf8d149e5d7a9daff2536292bf3ac503bda2a8"
+  },
+  "control": {
+    "pooled": 0.8533896908803424,
+    "folds": [
+      0.8522593883985802,
+      0.8508596336306432,
+      0.8538804900651168,
+      0.8559599287616921,
+      0.8539896256124455
+    ]
+  },
+  "development": {
+    "pooled": 0.8533707555141048,
+    "folds": [
+      0.8522515507375726,
+      0.8508460249409586,
+      0.8538683842394786,
+      0.8559316164607668,
+      0.8539568760790612
+    ]
+  },
+  "weights": [
+    0.047169602533803735,
+    0.03714853143308701,
+    -0.031084891461308318,
+    0.011247302875945123
+  ],
+  "accepted": true,
+  "qualifying_hashes": {
+    "selected": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e"
+  },
+  "selected_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "qualifying_vector": "artifacts/own-epoch23-factor-regularization-20261127/selected.f32",
+  "known_vector": "artifacts/own-epoch23-factor-regularization-20261127/known-selected.npy",
+  "known_sha256": "016de2a6554c34a9576701e05f9098a46bfc123a9e24a479991ec92cc343cf6b",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561720983172589
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572775932408133
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

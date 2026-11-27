@@ -54,9 +54,10 @@ predictions from models we trained on the Netflix ratings.
 | Epoch-17 integrated correction weighted by user and movie rating counts | 0.85618263 | 0.85729486 |
 | Epoch-23 integrated correction weighted by user and movie rating counts | 0.85617901 | 0.85729118 |
 | Epoch-23 ensemble with activity-weighted K1 user-neighborhood correction | 0.85618063 | 0.85729052 |
-| K1 ensemble with matched J6 and J7 frequency-factor correction | **0.85617920** | **0.85728793** |
+| K1 ensemble with matched J6 and J7 frequency-factor correction | 0.85617920 | 0.85728793 |
+| Frequency-factor ensemble with activity-weighted J3 minus J2 | **0.85617210** | **0.85727759** |
 
-The lowest verified worst-group RMSE is **0.85728793**, leaving **0.00003793** on source1. The correction uses the prediction difference between two locally trained 128-factor models with the same warm start, one with frequency-specific factors. All 2,817,131 frozen predictions were reconstructed. [Frequency-factor receipt](experiments/OWN-epoch23-frequency-factors-20261127.json)
+The lowest verified worst-group RMSE is **0.85727759**, leaving **0.00002759** on source1. The latest addition uses predictions from two locally trained rank-128 models with different regularization. All 2,817,131 frozen predictions were reconstructed. [Regularization contrast receipt](experiments/OWN-epoch23-factor-regularization-20261127.json)
 
 Its parent uses a cosine similarity kernel on 16 movie coordinates. A separate correction for the direction of time achieves 0.85622689 on source0. [Cosine similarity receipt](experiments/OWN-cosine-affinity-20261127.json) · [Directional timing receipt](experiments/OWN-directional-neighbors-20261127.json)
 
