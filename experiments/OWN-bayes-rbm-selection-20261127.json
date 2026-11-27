@@ -1,0 +1,246 @@
+{
+  "control": {
+    "pooled": 0.8537143998041364,
+    "folds": [
+      0.8525740468082279,
+      0.8511861797708682,
+      0.8540208720551504,
+      0.8565160663750964,
+      0.8542732991940444
+    ]
+  },
+  "selected": "P4C",
+  "arms": {
+    "P2": {
+      "candidate": {
+        "pooled": 0.8537120729395931,
+        "folds": [
+          0.8525604822597955,
+          0.8511822888559119,
+          0.8540213880807948,
+          0.8565390971320163,
+          0.8542555302815071
+        ]
+      },
+      "weight": 0.018107932472032774,
+      "stages": [
+        [
+          [
+            "build/netflix",
+            "rbm",
+            "--data",
+            "data/processed/netflix.bin",
+            "--model",
+            "artifacts/P2-rbm200-cond.bin",
+            "--predictions",
+            "artifacts/P2-rbm200-cond.f32",
+            "--hidden",
+            "200",
+            "--iterations",
+            "150",
+            "--threads",
+            "6",
+            "--patience",
+            "6",
+            "--learning-rate",
+            ".005",
+            "--visible-rate",
+            ".004",
+            "--conditional-rate",
+            ".003",
+            "--decay",
+            ".985",
+            "--conditional-biases",
+            "--user-bias-rate",
+            ".01",
+            "--day-bias-rate",
+            ".03",
+            "--frequency-bias-rate",
+            ".012"
+          ],
+          72
+        ]
+      ],
+      "original_sha256": "c54a35daf5d9533fe039bf6a11e5050122ea4346c61192ca3800107f947723d9"
+    },
+    "P3C": {
+      "candidate": {
+        "pooled": 0.8537048490353201,
+        "folds": [
+          0.8525319372818373,
+          0.851178604287301,
+          0.8540056032507259,
+          0.8565767751243768,
+          0.8542295851934847
+        ]
+      },
+      "weight": 0.031928633504892716,
+      "stages": [
+        [
+          [
+            "build/netflix",
+            "rbm",
+            "--data",
+            "data/processed/netflix.bin",
+            "--model",
+            "artifacts/P3-rbm200-s7.bin",
+            "--predictions",
+            "artifacts/P3-rbm200-s7.f32",
+            "--hidden",
+            "200",
+            "--iterations",
+            "120",
+            "--threads",
+            "6",
+            "--patience",
+            "6",
+            "--seed",
+            "7",
+            "--learning-rate",
+            ".005",
+            "--visible-rate",
+            ".004",
+            "--conditional-rate",
+            ".003",
+            "--decay",
+            ".985"
+          ],
+          58
+        ],
+        [
+          [
+            "build/netflix",
+            "rbm",
+            "--data",
+            "data/processed/netflix.bin",
+            "--init-model",
+            "artifacts/P3-rbm200-s7.bin",
+            "--start-epoch",
+            "59",
+            "--model",
+            "artifacts/P3C-rbm200-s7-cond.bin",
+            "--predictions",
+            "artifacts/P3C-rbm200-s7-cond.f32",
+            "--hidden",
+            "200",
+            "--iterations",
+            "118",
+            "--threads",
+            "8",
+            "--patience",
+            "6",
+            "--seed",
+            "7",
+            "--learning-rate",
+            ".005",
+            "--visible-rate",
+            ".004",
+            "--conditional-rate",
+            ".003",
+            "--decay",
+            ".985",
+            "--conditional-biases",
+            "--user-bias-rate",
+            ".01",
+            "--day-bias-rate",
+            ".03",
+            "--frequency-bias-rate",
+            ".012"
+          ],
+          118
+        ]
+      ],
+      "original_sha256": "bffa26b3ff99b258740da3910151f2f65d2a5d1c2caab94fa1e71e24639f7fb9"
+    },
+    "P4C": {
+      "candidate": {
+        "pooled": 0.8537033904743732,
+        "folds": [
+          0.8525312116459893,
+          0.8511807524875559,
+          0.8540018202568366,
+          0.8565725366053221,
+          0.8542288910122887
+        ]
+      },
+      "weight": 0.02953299382679072,
+      "stages": [
+        [
+          [
+            "build/netflix",
+            "rbm",
+            "--data",
+            "data/processed/netflix.bin",
+            "--model",
+            "artifacts/P4-rbm300.bin",
+            "--predictions",
+            "artifacts/P4-rbm300.f32",
+            "--hidden",
+            "300",
+            "--iterations",
+            "120",
+            "--threads",
+            "6",
+            "--patience",
+            "6",
+            "--weight-cost",
+            ".001",
+            "--learning-rate",
+            ".005",
+            "--visible-rate",
+            ".004",
+            "--conditional-rate",
+            ".003",
+            "--decay",
+            ".985"
+          ],
+          54
+        ],
+        [
+          [
+            "build/netflix",
+            "rbm",
+            "--data",
+            "data/processed/netflix.bin",
+            "--init-model",
+            "artifacts/P4-rbm300.bin",
+            "--start-epoch",
+            "55",
+            "--model",
+            "artifacts/P4C-rbm300-cond.bin",
+            "--predictions",
+            "artifacts/P4C-rbm300-cond.f32",
+            "--hidden",
+            "300",
+            "--iterations",
+            "130",
+            "--threads",
+            "6",
+            "--patience",
+            "6",
+            "--weight-cost",
+            ".001",
+            "--learning-rate",
+            ".005",
+            "--visible-rate",
+            ".004",
+            "--conditional-rate",
+            ".003",
+            "--decay",
+            ".985",
+            "--conditional-biases",
+            "--user-bias-rate",
+            ".01",
+            "--day-bias-rate",
+            ".03",
+            "--frequency-bias-rate",
+            ".012"
+          ],
+          108
+        ]
+      ],
+      "original_sha256": "a2bdfaefdcceff07400eb302557440adde866b09d1a2236895b6b560e5fde2bb"
+    }
+  },
+  "qualifying_hashes": {}
+}
