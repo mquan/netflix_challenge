@@ -20,10 +20,10 @@ def adjustment(base, delta, y, fold):
     return held, float(joint.fit(delta[:, None], y-base)[0]), blend.metrics(held, y, fold)
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    save(OUT/'protocol.json', dict(rule='Transfer the four frozen pending corrections onto the popularity parent. Require pooled and four improved folds against both development parents. Screen the I2R minus J1 contrast against this combination, recheck on actual replay, refit its bounded ridge-100 weight and freeze development before reading either qualifying vector.'))
-    p = stable.read(PARENT)
+def run(parent, output, previous_screen=None):
+    output.mkdir(exist_ok=True)
+    save(output/'protocol.json', dict(parent_receipt_sha256=ne.sha(parent), previous_screen_sha256=ne.sha(previous_screen) if previous_screen else None, rule='Transfer the four frozen pending corrections onto the specified verified parent. Require pooled and four improved folds against both development parents. Screen the I2R minus J1 contrast against this combination, recheck on actual replay, refit its bounded ridge-100 weight and freeze development before reading either qualifying vector.'))
+    p = stable.read(parent)
     old = stable.read(pending.PARENT)
     four = stable.read(pending.OUT/'selection.json')
     assert four['selected']=='candidate' and four['parent_sha256']==old['selected_sha256']
@@ -36,6 +36,10 @@ def main():
     f = ne.user_folds(ne.history('probex','user_idxs'))
     ctrl = blend.metrics(base,y,f)
     admitted = all(ret.qualifies(ctrl,r) for r in (p['development'],four['candidate']))
+    previous = stable.read(previous_screen) if previous_screen else None
+    if previous:
+        assert previous['pending_known_sha256']==four['known_sha256'] and previous['transfer_admitted']
+        admitted = admitted and ret.qualifies(ctrl,previous['transferred'])
     screen = stable.read(integrated.OUT/'selection.json')
     assert screen['selected']=='I2R'
     arm = screen['arms']['I2R']
@@ -45,12 +49,15 @@ def main():
     orig = joint.read_float(integrated.bayes.BANK/'051.f32',arm['source_sha256'])
     _,w,score = adjustment(base,orig[ix].astype(float)-anchor[ix],y,f)
     add = admitted and ret.qualifies(score,ctrl)
+    if previous and previous['integrated_admitted']:
+        add = add and ret.qualifies(score,previous['historical'])
     rec = dict(parent_sha256=p['selected_sha256'],pending_known_sha256=four['known_sha256'],
                integrated_source_sha256=arm['source_sha256'],transferred=ctrl,transfer_admitted=admitted,
                historical=score,historical_weight=w,integrated_admitted=add)
-    save(OUT/'screen.json',rec)
+    save(output/'screen.json',rec)
     if not admitted:
         return
+    rec['selected'] = 'candidate'
     final = base
     w = 0.
     if add:
@@ -65,9 +72,9 @@ def main():
             rec['replay_candidate'] = actual
             if ret.qualifies(actual,ctrl):
                 final,w = fitted,weight
-    np.save(OUT/'known-selected.npy',final)
-    rec.update(weight=w,candidate=blend.metrics(final,y,f),known_sha256=ne.sha(OUT/'known-selected.npy'))
-    save(OUT/'selection.json',rec)
+    np.save(output/'known-selected.npy',final)
+    rec.update(weight=w,candidate=blend.metrics(final,y,f),known_sha256=ne.sha(output/'known-selected.npy'))
+    save(output/'selection.json',rec)
     four_q = joint.await_freeze(pending.OUT)
     old_q = joint.read_float(old['qualifying_vector'],old['selected_sha256'])
     parent_q = joint.read_float(p['qualifying_vector'],p['selected_sha256'])
@@ -79,15 +86,21 @@ def main():
         check = joint.read_float(integrated.OUT/'selected.f32',ir['qualifying_hashes']['selected'])
         np.testing.assert_array_equal(ne.clipped(prior_q.astype(float)+ir['weight']*d).astype('<f4'),check)
         q = ne.clipped(q+w*d)
-    q.astype('<f4').tofile(OUT/'selected.f32')
-    rec['qualifying_hashes'] = dict(selected=ne.sha(OUT/'selected.f32'))
-    save(OUT/'freeze.json',rec)
-    ne.audit(OUT,ne.LABELS)
+    q.astype('<f4').tofile(output/'selected.f32')
+    rec['qualifying_hashes'] = dict(selected=ne.sha(output/'selected.f32'))
+    save(output/'freeze.json',rec)
+    ne.audit(output,ne.LABELS)
     spec = importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.verify_audit(OUT,rec['qualifying_hashes'])
+    mod.verify_audit(output,rec['qualifying_hashes'])
 
 
 if __name__=='__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--parent', type=Path, default=PARENT)
+    parser.add_argument('--output', type=Path, default=OUT)
+    parser.add_argument('--previous-screen', type=Path)
+    args = parser.parse_args()
+    run(args.parent, args.output, args.previous_screen)
