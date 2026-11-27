@@ -52,9 +52,10 @@ predictions from models we trained on the Netflix ratings.
 | Rating-threshold surprises from other visible ratings by the same user | 0.85622533 | 0.85732964 |
 | Ordinal-peer ensemble with epoch-17 integrated factors relative to J1 | 0.85620912 | 0.85732294 |
 | Epoch-17 integrated correction weighted by user and movie rating counts | 0.85618263 | 0.85729486 |
-| Epoch-23 integrated correction weighted by user and movie rating counts | **0.85617901** | **0.85729118** |
+| Epoch-23 integrated correction weighted by user and movie rating counts | 0.85617901 | 0.85729118 |
+| Epoch-23 ensemble with activity-weighted K1 user-neighborhood correction | **0.85618063** | **0.85729052** |
 
-The lowest verified worst-group RMSE is **0.85729118**, leaving **0.00004118** on source1. The fresh epoch-23 refit improved both groups relative to epoch 17, and all 2,817,131 frozen predictions were reconstructed. [Epoch-23 receipt](experiments/OWN-integrated-activity-epoch23-20261127.json)
+The lowest verified worst-group RMSE is **0.85729052**, leaving **0.00004052** on source1. The K1 correction improved source1 by 0.00000066 and increased source0 by 0.00000163. All 2,817,131 frozen predictions were reconstructed. [K1 correction receipt](experiments/OWN-epoch23-k1-neighbors-20261127.json)
 
 Its parent uses a cosine similarity kernel on 16 movie coordinates. A separate correction for the direction of time achieves 0.85622689 on source0. [Cosine similarity receipt](experiments/OWN-cosine-affinity-20261127.json) · [Directional timing receipt](experiments/OWN-directional-neighbors-20261127.json)
 

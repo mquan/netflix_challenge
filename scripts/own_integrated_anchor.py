@@ -14,6 +14,48 @@ def gates(role):
     return np.column_stack((np.ones(len(c)),c))
 
 
+def screen(p,base,d):
+    y=ne.history('probex','ratings').astype(float)
+    f=ne.user_folds(ne.history('probex','user_idxs'))
+    g=gates('probex')
+    x=d[:,None]*g
+    def fit(mask):
+        z=x[mask]
+        return np.linalg.solve(z.T@z+np.diag([100,400,400,400]),z.T@(y-base)[mask])
+    held=base.copy()
+    for k in range(5):
+        val=f==k
+        held[val]+=d[val]*(g[val]@fit(~val)).clip(-.25,.25)
+    held=ne.clipped(held)
+    ctrl=blend.metrics(base,y,f)
+    np.testing.assert_allclose(ctrl['folds'],p['development']['folds'],atol=1e-12,rtol=0)
+    score=blend.metrics(held,y,f)
+    ok=ret.qualifies(score,ctrl)
+    w=fit(slice(None))
+    return held,ctrl,score,w,ok
+
+
+def freeze(root,rec,held,q,delta,w):
+    root.mkdir(exist_ok=True)
+    g=gates('qual')
+    path=root/'selected.f32'
+    ne.clipped(q+delta*(g@w).clip(-.25,.25)).astype('<f4').tofile(path)
+    np.save(root/'known-selected.npy',held)
+    hashes=dict(selected=ne.sha(path))
+    rec.update(qualifying_hashes=hashes,selected_sha256=hashes['selected'],qualifying_vector=str(path),
+               known_vector=str(root/'known-selected.npy'),known_sha256=ne.sha(root/'known-selected.npy'))
+    save(root/'freeze.json',rec)
+    stored=joint.read_float(path,hashes['selected'])
+    for start in range(0,len(q),4096):
+        sl=slice(start,start+4096)
+        np.testing.assert_array_equal(stored[sl],ne.clipped(q[sl]+delta[sl]*(g[sl]@w).clip(-.25,.25)).astype('<f4'))
+    ne.audit(root,ne.LABELS)
+    spec=importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
+    verifier=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    rec.update(qualifying=verifier.verify_audit(root,hashes)['selected'],reconstructed_rows=len(q),different_float32_values=0)
+
+
 def main(trajectory=False):
     from own_resumed_factors import OUT
     root=ROOT
@@ -38,23 +80,7 @@ def main(trajectory=False):
         d=newer[rows].astype(float)-older[rows]
     else:
         d=raw[rows].astype(float)-base
-    y=ne.history('probex','ratings').astype(float)
-    f=ne.user_folds(ne.history('probex','user_idxs'))
-    g=gates('probex')
-    x=d[:,None]*g
-    def fit(mask):
-        z=x[mask]
-        return np.linalg.solve(z.T@z+np.diag([100,400,400,400]),z.T@(y-base)[mask])
-    held=base.copy()
-    for k in range(5):
-        val=f==k
-        held[val]+=d[val]*(g[val]@fit(~val)).clip(-.25,.25)
-    held=ne.clipped(held)
-    ctrl=blend.metrics(base,y,f)
-    np.testing.assert_allclose(ctrl['folds'],p['development']['folds'],atol=1e-12,rtol=0)
-    score=blend.metrics(held,y,f)
-    ok=ret.qualifies(score,ctrl)
-    w=fit(slice(None))
+    held,ctrl,score,w,ok=screen(p,base,d)
     name='Activity-weighted change from epochs 17 to 23' if trajectory else 'Independent signed J1 correction by training user and movie support'
     rec=dict(model=name,parent_sha256=p['selected_sha256'],
              reference_sha256=selected['reference_sha256'],control=ctrl,development=score,weights=w.tolist(),accepted=bool(ok))
@@ -76,23 +102,7 @@ def main(trajectory=False):
             np.testing.assert_array_equal(replay.astype('<f4'),joint.read_float(traj['qualifying_vector'],traj['selected_sha256']))
         else:
             delta=raw[1408395:].astype(float)-q
-        g=gates('qual')
-        path=root/'selected.f32'
-        ne.clipped(q+delta*(g@w).clip(-.25,.25)).astype('<f4').tofile(path)
-        np.save(root/'known-selected.npy',held)
-        hashes=dict(selected=ne.sha(path))
-        rec.update(qualifying_hashes=hashes,selected_sha256=hashes['selected'],qualifying_vector=str(path),
-                   known_vector=str(root/'known-selected.npy'),known_sha256=ne.sha(root/'known-selected.npy'))
-        save(root/'freeze.json',rec)
-        stored=joint.read_float(path,hashes['selected'])
-        for start in range(0,len(q),4096):
-            sl=slice(start,start+4096)
-            np.testing.assert_array_equal(stored[sl],ne.clipped(q[sl]+delta[sl]*(g[sl]@w).clip(-.25,.25)).astype('<f4'))
-        ne.audit(root,ne.LABELS)
-        spec=importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
-        verifier=importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(verifier)
-        rec.update(qualifying=verifier.verify_audit(root,hashes)['selected'],reconstructed_rows=len(q),different_float32_values=0)
+        freeze(root,rec,held,q,delta,w)
     save(result,rec)
     print(score,ok,rec.get('qualifying'))
 
