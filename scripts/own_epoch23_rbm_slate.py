@@ -9,7 +9,13 @@ ROOT=Path('artifacts/own-epoch23-rbm-slate-20261127')
 RESULT=Path('experiments/OWN-epoch23-rbm-slate-20261127.json')
 
 
-def main():
+def main(trajectory=False):
+    root,result=ROOT,RESULT
+    model='Mean joint minus single-movie conditional RBM prediction at epochs 30 and 60'
+    if trajectory:
+        root=Path('artifacts/own-epoch23-rbm-trajectory-20261127')
+        result=Path('experiments/OWN-epoch23-rbm-trajectory-20261127.json')
+        model='Epoch60 minus epoch30 native conditional RBM prediction by rating counts'
     parent=stable.read(PARENT)
     assert ne.sha(parent['known_vector'])==parent['known_sha256']
     src=stable.read(rbm.OUT/'freeze.json')
@@ -25,17 +31,22 @@ def main():
         assert len(matrix)==len(visible)+2817131
         arms.append(matrix)
     def delta(rows):
+        if trajectory:
+            return arms[1][rows,0].astype(float)-arms[0][rows,0]
         return sum(m[rows,3].astype(float)-m[rows,2] for m in arms)/len(arms)
     held,ctrl,score,w,ok=screen(parent,np.load(parent['known_vector']),delta(ix))
-    rec=dict(model='Mean joint minus single-movie conditional RBM prediction at epochs 30 and 60',
+    rec=dict(model=model,
              parent_sha256=parent['selected_sha256'],signals=hashes,control=ctrl,development=score,
              weights=w.tolist(),accepted=bool(ok))
     if ok:
         q=joint.read_float(parent['qualifying_vector'],parent['selected_sha256']).astype(float)
-        freeze(ROOT,rec,held,q,delta(slice(len(visible),None)),w)
-    save(RESULT,rec)
+        freeze(root,rec,held,q,delta(slice(len(visible),None)),w)
+    save(result,rec)
     print(score,ok,rec.get('qualifying'))
 
 
 if __name__=='__main__':
-    main()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trajectory",action="store_true")
+    main(parser.parse_args().trajectory)
