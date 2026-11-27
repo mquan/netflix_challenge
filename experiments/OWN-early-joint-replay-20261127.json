@@ -1,0 +1,32 @@
+{
+  "model": "joint",
+  "development": {
+    "pooled": 0.8533882548224189,
+    "folds": [
+      0.8522389199491415,
+      0.8508684818161525,
+      0.853903880842356,
+      0.8559743108024646,
+      0.8539565019269013
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562083454895907
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573247963406114
+    }
+  },
+  "weights": [
+    0.03247003882536055,
+    0.04182162431246101
+  ],
+  "parent_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "selected_sha256": "1ea9be78ed84604c1b33fffde8bd2ee8d63ea4f1add74f0274bf9037fd71e8dd",
+  "qualifying_vector": "artifacts/own-early-integrated-20261127/joint/selected.f32",
+  "known_vector": "artifacts/own-early-integrated-20261127/joint/known-selected.npy",
+  "known_sha256": "d5a90ffc11066230de5f3052a8b2cf5c29f7b9a3f893ce784dcb27c7609eb8a4"
+}

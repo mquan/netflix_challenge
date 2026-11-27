@@ -1,0 +1,37 @@
+{
+  "accepted": true,
+  "development": {
+    "pooled": 0.853376441339508,
+    "folds": [
+      0.8522150452070802,
+      0.850853950314848,
+      0.8538718848440172,
+      0.8559777708225009,
+      0.8539642046593172
+    ]
+  },
+  "weights": [
+    0.03788441974814958
+  ],
+  "known_vector": "artifacts/own-epoch23-session-masked-20261127/session/known-selected.npy",
+  "known_sha256": "a38bcbd8d09e377a332bd76c41b364841e256dcece3e53676a8b905c90711131",
+  "model": "session",
+  "parent_sha256": "695b86f8a6badca73ccbe9556eee8b9b89b497df998585e6a8de7bb00a834ecd",
+  "qualifying_hashes": {
+    "selected": "4c6efef1bf11405a3f95fa90eb0e88bd749bc8c5cc16e1746effd33555112298"
+  },
+  "qualifying_vector": "artifacts/own-epoch23-session-masked-20261127/session/selected.f32",
+  "selected_sha256": "4c6efef1bf11405a3f95fa90eb0e88bd749bc8c5cc16e1746effd33555112298",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561871214140869
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572985086246876
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
