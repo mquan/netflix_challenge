@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import importlib.util
 import numpy as np
+import own_pending_three as three
 import own_session_transfer as session
 import own_pending_integrated as pending
 from own_pending_integrated import integrated, joint, ne, ret, stable, blend, save
@@ -38,7 +39,7 @@ def main(stage,export):
     anchor=joint.read_float(ref['vector'],arm['reference_sha256'])
     checks=[ctrl]
     if not export:
-        save(root/'protocol.json',dict(rule='Test a nonnegative bounded ridge-100 weight on the verified I2R minus J1 forecast; repeat on the actual replay before qualification. The joint fit adds ordinal minus squared session forecasts and must improve on both standalone corrections in pooled RMSE and four held-user folds.',stage=stage,parent_sha256=p['selected_sha256']))
+        save(root/'protocol.json',dict(rule='Test a nonnegative bounded ridge-100 weight on the verified I2R minus J1 forecast; repeat on the actual replay before qualification. The joint fit adds ordinal minus squared session forecasts and must improve on both standalone corrections in pooled RMSE and four held-user folds. The masked-joint stage adds A2e minus A2h and also requires improvement over the two-model combination and the standalone transformer correction.',stage=stage,parent_sha256=p['selected_sha256']))
         orig=joint.read_float(integrated.bayes.BANK/'051.f32',arm['source_sha256'])
     else:
         if stable.read(root/'screen.json')['selected']=='control':
@@ -50,7 +51,7 @@ def main(stage,export):
         orig=np.memmap(integrated.OUT/'combined.f32','<f4','r')
         np.testing.assert_array_equal(orig[:1408395],np.fromfile(integrated.OUT/'stage-1.f32','<f4'))
     cols=[orig[ix].astype(float)-anchor[ix]]
-    if stage=='joint':
+    if stage in ('joint','masked-joint'):
         first=stable.read(OUT/'integrated'/('replay-selection.json' if export else 'screen.json'))
         if first['selected']=='candidate':
             checks.append(first['candidate'])
@@ -59,6 +60,19 @@ def main(stage,export):
         checks.append(sq['candidate'])
         s=stable.read(session.contrast.OUT/'selection.json')
         cols.append(session.pending.session_direction(s,'probex'))
+    if stage=='masked-joint':
+        pair=stable.read(OUT/'joint'/('replay-selection.json' if export else 'screen.json'))
+        if pair['selected']=='candidate':
+            checks.append(pair['candidate'])
+        masked_solo=stable.read(Path('artifacts/own-ordinal-masked-20261127/selection.json'))
+        assert masked_solo['parent_known_sha256']==p['known_sha256'] and masked_solo['selected']=='candidate'
+        checks.append(masked_solo['candidate'])
+        source=stable.read(Path('experiments/OWN-masked-family-selection-20261127.json'))
+        assert source['selected']=='A2e'
+        ma=source['arms']['A2e']
+        reference,label=three.masked.reference('A2e',ix)
+        assert label==ma['reference']
+        cols.append(joint.read_float(three.masked.bayes.BANK/'076.f32',ma['column_sha256'])[ix].astype(float)-reference)
     held,w,score=evaluate(b,np.column_stack(cols),y,f)
     ok=all(ret.qualifies(score,r) for r in checks)
     rec=dict(selected='candidate' if ok else 'control',candidate=score,controls=checks,
@@ -73,12 +87,14 @@ def main(stage,export):
     np.testing.assert_array_equal(rebuilt,joint.read_float(integrated.OUT/'selected.f32',fr['qualifying_hashes']['selected']))
     q=joint.read_float(p['qualifying_vector'],p['selected_sha256']).astype(float)
     pred=q+w[0]*delta
-    if stage=='joint':
+    if stage in ('joint','masked-joint'):
         ds=session.pending.session_direction(s,'qual')
         sf=stable.read(session.OUT/'freeze.json')
         np.testing.assert_array_equal(ne.clipped(q+sq['weight']*ds).astype('<f4'),
              joint.read_float(session.OUT/'selected.f32',sf['qualifying_hashes']['selected']))
         pred+=w[1]*ds
+    if stage=='masked-joint':
+        pred+=w[2]*three.masked_qual(source)
     path=root/'selected.f32'
     ne.clipped(pred).astype('<f4').tofile(path)
     np.save(root/'known-selected.npy',held)
@@ -96,6 +112,6 @@ def main(stage,export):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['integrated','joint'])
+    parser.add_argument('stage',choices=['integrated','joint','masked-joint'])
     parser.add_argument('--export',action='store_true')
     args=parser.parse_args();main(args.stage,args.export)
