@@ -1,0 +1,52 @@
+{
+  "selected": "I2R",
+  "arms": {
+    "I2R": {
+      "candidate": {
+        "pooled": 0.8535325501189885,
+        "folds": [
+          0.8524233262641477,
+          0.8510052859167145,
+          0.8539707615685218,
+          0.8561967723668206,
+          0.8540664534677588
+        ]
+      },
+      "weight": 0.029604808034910363,
+      "source_sha256": "5be4f366ea8c88d56a2603c09f5015620360edb6b156941aeec3c357af480d17",
+      "anchor": "J1-joint64",
+      "reference_sha256": "b77f2e1e66dfaabc4fd254360f9ea198d0201fad6cf4e93c0b7f5405b7b31f0e",
+      "initial": "I2-integrated-f64-koren",
+      "continuation": "I2R-integrated-f64-resume"
+    },
+    "T6R": {
+      "candidate": {
+        "pooled": 0.8535524960528557,
+        "folds": [
+          0.8524508822287564,
+          0.8510473410687014,
+          0.854020589906924,
+          0.8561427979277639,
+          0.8541012261451929
+        ]
+      },
+      "weight": 0.0,
+      "source_sha256": "ef588a6e6daf8db121a20d4480c15ade9b62c1feea520af8ecf280f2a916bf7f",
+      "anchor": "K1-joint256-reg02-d97-mt",
+      "reference_sha256": "aad0a37bb84d39b926828242144fbd60c9e3e6fc7f270cc694720441027df820",
+      "initial": "T6-f256-lr012-reg015-d93",
+      "continuation": "T6R-f256-resume"
+    }
+  },
+  "control": {
+    "pooled": 0.8535524960528557,
+    "folds": [
+      0.8524508822287564,
+      0.8510473410687014,
+      0.854020589906924,
+      0.8561427979277639,
+      0.8541012261451929
+    ]
+  },
+  "parent_sha256": "43ce34afe40c8008d972bff9c371cbebf2c4eb182167217e928d198d98d5c772"
+}

@@ -47,4 +47,22 @@ class PushTests(unittest.TestCase):
             run('eval-integrated', '--data', p/'a.data', '--model', p/'a.model', '--graph', p/'a.graph', '--predictions', p/'reload')
             self.assertEqual((p/'a.f32').read_bytes(), (p/'reload').read_bytes())
 
+    def test_fixed_integrated_query_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = pathlib.Path(tmp)
+            for tag, changed in [('a',None),('b',0)]:
+                rows=dataset(p/(tag+'.data'), change_fold=changed, correlated_train=True)
+                args=['--data',p/(tag+'.data'),'--graph',p/(tag+'.graph')]
+                run('graph',*args,'--neighbors',3,'--history-cap',3)
+                run('integrated',*args,'--model',p/(tag+'.model'),'--factors',4,'--iterations',5,
+                    '--patience',1,'--fixed-epoch','--predictions',p/(tag+'.f32'))
+            self.assertEqual((p/'a.f32').read_bytes(),(p/'b.f32').read_bytes())
+            u,i,d,_=rows[1]
+            (p/'extra').write_bytes(struct.pack('<IHHB3x',u,i,d,0))
+            text=run('eval-integrated','--data',p/'a.data','--graph',p/'a.graph','--model',p/'a.model',
+                     '--append-unlabeled-queries',p/'extra','--predictions',p/'output')
+            self.assertIn('epoch=5',text.stdout)
+            expected=(p/'a.f32').read_bytes()
+            self.assertEqual((p/'output').read_bytes(),expected+expected[4:8])
+
 if __name__ == '__main__': unittest.main()

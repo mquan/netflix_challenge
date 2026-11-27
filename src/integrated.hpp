@@ -95,7 +95,7 @@ void load_integrated_neighbors(const fs::path &path, IntegratedNeighbors &n, uin
 
 double eval_integrated(const Dataset &d, const JointFeatures &f, const JointModel &m,
                        IntegratedNeighbors &n, const std::vector<uint64_t> &po,
-                       const std::vector<uint32_t> &probe_order, std::vector<float> &pred) {
+                       const std::vector<uint32_t> &probe_order, std::vector<float> &pred, size_t scored_rows) {
   eval_joint(d, f, m, pred);
   n.reset();
   double sse = 0;
@@ -105,19 +105,27 @@ double eval_integrated(const Dataset &d, const JointFeatures &f, const JointMode
     for (uint64_t q = po[u]; q < po[u+1]; ++q) {
       const uint32_t p = probe_order[q];
       pred[p] += n.correction(u, d.probe[p].item-1, d.probe[p].day);
-      const double err = d.probe[p].rating-clipped(pred[p]); sse += err*err;
+      if (p < scored_rows) {
+        const double err = d.probe[p].rating-clipped(pred[p]); sse += err*err;
+      }
     }
   }
-  return std::sqrt(sse/d.probe.size());
+  return std::sqrt(sse/scored_rows);
 }
 
 void command_integrated(const std::vector<std::string> &args, bool eval_only) {
   const fs::path model_path = value_after(args, "--model");
   const fs::path nbr_path = model_path.string()+".nbr";
-  const Dataset d = load_dataset(value_after(args, "--data"));
+  auto d = load_dataset(value_after(args, "--data"));
+  const uint64_t fingerprint = joint_fingerprint(d);
+  const size_t scored_rows = d.probe.size();
+  const auto extra = optional_value_after(args, "--append-unlabeled-queries");
+  if (!extra.empty()) {
+    if (!eval_only) fail("additional queries require eval-integrated");
+    append_unlabeled_queries(d,extra);
+  }
   const auto t = build_temporal_index(d);
   const auto f = joint_features(d, t);
-  const uint64_t fingerprint = joint_fingerprint(d);
   const auto g = load_graph(value_after(args, "--graph"), d.header.items, fingerprint);
   const uint64_t graph_hash = graph_fingerprint(g);
   std::vector<float> residual; static_residuals(d, residual);
@@ -135,11 +143,12 @@ void command_integrated(const std::vector<std::string> &args, bool eval_only) {
   if (eval_only) {
     const auto m = load_joint(model_path, d, t, fingerprint);
     load_integrated_neighbors(nbr_path, n, graph_hash);
-    const double score = eval_integrated(d, f, m, n, po, probe_order, predictions);
+    const double score = eval_integrated(d, f, m, n, po, probe_order, predictions, scored_rows);
     export_predictions();
     std::cout << std::setprecision(10) << "probe_rmse=" << score << " epoch=" << m.epoch << '\n';
     return;
   }
+  const bool fixed_epoch = std::find(args.begin(),args.end(),"--fixed-epoch") != args.end();
   const uint32_t rank = uint_after(args, "--factors", 64);
   const uint32_t epochs = uint_after(args, "--iterations", 30);
   const uint32_t patience = uint_after(args, "--patience", 4);
@@ -236,9 +245,9 @@ void command_integrated(const std::vector<std::string> &args, bool eval_only) {
       }
     }
     m.epoch = epoch;
-    const double score = eval_integrated(d, f, m, n, po, probe_order, predictions);
+    const double score = eval_integrated(d, f, m, n, po, probe_order, predictions, scored_rows);
     if (!std::isfinite(sse) || !std::isfinite(score)) fail("non-finite integrated run");
-    if (score < best) {
+    if (fixed_epoch || score < best) {
       best = score; stale = 0;
       save_joint(model_path, m, fingerprint); save_integrated_neighbors(nbr_path, n, graph_hash);
       export_predictions();
@@ -248,7 +257,7 @@ void command_integrated(const std::vector<std::string> &args, bool eval_only) {
     const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     std::cout << std::setprecision(10) << "epoch=" << epoch << " train_rmse=" << std::sqrt(sse/d.header.train_count)
               << " probe_rmse=" << score << " best=" << best << " seconds=" << seconds << std::endl;
-    if (patience && stale >= patience) {
+    if (!fixed_epoch && patience && stale >= patience) {
       std::cout << "early_stop patience=" << patience << std::endl;
       break;
     }
