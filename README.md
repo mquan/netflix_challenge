@@ -38,9 +38,12 @@ predictions from models we trained on the Netflix ratings.
 | K1 plus movie and user rating profile calibration | 0.85632356 | 0.85740957 |
 | Profile-calibrated K1 plus a local Gaussian process | 0.85631109 | 0.85739709 |
 | Calibration using disagreement between the two neighborhood predictors | 0.85630532 | 0.85738890 |
-| Rating-group context and nonlinear model disagreements | **0.85629002** | **0.85737853** |
+| Rating-group context and nonlinear model disagreements | 0.85629002 | 0.85737853 |
+| Calibration by user affinity for movies rated together | **0.85627007** | **0.85736613** |
 
-The best frozen ensemble clears source0 and is **0.00012853 above target on source1**. Two adjustments use the dates and identities of other movies in each user’s evaluation group and nonlinear disagreements among our trained models. Both improved the development score individually and together. [Combined calibration receipt](experiments/OWN-slate-nonlinear-pair-20261127.json)
+The best frozen ensemble clears source0 and is **0.00011613 above target on source1**. A movie co-rating graph estimates which kinds of movies a user tends to rate together and how their scores differ from their average. [User affinity receipt](experiments/OWN-taste-moments-20261127.json)
+
+For its parent, two adjustments use the dates and identities of other movies in each user’s evaluation group and nonlinear disagreements among our trained models. Both improved the development score individually and together. [Combined calibration receipt](experiments/OWN-slate-nonlinear-pair-20261127.json)
 
 Its parent calibrates forecast errors using disagreement between the user-neighborhood and Gaussian process models, with donor ratings from separate users. [Neighborhood calibration receipt](experiments/OWN-neighbor-moments-20261127.json)
 

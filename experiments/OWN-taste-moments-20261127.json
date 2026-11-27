@@ -1,0 +1,34 @@
+{
+  "model": "Calibration by user affinity for co-rated movies",
+  "development": {
+    "pooled": 0.853500197554423,
+    "folds": [
+      0.8523812590232425,
+      0.8510070322271716,
+      0.8540065525373256,
+      0.8560449127202995,
+      0.8540621025720951
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562700684568925
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573661345193169
+    }
+  },
+  "protocol": {
+    "design": "Use twelve leading axes of our movie co-rating graph, derived solely from Netflix rating addresses. Estimate each user\u2019s movie mix and mean-centered star affinity along those axes from original training ratings. Match forecast residuals conditional on user and movie coordinates, their products, and the common forecast; exclude donor users in the target fold. Ridge .0025 per row, dose .35 and absolute cap .063. Require lower pooled error and four improved user folds."
+  },
+  "parent_sha256": "fe7e09524918e7a79e87c06d262476212b8eb5ca1e16a6aaf906f4b5d2478bab",
+  "selected_sha256": "5918e149ca98c1c5e6bbbee993f5fba0b3cca80e0626e07398f9fcf2383a0c4d",
+  "qualifying_vector": "artifacts/own-taste-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-taste-moments-20261127/known-selected.npy",
+  "known_sha256": "c5d42cb7af286b65483f359b2df52f9b7d9684ca9e1fa662bdebf9f9093b9e9e",
+  "fit_sha256": "276107456feb85d51f15291d740012d0d2fec2c5c51eba794223a353d4568973",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
