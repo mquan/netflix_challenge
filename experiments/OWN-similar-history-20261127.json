@@ -1,0 +1,34 @@
+{
+  "model": "User ratings of movies with similar co-rating profiles",
+  "development": {
+    "pooled": 0.8534439890025581,
+    "folds": [
+      0.8523270964456484,
+      0.8509475471616604,
+      0.8539797790165691,
+      0.8559303361429409,
+      0.8540364509697025
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562363164128238
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.857342110641017
+    }
+  },
+  "protocol": {
+    "design": "Partition movie co-rating coordinates with six seeded random-hyperplane hash tables of four bits each. Within matching buckets, estimate a user\u2019s rating bias after subtracting leave-one-out movie means and their overall bias. Summarize support, mean and variation across tables. Use original training ratings and the established cross-user development gate."
+  },
+  "parent_sha256": "3afda9c3b4d52fb7ae3e9cf7aeb823120404cc6cbc29934ad247556705ad9f54",
+  "selected_sha256": "466e438ae050d56dffb2fe9d902ec0a9bb6b8f16a275ebf98b459d9c0e60d6e7",
+  "qualifying_vector": "artifacts/own-similar-history-20261127/selected.f32",
+  "known_vector": "artifacts/own-similar-history-20261127/known-selected.npy",
+  "known_sha256": "1108384751953f9383df580abb01adece0d530ccfb91bfc7866f34a98b683f6a",
+  "fit_sha256": "487668387243d338f7efb805699bfceb8c6e300be1838389cac700bb0e686957",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

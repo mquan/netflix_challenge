@@ -13,12 +13,15 @@ DESCRIPTION = ('Partition movie co-rating coordinates with six seeded random-hyp
 
 
 class Design(session.Design):
-    def features(self, data, probe, queries, users):
+    def embedding(self, data):
         folder = session.ne.ROOT/'own-session-latent-20261126'
         path = folder/'graph-coordinates.npy'
         manifest = session.stable.read(folder/'graph.json')
         assert not manifest['uses_rating_values'] and session.ne.sha(path)==manifest['embedding_sha256']
-        emb = np.load(path)
+        return np.load(path)
+
+    def features(self, data, probe, queries, users):
+        emb = self.embedding(data)
         projections = np.random.default_rng(31473).normal(size=(emb.shape[1], 24))
         bits = ((emb@projections)>0).reshape(-1, 6, 4)
         buckets = (bits@np.array([1, 2, 4, 8])).astype('u1')

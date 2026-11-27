@@ -44,9 +44,12 @@ predictions from models we trained on the Netflix ratings.
 | Calibration by changes in a user’s recent movie preferences | 0.85624564 | 0.85735005 |
 | User response to movie popularity and rating variance | 0.85624393 | 0.85734883 |
 | Changes in each user’s rating thresholds around the query date | 0.85624000 | 0.85734633 |
-| Reweighted taste, popularity and rating-threshold corrections | **0.85623969** | **0.85734615** |
+| Reweighted taste, popularity and rating-threshold corrections | 0.85623969 | 0.85734615 |
+| User ratings of similar movies in the co-rating graph | **0.85623632** | **0.85734211** |
 
-The best frozen ensemble clears source0 and is **0.00009615 above target on source1**. It gives slightly more weight to the three most recent calibration changes. [Weight and qualifying receipt](experiments/OWN-local-calibration-weights-20261127.json)
+The best frozen ensemble clears source0 and is **0.00009211 above target on source1**. It estimates each user’s rating bias among movies with similar co-rating profiles, accounting for how many such ratings are available. [Similar-movie history receipt](experiments/OWN-similar-history-20261127.json)
+
+Its parent gives slightly more weight to the three most recent calibration changes. [Weight and qualifying receipt](experiments/OWN-local-calibration-weights-20261127.json)
 
 Its parent compares a user’s local and lifetime use of the five-star scale, accounting for the movies rated. [Date-local rating threshold receipt](experiments/OWN-local-ordinal-20261127.json)
 
