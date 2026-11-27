@@ -14,18 +14,23 @@ DESCRIPTION=('Read explicit user and movie factors and user drift from J2 and PQ
     'Fixed ridge .0025 per row, 35% dose, .063 maximum, lower pooled RMSE and four improving user folds.')
 
 
-def coordinates(path,users,movies):
+def factor_matrices(path,users,movies,indices):
     with path.open('rb') as stream:
         magic,_,rank,_=struct.unpack('<QQII',stream.read(24))
         assert magic in (0x4E46504A4F494E31,0x4E46504A4F494E32,0x4E46504A4F494E33) and 8<=rank<=2048
         matrices={}
         for i in range(12):
             n,=struct.unpack('<Q',stream.read(8))
-            if i in (8,9,11):
-                rows=movies if i==9 else users
+            if i in indices:
+                rows=movies if i in (9,10) else users
                 assert n==rank*rows
                 matrices[i]=np.memmap(path,'<f4','r',offset=stream.tell(),shape=(rows,rank))
             stream.seek(4*n,1)
+    return matrices
+
+
+def coordinates(path,users,movies):
+    matrices=factor_matrices(path,users,movies,(8,9,11))
     movie=np.asarray(matrices[9],dtype=float)
     movie-=movie.mean(axis=0)
     _,axes=np.linalg.eigh(movie.T@movie)

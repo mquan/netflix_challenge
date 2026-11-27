@@ -40,9 +40,12 @@ predictions from models we trained on the Netflix ratings.
 | Calibration using disagreement between the two neighborhood predictors | 0.85630532 | 0.85738890 |
 | Rating-group context and nonlinear model disagreements | 0.85629002 | 0.85737853 |
 | Calibration by user affinity for movies rated together | 0.85627007 | 0.85736613 |
-| Calibration using learned user and movie factors and ratings of similar movies | **0.85624839** | **0.85735235** |
+| Calibration using learned user and movie factors and ratings of similar movies | 0.85624839 | 0.85735235 |
+| Calibration by changes in a user’s recent movie preferences | **0.85624564** | **0.85735005** |
 
-The best frozen ensemble clears source0 and is **0.00010235 above target on source1**. This fit adjusts groups of earlier calibration changes and estimates how a user’s ratings of similar movies affect the current prediction. [Combined calibration receipt](experiments/OWN-calibration-peer-union-20261127.json)
+The best frozen ensemble clears source0 and is **0.00010005 above target on source1**. It compares each user’s movie choices and ratings on the query date and in the surrounding 60-day windows with their lifetime preferences. [Recent preference receipt](experiments/OWN-recent-taste-20261127.json)
+
+Its parent adjusts groups of earlier calibration changes and estimates how a user’s ratings of similar movies affect the current prediction. [Combined calibration receipt](experiments/OWN-calibration-peer-union-20261127.json)
 
 A movie co-rating graph estimates which kinds of movies a user tends to rate together and how their scores differ from their average. [User affinity receipt](experiments/OWN-taste-moments-20261127.json)
 
