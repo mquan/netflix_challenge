@@ -1,0 +1,32 @@
+{
+  "model": "Modulate the implicit neighborhood correction by exact per-query neighbor coverage.",
+  "parent_sha256": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588",
+  "weights": [
+    0.0059250017530243,
+    -0.009988154128906296,
+    -0.0010702201408508817
+  ],
+  "control": {
+    "pooled": 0.8533594182193697,
+    "folds": [
+      0.8522406287664428,
+      0.8508248254185081,
+      0.8538619938594667,
+      0.8559281690871328,
+      0.8539421326935757
+    ]
+  },
+  "development": {
+    "pooled": 0.8533632681747506,
+    "folds": [
+      0.8522431285955553,
+      0.8508237914774125,
+      0.8538677629798807,
+      0.855937059084845,
+      0.8539452462810927
+    ]
+  },
+  "accepted": false,
+  "native_effect_check_max": 6.258487701416016e-07,
+  "native_effect_check_rows": 4225526
+}

@@ -1,0 +1,73 @@
+"""Modulate the implicit neighborhood correction by exact per-query neighbor coverage."""
+import ctypes
+from pathlib import Path
+import struct
+import subprocess
+
+import numpy as np
+
+from gbdt_blend import PROBE, load
+from own_epoch32_snapshot_mix import continuation
+from own_integrated_anchor import freeze, gates, joint, ne, ret, save, screen, stable
+
+ROOT = Path('artifacts/own-implicit-neighbor-support-20261127')
+PARENT = Path('experiments/OWN-neighbor-omit-implicit-20261127.json')
+RESULT = Path('experiments/OWN-implicit-neighbor-support-20261127.json')
+
+
+def main():
+    ROOT.mkdir(exist_ok=True)
+    parent = stable.read(PARENT)
+    static = joint.read_float(continuation.OUT/'combined.f32',parent['reference_sha256'])
+    omitted = joint.read_float(Path(parent['qualifying_vector']).parent/'combined.f32',parent['source_sha256'])
+    effect = static.astype(float)-omitted
+    data = load('data/processed/netflix.bin')
+    graph = Path('artifacts/neighbors64.bin')
+    assert ne.sha(graph)==stable.read(Path('experiments/G1-residual-neighbors64.json'))['graph_artifact']['sha256']
+    with graph.open('rb') as f:
+        magic,_,movies,k = struct.unpack('<QQII',f.read(24))
+        assert magic==0x4E46475241504831 and movies==data['items'] and k==64
+        adj = np.fromfile(f,'<u2',movies*k)
+        similarity = np.fromfile(f,'<f4',movies*k)
+    sidecar = continuation.OUT/'epoch32.bin.nbr'
+    assert ne.sha(sidecar)==parent['static_neighbors_sha256']
+    weights = np.fromfile(sidecar,'<f4',offset=16+movies*k*4)
+    assert len(weights)==movies*k
+    queries = np.fromfile(ne.ROOT/'own-joint-cohort-source-20261126/zero-queries.bin',PROBE)
+    assert np.all(queries['rating']==0)
+    users = np.r_[data['probe']['user'],queries['user']]
+    items = np.r_[data['probe']['item'],queries['item']]
+    rows = np.argsort(users,kind='stable').astype('i')
+    offsets = np.r_[0,np.bincount(users,minlength=data['users']).cumsum()].astype('int64')
+    counts = np.empty(len(rows),'u1')
+    direct = np.empty(len(rows),'f')
+    libpath = ROOT/'support.dylib'
+    subprocess.run(['c++','-O3','-std=c++17','-shared','-fPIC','scripts/own_implicit_neighbor_support.cpp','-o',str(libpath)],check=True)
+    func = ctypes.CDLL(str(libpath.resolve())).neighbor_support
+    arrays = [data['implicit_offsets'],data['implicit_items'],offsets,rows,items,adj,similarity,weights,direct,counts]
+    assert all(a.flags.c_contiguous for a in arrays)
+    func.argtypes = [ctypes.c_int]*2+[ctypes.c_void_p]*len(arrays)
+    func.restype = None
+    func(data['users'],movies,*[a.ctypes.data for a in arrays])
+    # The native scorer rounds the full prediction before the subtraction.
+    largest = float(np.max(np.abs(direct-effect)))
+    assert largest < 2e-6
+    ix = ret.map_rows()
+    n = len(data['probe'])
+    def design(role):
+        index = ix if role=='probex' else slice(n,None)
+        coverage = np.tanh(np.log1p(counts[index].astype(float))-2.)
+        return np.column_stack((np.ones(len(coverage)),coverage,coverage**2))
+    assert ne.sha(parent['known_vector'])==parent['known_sha256']
+    held,ctrl,score,w,ok = screen(parent,np.load(parent['known_vector']),effect[ix],design)
+    rec = dict(model=__doc__,parent_sha256=parent['selected_sha256'],weights=w.tolist(),control=ctrl,development=score,
+               accepted=bool(ok),native_effect_check_max=largest,native_effect_check_rows=len(effect))
+    if ok:
+        q=joint.read_float(parent['qualifying_vector'],parent['selected_sha256']).astype(float)
+        freeze(ROOT,rec,held,q,effect[n:],w,design)
+    save(RESULT,rec)
+    print(ok,score,rec.get('qualifying'))
+
+
+if __name__ == '__main__':
+    main()

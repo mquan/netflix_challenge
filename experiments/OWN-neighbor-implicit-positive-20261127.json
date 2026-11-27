@@ -1,0 +1,50 @@
+{
+  "model": "Reweight implicit contributions from links with positive learned weights",
+  "command": [
+    "build/netflix",
+    "eval-integrated",
+    "--data",
+    "data/processed/netflix.bin",
+    "--model",
+    "artifacts/own-neighbor-implicit-positive-20261127/model.bin",
+    "--graph",
+    "artifacts/neighbors64.bin",
+    "--append-unlabeled-queries",
+    "artifacts/own-joint-cohort-source-20261126/zero-queries.bin",
+    "--predictions",
+    "artifacts/own-neighbor-implicit-positive-20261127/combined.f32"
+  ],
+  "parent_sha256": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588",
+  "checkpoint_sha256": "99afcbb202e702fc0901c075d852b8e04a8d490d547a13a43b8d4da3acda9a61",
+  "static_neighbors_sha256": "ccf81bfa29d3be643948e11658047ab537059b0336bbd9caefd0999e079800a7",
+  "source_sha256": "5dd4535919084251dca3e6a43fc598084baa5596c72977fd6cead229168a170e",
+  "reference_sha256": "33d41b34633df71e24723b5bdc1d61eaa935163a7a15c03a1d44221e0550adcb",
+  "control": {
+    "pooled": 0.8533594182193697,
+    "folds": [
+      0.8522406287664428,
+      0.8508248254185081,
+      0.8538619938594667,
+      0.8559281690871328,
+      0.8539421326935757
+    ]
+  },
+  "development": {
+    "pooled": 0.8533640753414038,
+    "folds": [
+      0.8522452388595444,
+      0.8508272438225928,
+      0.8538707657524798,
+      0.8559314373624979,
+      0.853946379044561
+    ]
+  },
+  "weights": [
+    -0.007016972716154505,
+    0.001812812768964915,
+    0.009240803635394264,
+    -0.0005710181085021807
+  ],
+  "accepted": false,
+  "modified_neighbors_sha256": "6b9407c2723419c6ce1e2b940d53546ced5689aa804e0d7afd3f5e4b043c5676"
+}

@@ -1,0 +1,50 @@
+{
+  "model": "Reweight implicit contributions from the 16 nearest of 64 movie neighbors",
+  "command": [
+    "build/netflix",
+    "eval-integrated",
+    "--data",
+    "data/processed/netflix.bin",
+    "--model",
+    "artifacts/own-neighbor-implicit-top16-20261127/model.bin",
+    "--graph",
+    "artifacts/neighbors64.bin",
+    "--append-unlabeled-queries",
+    "artifacts/own-joint-cohort-source-20261126/zero-queries.bin",
+    "--predictions",
+    "artifacts/own-neighbor-implicit-top16-20261127/combined.f32"
+  ],
+  "parent_sha256": "ae0707d98afdcc76ba0a6e6e5d4439e4169fca50f984caaf9a4aa19ca8aff588",
+  "checkpoint_sha256": "99afcbb202e702fc0901c075d852b8e04a8d490d547a13a43b8d4da3acda9a61",
+  "static_neighbors_sha256": "ccf81bfa29d3be643948e11658047ab537059b0336bbd9caefd0999e079800a7",
+  "source_sha256": "8882cfa9c2f347eaf48eebe6fc04651194f85c5d8f71714eeaa3e6dc96217c3f",
+  "reference_sha256": "33d41b34633df71e24723b5bdc1d61eaa935163a7a15c03a1d44221e0550adcb",
+  "control": {
+    "pooled": 0.8533594182193697,
+    "folds": [
+      0.8522406287664428,
+      0.8508248254185081,
+      0.8538619938594667,
+      0.8559281690871328,
+      0.8539421326935757
+    ]
+  },
+  "development": {
+    "pooled": 0.8533607326820746,
+    "folds": [
+      0.8522440444643165,
+      0.8508221551763826,
+      0.8538707705958505,
+      0.8559266404405054,
+      0.8539407596298232
+    ]
+  },
+  "weights": [
+    -0.02008129420334286,
+    -0.005196659105965124,
+    0.02963423027799858,
+    -0.006400210532085243
+  ],
+  "accepted": false,
+  "modified_neighbors_sha256": "5f7e454f17da197e85a5d7c58ba9244b3a2909be516979225d8d006564091c9f"
+}

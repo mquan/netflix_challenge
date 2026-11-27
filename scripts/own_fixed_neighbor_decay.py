@@ -17,7 +17,11 @@ def main(mode='decay'):
     result = RESULT if mode=='decay' else Path(f'experiments/OWN-neighbor-{mode}-20261127.json')
     root.mkdir(exist_ok=True)
     separate = mode=='implicit-decay'
-    parent_path = Path('experiments/OWN-neighbor-omit-implicit-20261127.json') if separate else PARENT
+    partitions = {
+        'implicit-top16': 'Reweight implicit contributions from the 16 nearest of 64 movie neighbors',
+        'implicit-positive': 'Reweight implicit contributions from links with positive learned weights',
+    }
+    parent_path = Path('experiments/OWN-neighbor-omit-implicit-20261127.json') if separate or mode in partitions else PARENT
     parent = stable.read(parent_path)
     protocol = stable.read(continuation.OUT/'protocol.json')
     assert protocol == stable.read(Path('experiments/OWN-integrated-continuation-protocol-20261127.json'))
@@ -40,7 +44,12 @@ def main(mode='decay'):
         edges = len(ne.history('trainx','item_cnts'))*64
         assert len(original)==16+2*edges*4
         weights = np.frombuffer(original,dtype='<f4',offset=16).copy().reshape(2,edges)
-        weights[0 if mode in ('omit-explicit','implicit-decay') else 1].fill(0)
+        if mode=='implicit-top16':
+            weights[1].reshape(-1,64)[:,:16] = 0
+        elif mode=='implicit-positive':
+            weights[1,weights[1]>0] = 0
+        else:
+            weights[0 if mode in ('omit-explicit','implicit-decay') else 1].fill(0)
         if separate:
             sidecar.write_bytes(struct.pack('<Q',0x4E46494E54474E32)+original[8:16]+weights.tobytes()+beta.tobytes())
         else:
@@ -73,7 +82,7 @@ def main(mode='decay'):
     if separate:
         rec['model'] = '180-day half-life on implicit neighborhood weights only'
     elif mode!='decay':
-        rec.update(model=f'Reweight the isolated {mode[5:]} neighborhood contribution from integrated epoch 32')
+        rec['model'] = partitions.get(mode, f'Reweight the isolated {mode[5:]} neighborhood contribution from integrated epoch 32')
         rec.pop('half_life_days')
         rec['modified_neighbors_sha256'] = rec.pop('temporal_neighbors_sha256')
     if ok:
@@ -86,5 +95,5 @@ def main(mode='decay'):
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--mode',choices=['decay','omit-explicit','omit-implicit','implicit-decay'],default='decay')
+    parser.add_argument('--mode',choices=['decay','omit-explicit','omit-implicit','implicit-decay','implicit-top16','implicit-positive'],default='decay')
     main(parser.parse_args().mode)
