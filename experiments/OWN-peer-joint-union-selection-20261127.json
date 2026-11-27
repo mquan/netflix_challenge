@@ -1,0 +1,36 @@
+{
+  "rule": "Apply the two frozen corrections at unit dose. Require lower pooled RMSE and improvement on at least four user folds against each parent.",
+  "selected": "candidate",
+  "candidate": {
+    "pooled": 0.8534430506533238,
+    "folds": [
+      0.8522366920231406,
+      0.8509516877308807,
+      0.8538204042497612,
+      0.8562336870301673,
+      0.853972094689824
+    ]
+  },
+  "peer_control": {
+    "pooled": 0.8536638230384568,
+    "folds": [
+      0.8525787023335974,
+      0.8511798205303992,
+      0.8541012058753736,
+      0.8562274064282865,
+      0.8542322053928136
+    ]
+  },
+  "joint_control": {
+    "pooled": 0.8534584751344652,
+    "folds": [
+      0.8522438407672678,
+      0.8509606405103147,
+      0.853828516539402,
+      0.8562697849489853,
+      0.8539887829672632
+    ]
+  },
+  "peer_sha256": "72cc34557094415407dfb1da0d8761e01f137365bb3ccf8d68bab331ef267011",
+  "qualifying_hashes": {}
+}

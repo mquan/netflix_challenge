@@ -1,0 +1,34 @@
+{
+  "model": "Peer-conditioned forecast calibration",
+  "development": {
+    "pooled": 0.8536638230384568,
+    "folds": [
+      0.8525787023335974,
+      0.8511798205303992,
+      0.8541012058753736,
+      0.8562274064282865,
+      0.8542322053928136
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563674709412847
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574549663959994
+    }
+  },
+  "protocol": {
+    "design": "Estimate residual regression differences between donors and target forecasts, matching the peer visibility policy within each role. Development uses trainx-visible original Probe peers. Qualifying uses every available original Probe peer. Always remove the target itself. Include peer counts, observed peer residuals, recency, activity and three physically replayed history-network updates. Fixed 35% dose with absolute cap .063 and ridge .0025 per row. Require lower pooled RMSE and four better user folds."
+  },
+  "parent_sha256": "e80151905178fcf9a1625fa9e30fedbe4290dc50ca36c9d9048a2b2ab980e6ff",
+  "selected_sha256": "72cc34557094415407dfb1da0d8761e01f137365bb3ccf8d68bab331ef267011",
+  "qualifying_vector": "artifacts/own-peer-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-peer-moments-20261127/known-selected.npy",
+  "known_sha256": "8b1100b1ada7a9f8df23d7d71812e633a44b8746d6affd024cf1c0bc1d1e0acb",
+  "fit_sha256": "3006351efbd1406674ffd496e6b7c92651fccf6f0f0d8aed405f969896f26840",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

@@ -29,11 +29,14 @@ predictions from models we trained on the Netflix ratings.
 | Prespecified comparison, omitting that stack | 0.85647508 | 0.85755131 |
 | Exploratory blend using forecast contrasts with similar variance on ProbeX and qualifying | 0.85644155 | 0.85752135 |
 | Cohort calibration using original Probe ratings and local forecasts | 0.85641692 | 0.85750215 |
-| Conditional calibration using disagreements among our trained models | **0.85638755** | **0.85747920** |
+| Conditional calibration using disagreements among our trained models | 0.85638755 | 0.85747920 |
+| Calibration using the other original Probe ratings visible for each user | **0.85636747** | **0.85745497** |
 
-The conditional calibration clears source0 and is **0.00022920 above target on source1**. It improved all five development folds before the qualifying predictions were frozen. [Conditional calibration receipt](experiments/OWN-forecast-moments-20261127.json)
+The peer-conditioned calibration clears source0 and is **0.00020497 above target on source1**. It matches the visibility of other ratings when estimating user-level corrections and improved all five development folds. [Peer calibration receipt](experiments/OWN-peer-moments-20261127.json)
 
-Its cohort calibration parent estimates group corrections from original Probe ratings and
+Its parent used disagreements among locally trained models to calibrate forecasts. [Conditional calibration receipt](experiments/OWN-forecast-moments-20261127.json)
+
+The earlier cohort calibration estimates group corrections from original Probe ratings and
 unlabeled target forecasts, excluding the target user's fold from the labeled
 donors. A separate implementation reproduced all 2,817,131 predictions. [Calibration receipt](experiments/OWN-cohort-calibration-20261127.json)
 
