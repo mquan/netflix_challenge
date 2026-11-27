@@ -1,0 +1,51 @@
+{
+  "model": "Epoch32 minus epoch23 integrated continuation",
+  "parent_sha256": "695b86f8a6badca73ccbe9556eee8b9b89b497df998585e6a8de7bb00a834ecd",
+  "development": {
+    "pooled": 0.8533884382265623,
+    "folds": [
+      0.8522513899392653,
+      0.8508663347045369,
+      0.853879152082818,
+      0.8559562385437315,
+      0.853989734752285
+    ]
+  },
+  "control": {
+    "pooled": 0.853394666545375,
+    "folds": [
+      0.8522615019422755,
+      0.8508715198525862,
+      0.8538839736348353,
+      0.855958791401652,
+      0.8539981930124482
+    ]
+  },
+  "accepted": true,
+  "weights": [
+    0.04833346980732987,
+    0.012100958848113446,
+    0.030017868999436485,
+    -0.003797243702905872
+  ],
+  "probe_sha256": "98d08cda9a4ee3ac1de64f8515d300c0817ec8ababb5a1a9ade2918950ff2d73",
+  "qualifying_hashes": {
+    "selected": "5fa9d09b009c375b83e051079b596e3d6509c6cce1e2bc12e5a11580021e70e8"
+  },
+  "selected_sha256": "5fa9d09b009c375b83e051079b596e3d6509c6cce1e2bc12e5a11580021e70e8",
+  "qualifying_vector": "artifacts/own-integrated-continuation-20261127/selected.f32",
+  "known_vector": "artifacts/own-integrated-continuation-20261127/known-selected.npy",
+  "known_sha256": "35dfec60507f9277eb95232654d407378b528b00025fbcd020724c52f55b59f9",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561765782543327
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572843289995808
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
