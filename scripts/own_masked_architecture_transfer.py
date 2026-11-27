@@ -12,6 +12,8 @@ def main(pair='architecture'):
     pairs = {
         'architecture': ('A2h-snapshot-4-8', 'MT8-fixed7'),
         'snapshot': ('A2h-snapshot-4-8', 'A2h-snapshot-3-6'),
+        'session-context': ('MT1-fixed10', 'MH3-fixed4'),
+        'context-width': ('MT3-fixed7', 'MT1-fixed10'),
         'seed': ('MT8-fixed7', 'MT3-fixed7'),
     }
     names = pairs[pair]
@@ -31,6 +33,14 @@ def main(pair='architecture'):
         assert len(raw)==1408395
         snapshots.append(raw[ix].astype(float))
         reports.append(r)
+    if pair in ('session-context','context-width'):
+        a, b = (r['config'] for r in reports)
+        for key in ('seed', 'device', 'objective', 'representation', 'loss'):
+            assert a[key] == b[key]
+        if pair == 'session-context':
+            assert a['rank'] == b['rank'] and a['context'] == 'session' and 'context' not in b
+        else:
+            assert a['rank'] == 2*b['rank'] and a['context'] == b['context']
     if pair == 'snapshot':
         assert reports[0]['config'] == reports[1]['config']
     if pair == 'seed':
@@ -53,5 +63,5 @@ def main(pair='architecture'):
 if __name__=='__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--pair', choices=['architecture', 'snapshot', 'seed'], default='architecture')
+    parser.add_argument('--pair', choices=['architecture', 'snapshot', 'seed', 'session-context', 'context-width'], default='architecture')
     main(parser.parse_args().pair)
