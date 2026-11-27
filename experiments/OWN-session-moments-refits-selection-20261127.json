@@ -1,0 +1,88 @@
+{
+  "protocol": {
+    "parent_receipt_sha256": "226fb4265822d224fd99e401c6463dfa8f6895e61b5fde1d366bbbe6bc2d1dc2",
+    "stages": [
+      [
+        "neighbors",
+        [
+          "knn"
+        ]
+      ],
+      [
+        "joint",
+        [
+          "bayes",
+          "rbm"
+        ]
+      ]
+    ],
+    "fit": "Fit bounded nonnegative ridge weights on deltas from original own-model pairs, penalty 100. Start each fit from the calibrated parent. The joint stage includes K1 if admitted at stage one.",
+    "selection": "Require lower pooled RMSE and four improving user folds relative to last accepted stage. All weights and decisions fixed before processing qualifying refits."
+  },
+  "neighbors": {
+    "selected": "candidate",
+    "columns": [
+      "knn"
+    ],
+    "weights": [
+      0.22463387167555054
+    ],
+    "control": {
+      "pooled": 0.8536393397800479,
+      "folds": [
+        0.8525610724589598,
+        0.8511463235225145,
+        0.854083766138318,
+        0.8561912709752536,
+        0.8542145399143223
+      ]
+    },
+    "candidate": {
+      "pooled": 0.8536143835226854,
+      "folds": [
+        0.8525164666993269,
+        0.8511211134248682,
+        0.8540699073194961,
+        0.8561951898353475,
+        0.854169555987483
+      ]
+    },
+    "parent_sha256": "73f8dacbb90505d5bcc48884b41e64060a11e29f7a030676001a35fab76645f0",
+    "qualifying_hashes": {}
+  },
+  "joint": {
+    "selected": "candidate",
+    "columns": [
+      "knn",
+      "bayes",
+      "rbm"
+    ],
+    "weights": [
+      0.19421491113710682,
+      0.1055255358234899,
+      0.02926302059468057
+    ],
+    "control": {
+      "pooled": 0.8536143835226854,
+      "folds": [
+        0.8525164666993269,
+        0.8511211134248682,
+        0.8540699073194961,
+        0.8561951898353475,
+        0.854169555987483
+      ]
+    },
+    "candidate": {
+      "pooled": 0.8534847373671395,
+      "folds": [
+        0.8523433451141053,
+        0.8510048721680336,
+        0.8538737290660466,
+        0.856208988560535,
+        0.8539922319438505
+      ]
+    },
+    "parent_sha256": "73f8dacbb90505d5bcc48884b41e64060a11e29f7a030676001a35fab76645f0",
+    "qualifying_hashes": {}
+  }
+}
