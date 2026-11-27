@@ -1,0 +1,42 @@
+{
+  "model": "local-calibration-weights",
+  "comparisons": {
+    "local-ordinal": {
+      "source0": {
+        "delta": -3.0678500040348666e-07,
+        "interval": [
+          -4.918848130994393e-07,
+          -1.2168518770753396e-07
+        ],
+        "users": 463122
+      },
+      "source1": {
+        "delta": -1.7798345863795362e-07,
+        "interval": [
+          -3.621291103643474e-07,
+          6.1621930884401505e-09
+        ],
+        "users": 462664
+      }
+    },
+    "calibration-peer-union": {
+      "source0": {
+        "delta": -8.701852049708414e-06,
+        "interval": [
+          -1.2907910654143812e-05,
+          -4.495793445273016e-06
+        ],
+        "users": 463122
+      },
+      "source1": {
+        "delta": -6.203805462901002e-06,
+        "interval": [
+          -1.0384218657182144e-05,
+          -2.02339226861986e-06
+        ],
+        "users": 462664
+      }
+    }
+  },
+  "interpretation": "Paired user-clustered 95% normal intervals conditional on frozen forecasts. Exploratory non-nested model selection."
+}

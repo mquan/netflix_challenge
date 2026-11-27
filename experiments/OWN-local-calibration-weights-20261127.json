@@ -1,0 +1,50 @@
+{
+  "model": "Reweighted local taste, popularity and ordinal calibration",
+  "development": {
+    "pooled": 0.8534479718501583,
+    "folds": [
+      0.852328747828771,
+      0.8509510191341736,
+      0.8539881221433927,
+      0.8559380762210794,
+      0.8540351837650875
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562396908088771
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573461474641538
+    }
+  },
+  "weights": [
+    0.05386663536153939,
+    0.03166114204476155,
+    0.06199529888879696
+  ],
+  "groups": [
+    [
+      "calibration-peer-union",
+      "recent-taste"
+    ],
+    [
+      "recent-taste",
+      "popularity-response"
+    ],
+    [
+      "popularity-response",
+      "local-ordinal"
+    ]
+  ],
+  "parent_sha256": "1e2d53b04daa05d88b402437afe91845bf323d04ac63cf48e2bc891d6167683a",
+  "protocol": "Fit one additional weight for each of the three consecutive corrections, using ridge 12 per independent user fold and bounds [-0.35,0.75]. Apply the median among training folds to each held fold and the overall median to qualifying. Require lower pooled RMSE and four improved development folds before opening the qualifying scores.",
+  "selected_sha256": "3afda9c3b4d52fb7ae3e9cf7aeb823120404cc6cbc29934ad247556705ad9f54",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "qualifying_vector": "artifacts/own-local-calibration-weights-20261127/selected.f32",
+  "known_vector": "artifacts/own-local-calibration-weights-20261127/known-selected.npy",
+  "known_sha256": "f3df52494b3cdad3fb93d213ffa42cb593583df13ff693df586dfcd8cc4dabe0"
+}
