@@ -7,8 +7,8 @@ from own_session_transfer import PARENT, blend, joint, ne, ret, save, stable
 RECEIPT = Path('experiments/OWN-bayes-single-transfer-screen-20261127.json')
 
 
-def development_inputs():
-    parent = stable.read(PARENT)
+def development_inputs(parent_path=PARENT):
+    parent = stable.read(parent_path)
     assert ne.sha(parent['known_vector']) == parent['known_sha256']
     base = np.load(parent['known_vector'])
     src = stable.read(bayes.OUT/'selection.json')
@@ -27,8 +27,9 @@ def development_inputs():
     return parent, src, base, directions, y, folds, control
 
 
-def main(export_arm=None):
-    parent, src, base, directions, y, folds, control = development_inputs()
+def main(export_arm=None, parent_path=PARENT, prefix="own-single"):
+    screen_path = RECEIPT if prefix == "own-single" else Path("experiments") / (prefix + "-screen.json")
+    parent, src, base, directions, y, folds, control = development_inputs(parent_path)
     arms = {}
     columns = np.column_stack(list(directions.values()))
     for name, x in [('B3', columns[:, :1]), ('B4', columns[:, 1:]),
@@ -40,20 +41,20 @@ def main(export_arm=None):
         score = blend.metrics(ne.clipped(held), y, folds)
         arms[name] = dict(score=score, weights=joint.fit(x, y-base).tolist(), admitted=bool(ret.qualifies(score,control)))
         if export_arm == name and arms[name]['admitted']:
-            export(name, parent, ne.clipped(held), arms[name])
+            export(name, parent, ne.clipped(held), arms[name], screen_path, prefix)
     if export_arm:
         return
-    save(RECEIPT, dict(parent_sha256=parent['selected_sha256'], control=control, arms=arms,
+    save(screen_path, dict(parent_sha256=parent['selected_sha256'], control=control, arms=arms,
                        source_selection_sha256=ne.sha(bayes.OUT/'selection.json'),
                        separate_beats_mean=bool(ret.qualifies(arms['separate']['score'], arms['mean']['score']))))
     for name, arm in arms.items():
         print(name, arm['score']['pooled'], arm['admitted'], arm['weights'])
 
 
-def export(name, parent, held, arm):
+def export(name, parent, held, arm, screen_path, prefix):
     import importlib.util
     import own_bayes_average as average
-    frozen = stable.read(RECEIPT)
+    frozen = stable.read(screen_path)
     assert frozen['arms'][name] == arm and frozen['parent_sha256'] == parent['selected_sha256']
     root = average.OUT if name == 'B3' else bayes.OUT
     assert 'kept=144 sweep=160' in (root/'training.log').read_text().splitlines()[-1]
@@ -66,7 +67,7 @@ def export(name, parent, held, arm):
     q2 = joint.read_float(ret.OUT/'bayes/model.f32',stable.read(bayes.blend.OUT/'ablation-06/freeze.json')['qual_sources']['bayes']['sha256'])
     base = joint.read_float(parent['qualifying_vector'],parent['selected_sha256'])
     assert base.shape == q2.shape == raw.shape and np.isfinite(raw).all()
-    out = Path('artifacts')/('own-single-'+name.lower()+'-transfer-20261127')
+    out = Path('artifacts')/(prefix+'-'+name.lower()+'-transfer-20261127')
     out.mkdir(exist_ok=True)
     path = out/'selected.f32'
     ne.clipped(base.astype(float)+arm['weights'][0]*(raw.astype(float)-q2)).astype('<f4').tofile(path)
@@ -82,11 +83,16 @@ def export(name, parent, held, arm):
     mod=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     rec['qualifying']=mod.verify_audit(out,hashes)['selected']
-    save(Path('experiments')/('OWN-single-'+name.lower()+'-transfer-20261127.json'),rec)
+    save(Path('experiments')/(prefix.replace('own-', 'OWN-', 1)+'-'+name.lower()+'-transfer-20261127.json'),rec)
 
 
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--export', choices=['B3','B4'])
-    main(parser.parse_args().export)
+    parser.add_argument('--parent', type=Path, default=PARENT)
+    parser.add_argument('--prefix', default='own-single')
+    args = parser.parse_args()
+    if args.parent != PARENT and args.prefix == 'own-single':
+        parser.error('A new parent requires a distinct output prefix')
+    main(args.export, args.parent, args.prefix)
