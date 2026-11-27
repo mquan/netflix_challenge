@@ -1,0 +1,34 @@
+{
+  "model": "Neighborhood disagreement calibration",
+  "development": {
+    "pooled": 0.8535524960528557,
+    "folds": [
+      0.8524508822287564,
+      0.8510473410687014,
+      0.854020589906924,
+      0.8561427979277639,
+      0.8541012261451929
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.856305320595898
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573889022262795
+    }
+  },
+  "protocol": {
+    "design": "Use the same two original-history predictors for donors and targets: the K1 user neighborhood and the J3 implicit Gaussian process. Match forecast residuals conditional on their disagreement, adjustments relative to each original predictor, similarity mass, effective neighbor count, score and interactions. Hold entire users out of labeled donors. Ridge .0025 per row, dose .35, absolute cap .063; require lower pooled and four improved folds."
+  },
+  "parent_sha256": "4ed777eab14634409555ee76ff23ce2f886efbfeb7817a1a8de0bb2987ed5a76",
+  "selected_sha256": "43ce34afe40c8008d972bff9c371cbebf2c4eb182167217e928d198d98d5c772",
+  "qualifying_vector": "artifacts/own-neighbor-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-neighbor-moments-20261127/known-selected.npy",
+  "known_sha256": "09d0edbc3b40b35acc55029ee54390a598e823e6a1120f67df02600bc0ea2ac5",
+  "fit_sha256": "358614a9ddc38d219d4fc582cadb0c0bf81ce01d44309ea822dca470b66d5fb1",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
