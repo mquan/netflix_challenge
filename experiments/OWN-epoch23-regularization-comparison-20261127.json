@@ -1,0 +1,49 @@
+{
+  "model": "epoch23-factor-regularization",
+  "model_hash": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "comparisons": {
+    "epoch23-frequency-factors": {
+      "hash": "b59e7e729f8f186a2b3c822f3741a111c2e337aaa2ce3049d3ee60c715e84aef",
+      "scores": {
+        "source0": {
+          "delta": -7.106223501640585e-06,
+          "interval": [
+            -1.7512606864952443e-05,
+            3.300159861671273e-06
+          ],
+          "users": 463122
+        },
+        "source1": {
+          "delta": -1.0338871334836242e-05,
+          "interval": [
+            -2.0716605636730134e-05,
+            3.886296705764968e-08
+          ],
+          "users": 462664
+        }
+      }
+    },
+    "ordinal-peer-affinity": {
+      "hash": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+      "scores": {
+        "source0": {
+          "delta": -5.3228970678720344e-05,
+          "interval": [
+            -6.876960422140806e-05,
+            -3.768833713603262e-05
+          ],
+          "users": 463122
+        },
+        "source1": {
+          "delta": -5.2050039346607235e-05,
+          "interval": [
+            -6.770811498648642e-05,
+            -3.639196370672805e-05
+          ],
+          "users": 462664
+        }
+      }
+    }
+  },
+  "interpretation": "Paired user-clustered 95% normal intervals conditional on frozen forecasts and exploratory model selection."
+}
