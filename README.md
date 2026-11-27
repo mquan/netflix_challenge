@@ -33,9 +33,12 @@ predictions from models we trained on the Netflix ratings.
 | Calibration using the other original Probe ratings visible for each user | 0.85636747 | 0.85745497 |
 | CF96 star-probability calibration | 0.85636484 | 0.85745401 |
 | Increased forecast and peer calibration weights | 0.85636228 | 0.85745013 |
-| Rating-session calibration | **0.85635686** | **0.85744287** |
+| Rating-session calibration | 0.85635686 | 0.85744287 |
+| Session calibration plus K1 user-neighborhood correction | **0.85634077** | **0.85742070** |
 
-The best frozen ensemble clears source0 and is **0.00019287 above target on source1**. Session calibration uses the dates and ratings in the original training history, including how many movies a user rated on the target date. [Session calibration receipt](experiments/OWN-session-moments-20261127.json)
+The best frozen ensemble clears source0 and is **0.00017070 above target on source1**. Its K1 correction uses the rating residuals of similar users. The replay matched all 1,408,395 original Probe predictions and reproduced the frozen qualifying blend. [Neighborhood receipt](experiments/OWN-k1-session-20261127.json)
+
+The parent session calibration uses the dates and ratings in the original training history, including how many movies a user rated on the target date. [Session calibration receipt](experiments/OWN-session-moments-20261127.json)
 
 For its parent, five development user folds favored increasing the two calibration updates. Applying the smallest of the five increases, 15.27%, improved both qualifying scores. [Calibration weight receipt](experiments/OWN-calibration-dose-20261127.json)
 

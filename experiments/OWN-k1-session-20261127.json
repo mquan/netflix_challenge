@@ -1,0 +1,36 @@
+{
+  "model": "K1 user-neighborhood correction on session calibration",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563407694888162
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574207000748927
+    }
+  },
+  "development": {
+    "pooled": 0.8536143835226854,
+    "folds": [
+      0.8525164666993269,
+      0.8511211134248682,
+      0.8540699073194961,
+      0.8561951898353475,
+      0.854169555987483
+    ]
+  },
+  "weight": 0.22463387167555054,
+  "parent_sha256": "73f8dacbb90505d5bcc48884b41e64060a11e29f7a030676001a35fab76645f0",
+  "qualifying_vector": "artifacts/own-session-moments-refits-20261127/neighbors/selected.f32",
+  "selected_sha256": "b46089b9eb2c28a8ebaa3568335b12abfb2ffd887fad0bbd423ad0db30934719",
+  "known_vector": "artifacts/own-session-moments-refits-20261127/neighbors/known-selected.npy",
+  "known_sha256": "8d7205324e6e3e793eb5ea930e6014344ed5a4b37fbc6ac1e0e7d1741b48ead5",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "original_probe_replay_rows": 1408395,
+  "original_probe_replay_max": 0.0,
+  "original_probe_replay_rms": 0.0,
+  "raw_vector_sha256": "fbbcd1be62ea7bcbf20311659690ab48ff4aa916156829871580fb651945f9bb",
+  "qualifying_labels_used_for_fit": false
+}
