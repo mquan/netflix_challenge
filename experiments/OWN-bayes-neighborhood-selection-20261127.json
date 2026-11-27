@@ -1,0 +1,58 @@
+{
+  "control": {
+    "pooled": 0.8537143998041364,
+    "folds": [
+      0.8525740468082279,
+      0.8511861797708682,
+      0.8540208720551504,
+      0.8565160663750964,
+      0.8542732991940444
+    ]
+  },
+  "arms": {
+    "learned_decay_minus_fixed": {
+      "candidate": {
+        "pooled": 0.8537143585580415,
+        "folds": [
+          0.8525743656430623,
+          0.8511860251926664,
+          0.8540207995699798,
+          0.8565159006488862,
+          0.8542731658129076
+        ]
+      },
+      "weight": 0.03517064032418846
+    },
+    "learned_neighbors_minus_J2": {
+      "candidate": {
+        "pooled": 0.8537143998041364,
+        "folds": [
+          0.8525740468082279,
+          0.8511861797708682,
+          0.8540208720551504,
+          0.8565160663750964,
+          0.8542732991940444
+        ]
+      },
+      "weight": 0.0
+    }
+  },
+  "selected": "learned_decay_minus_fixed",
+  "sources": {
+    "TN0-temporal-neighborhood-pilot": {
+      "path": "artifacts/tn0-temporal-neighborhood.f32",
+      "sha256": "e02763cf54966cc272d6840c2580561e60982c5c777adbab46a5ef48c63dfafb",
+      "bytes": 5633580
+    },
+    "TN1-learned-decay-pilot": {
+      "path": "artifacts/tn1-temporal-neighborhood.f32",
+      "sha256": "9171bb1a1bc5150165b3ba321444d9f7834beef255fd9d3295ecef7dd56e21fd",
+      "bytes": 5633580
+    },
+    "J2-joint128-reg02": {
+      "path": "artifacts/joint128-reg02.f32",
+      "sha256": "042c0ff25c3cb1bcfb282aa74455fde317dba688082f8c5ab84f09c8051ae18f",
+      "bytes": 5633580
+    }
+  }
+}

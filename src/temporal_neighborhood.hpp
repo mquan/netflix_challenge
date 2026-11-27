@@ -50,10 +50,28 @@ TemporalNeighborhoodModel load_temporal_neighborhood(const fs::path &path,
 }
 
 void command_temporal_neighborhood(const std::vector<std::string> &args, bool eval_only) {
-  const Dataset d = load_dataset(value_after(args,"--data"));
+  Dataset d = load_dataset(value_after(args,"--data"));
   const TemporalIndex t = build_temporal_index(d);
-  const JointFeatures f = joint_features(d,t);
   const uint64_t data_hash = joint_fingerprint(d);
+  const std::string extra = optional_value_after(args,"--append-unlabeled-queries");
+  const size_t scored_rows = d.probe.size();
+  if (!extra.empty()) {
+    if (!eval_only) fail("additional queries require a fitted temporal neighborhood");
+    std::ifstream input(extra,std::ios::binary | std::ios::ate);
+    if (!input) fail("cannot read additional queries");
+    const auto bytes = static_cast<std::streamoff>(input.tellg());
+    if (bytes <= 0 || bytes % sizeof(ProbeRec)) fail("invalid additional query file size");
+    input.seekg(0);
+    std::vector<ProbeRec> queries;
+    read_vector(input,queries,bytes / sizeof(ProbeRec));
+    for (const auto &row : queries) {
+      if (row.rating || row.user >= d.header.users || !row.item || row.item > d.header.items)
+        fail("invalid unlabeled query");
+    }
+    d.probe.insert(d.probe.end(),queries.begin(),queries.end());
+    d.header.probe_count = d.probe.size();
+  }
+  const JointFeatures f = joint_features(d,t);
   const NeighborGraph g = load_graph(value_after(args,"--graph"),d.header.items,data_hash);
   const uint64_t graph_hash = graph_fingerprint(g);
   const fs::path model_path = value_after(args,"--model");
@@ -195,10 +213,12 @@ void command_temporal_neighborhood(const std::vector<std::string> &args, bool ev
         const uint32_t p=probe_order[q]; const auto &r=d.probe[p];
         pred[p]=base_prediction(u,r.item-1,r.day,f.probe_session[p])+correction(u,r.item-1,r.day);
         if (!std::isfinite(pred[p])) fail("non-finite temporal neighborhood prediction");
-        const double err=r.rating-clipped(pred[p]); sse+=err*err;
+        if (p < scored_rows) {
+          const double err=r.rating-clipped(pred[p]); sse+=err*err;
+        }
       }
     }
-    const double score=std::sqrt(sse/d.probe.size());
+    const double score=std::sqrt(sse/scored_rows);
     if (eval_only) {
       std::ofstream out(output,std::ios::binary); write_vector(out,pred);
       std::cout << std::setprecision(10) << "epoch=" << m.epoch << " probe_rmse=" << score << '\n';
