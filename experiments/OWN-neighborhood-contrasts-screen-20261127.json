@@ -1,0 +1,45 @@
+{
+  "selected": "control",
+  "control": {
+    "pooled": 0.8534479718501583,
+    "folds": [
+      0.852328747828771,
+      0.8509510191341736,
+      0.8539881221433927,
+      0.8559380762210794,
+      0.8540351837650875
+    ]
+  },
+  "candidate": {
+    "pooled": 0.8534475951559118,
+    "folds": [
+      0.8523285303017528,
+      0.8509537339388136,
+      0.8539887003300346,
+      0.8559358714313033,
+      0.8540324497045289
+    ]
+  },
+  "weights": [
+    0.012438631573258183,
+    1.25683113125427e-19
+  ],
+  "sources": [
+    {
+      "name": "N1-learned-neighborhood64",
+      "receipt_sha256": "2e14d18f90443699a83102e091f1660b521add5baa25e3b76a60451a601915f2",
+      "prediction_sha256": "e8aa5a3db6a6b044318e83b3ad5a651c321c7301c4beb5cff039d0e87a2e4804"
+    },
+    {
+      "name": "N2-learned-neighborhood128",
+      "receipt_sha256": "1b73e622472beff5922747f9da0a6f906808f653ee57b9887b37fd3f5be03467",
+      "prediction_sha256": "e221ae417ecb94328493ef19d3bb96d0e9da1d2672fc5c381069843f1061d985"
+    },
+    {
+      "name": "N3-temporal-neighborhood64",
+      "receipt_sha256": "f4e5f779d555ba8c4dfa540d672412e112fe97890a464c24e0bd4e2f0d646d0c",
+      "prediction_sha256": "31bec9709bf4db55e2c45d7fa4ced3b37bb6dff7b061848024e7efcdef16f07d"
+    }
+  ],
+  "parent_sha256": "3afda9c3b4d52fb7ae3e9cf7aeb823120404cc6cbc29934ad247556705ad9f54"
+}
