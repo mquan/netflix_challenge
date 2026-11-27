@@ -1,0 +1,71 @@
+{
+  "protocol": {
+    "rule": "First fit the A2e transformer correction, then refit its weight jointly with mean(B3,B4) minus B2 and P4C minus C7. Each stage uses the latest verified parent and ridge 100 with weights from zero to one. Require lower pooled and four improved held-user folds against the last admitted stage. Freeze both decisions before qualifying outputs."
+  },
+  "masked": {
+    "selected": "candidate",
+    "control": {
+      "pooled": 0.8535162558095323,
+      "folds": [
+        0.8523928328166205,
+        0.8510295835209557,
+        0.8540068106095774,
+        0.85607960389712,
+        0.8540731702012712
+      ]
+    },
+    "candidate": {
+      "pooled": 0.8534481848313993,
+      "folds": [
+        0.8522703986008501,
+        0.850944334420343,
+        0.8539357371814046,
+        0.8560564524105498,
+        0.8540346626507287
+      ]
+    },
+    "columns": [
+      "masked"
+    ],
+    "weights": [
+      0.05070522737648193
+    ],
+    "parent_sha256": "fe7e09524918e7a79e87c06d262476212b8eb5ca1e16a6aaf906f4b5d2478bab",
+    "qualifying_hashes": {}
+  },
+  "joint": {
+    "selected": "candidate",
+    "control": {
+      "pooled": 0.8534481848313993,
+      "folds": [
+        0.8522703986008501,
+        0.850944334420343,
+        0.8539357371814046,
+        0.8560564524105498,
+        0.8540346626507287
+      ]
+    },
+    "candidate": {
+      "pooled": 0.8533205696145241,
+      "folds": [
+        0.8521053374286864,
+        0.8508270218240099,
+        0.8537439310742475,
+        0.8560622027461304,
+        0.8538642052672312
+      ]
+    },
+    "columns": [
+      "masked",
+      "bayes",
+      "rbm"
+    ],
+    "weights": [
+      0.050790425158773016,
+      0.10314274989021496,
+      0.030224169125548022
+    ],
+    "parent_sha256": "fe7e09524918e7a79e87c06d262476212b8eb5ca1e16a6aaf906f4b5d2478bab",
+    "qualifying_hashes": {}
+  }
+}
