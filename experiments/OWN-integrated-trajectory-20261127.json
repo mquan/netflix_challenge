@@ -1,0 +1,37 @@
+{
+  "accepted": true,
+  "development": {
+    "pooled": 0.853406561088883,
+    "folds": [
+      0.8522878664229551,
+      0.8508780727512735,
+      0.8539149931992086,
+      0.8559435786275207,
+      0.8540091174170763
+    ]
+  },
+  "weights": [
+    0.027382433556428987,
+    0.05234612393763196
+  ],
+  "parent_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "replay_epoch23_sha256": "f2a3630783b2e88a767838eea87ba717a62c3bcb70cd707a77218d697a220c24",
+  "epoch17_sha256": "abcf12e9c3e2f294ffe722bd34f7c45d985e13ae980247365f3d6fdad81e58e4",
+  "qualifying_vector": "artifacts/own-resumed-factors-20261127/trajectory/selected.f32",
+  "selected_sha256": "a71b93ba22f66439e5ae18b87104a62f1a50fca278639cbe5b0c575b30a93009",
+  "qualifying_hashes": {
+    "selected": "a71b93ba22f66439e5ae18b87104a62f1a50fca278639cbe5b0c575b30a93009"
+  },
+  "known_vector": "artifacts/own-resumed-factors-20261127/trajectory/known-selected.npy",
+  "known_sha256": "9b949b1e2bb449ac6b0d6667f001030de780936fd0a7bda7190d5c3b568de4cd",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.856194883665642
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573106479700786
+    }
+  }
+}
