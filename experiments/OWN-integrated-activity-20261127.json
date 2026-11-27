@@ -1,0 +1,51 @@
+{
+  "model": "Epoch-17 integrated correction weighted by user and movie rating counts",
+  "parent_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "incumbent_sha256": "8226693778ecca111619c65ac752258f526c9c01b66a8a31585a94786a963ac1",
+  "control": {
+    "pooled": 0.853416856591488,
+    "folds": [
+      0.8523005979808701,
+      0.8509075550877764,
+      0.8539358954579938,
+      0.8559404259756832,
+      0.8540007946839305
+    ]
+  },
+  "development": {
+    "pooled": 0.8533989639971636,
+    "folds": [
+      0.852268540746171,
+      0.8508782851583827,
+      0.8538947849748993,
+      0.8559588077527874,
+      0.8539951091123706
+    ]
+  },
+  "weights": [
+    0.06160927503117288,
+    0.0270337830614962,
+    -0.05601537411641376,
+    -0.017995074233331954
+  ],
+  "accepted": true,
+  "selected_sha256": "bf5b51d8e84d1734c3c1de38c0f0d3c6747ca8f40c10d6da7b14e4e0244a8588",
+  "qualifying_hashes": {
+    "selected": "bf5b51d8e84d1734c3c1de38c0f0d3c6747ca8f40c10d6da7b14e4e0244a8588"
+  },
+  "qualifying_vector": "artifacts/own-integrated-activity-20261127/selected.f32",
+  "known_vector": "artifacts/own-integrated-activity-20261127/known-selected.npy",
+  "known_sha256": "06924282f3b43e7ac3b05307a3610d464d8df41430c29dcf8d6dd470fe07d0a2",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561826339985412
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572948621700591
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
