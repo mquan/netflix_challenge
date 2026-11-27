@@ -1,0 +1,93 @@
+"""Test incremental I2R gains on the four pending corrections and the popularity ensemble."""
+from pathlib import Path
+import importlib.util
+import time
+import numpy as np
+import own_pending_joint as pending
+import own_resumed_factors as integrated
+from own_pending_joint import joint, ret, ne, blend, stable, save
+
+OUT = Path('artifacts/own-pending-integrated-20261127')
+PARENT = Path('experiments/OWN-popularity-response-20261127.json')
+
+
+def adjustment(base, delta, y, fold):
+    held = base.copy()
+    for k in range(5):
+        v = fold == k
+        held[v] += delta[v]*joint.fit(delta[~v, None], (y-base)[~v])[0]
+    held = ne.clipped(held)
+    return held, float(joint.fit(delta[:, None], y-base)[0]), blend.metrics(held, y, fold)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    save(OUT/'protocol.json', dict(rule='Transfer the four frozen pending corrections onto the popularity parent. Require pooled and four improved folds against both development parents. Screen the I2R minus J1 contrast against this combination, recheck on actual replay, refit its bounded ridge-100 weight and freeze development before reading either qualifying vector.'))
+    p = stable.read(PARENT)
+    old = stable.read(pending.PARENT)
+    four = stable.read(pending.OUT/'selection.json')
+    assert four['selected']=='candidate' and four['parent_sha256']==old['selected_sha256']
+    for rec in (p, old):
+        assert ne.sha(rec['known_vector']) == rec['known_sha256']
+    path = pending.OUT/'known-selected.npy'
+    assert ne.sha(path)==four['known_sha256']
+    base = ne.clipped(np.load(p['known_vector'])+(np.load(path)-np.load(old['known_vector'])))
+    y = ne.history('probex','ratings').astype(float)
+    f = ne.user_folds(ne.history('probex','user_idxs'))
+    ctrl = blend.metrics(base,y,f)
+    admitted = all(ret.qualifies(ctrl,r) for r in (p['development'],four['candidate']))
+    screen = stable.read(integrated.OUT/'selection.json')
+    assert screen['selected']=='I2R'
+    arm = screen['arms']['I2R']
+    ref = stable.read(ne.ROOT/'own-extra-joint-20261126/manifest.json')['inputs'][arm['anchor']]
+    anchor = joint.read_float(ref['vector'],arm['reference_sha256'])
+    ix = ret.map_rows()
+    orig = joint.read_float(integrated.bayes.BANK/'051.f32',arm['source_sha256'])
+    _,w,score = adjustment(base,orig[ix].astype(float)-anchor[ix],y,f)
+    add = admitted and ret.qualifies(score,ctrl)
+    rec = dict(parent_sha256=p['selected_sha256'],pending_known_sha256=four['known_sha256'],
+               integrated_source_sha256=arm['source_sha256'],transferred=ctrl,transfer_admitted=admitted,
+               historical=score,historical_weight=w,integrated_admitted=add)
+    save(OUT/'screen.json',rec)
+    if not admitted:
+        return
+    final = base
+    w = 0.
+    if add:
+        while not (integrated.OUT/'freeze.json').exists():
+            time.sleep(60)
+        ir = stable.read(integrated.OUT/'freeze.json')
+        if ir['selected']=='candidate':
+            raw = np.memmap(integrated.OUT/'combined.f32','<f4','r')
+            np.testing.assert_array_equal(raw[:len(orig)],np.fromfile(integrated.OUT/'stage-1.f32','<f4'))
+            delta = raw[ix].astype(float)-anchor[ix]
+            fitted, weight, actual = adjustment(base,delta,y,f)
+            rec['replay_candidate'] = actual
+            if ret.qualifies(actual,ctrl):
+                final,w = fitted,weight
+    np.save(OUT/'known-selected.npy',final)
+    rec.update(weight=w,candidate=blend.metrics(final,y,f),known_sha256=ne.sha(OUT/'known-selected.npy'))
+    save(OUT/'selection.json',rec)
+    four_q = joint.await_freeze(pending.OUT)
+    old_q = joint.read_float(old['qualifying_vector'],old['selected_sha256'])
+    parent_q = joint.read_float(p['qualifying_vector'],p['selected_sha256'])
+    q = ne.clipped(parent_q.astype(float)+(four_q.astype(float)-old_q))
+    if w:
+        d = raw[len(orig):].astype(float)-anchor[len(orig):]
+        prior = stable.read(integrated.PARENT)
+        prior_q = joint.read_float(prior['qualifying_vector'],prior['selected_sha256'])
+        check = joint.read_float(integrated.OUT/'selected.f32',ir['qualifying_hashes']['selected'])
+        np.testing.assert_array_equal(ne.clipped(prior_q.astype(float)+ir['weight']*d).astype('<f4'),check)
+        q = ne.clipped(q+w*d)
+    q.astype('<f4').tofile(OUT/'selected.f32')
+    rec['qualifying_hashes'] = dict(selected=ne.sha(OUT/'selected.f32'))
+    save(OUT/'freeze.json',rec)
+    ne.audit(OUT,ne.LABELS)
+    spec = importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.verify_audit(OUT,rec['qualifying_hashes'])
+
+
+if __name__=='__main__':
+    main()
