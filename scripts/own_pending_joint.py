@@ -26,6 +26,17 @@ def session_direction(selection, role):
     return predictions[1]-predictions[0]
 
 
+def development_matrix(src, ms, ss):
+    ix = ret.map_rows()
+    cols = joint.development(src, ix)
+    arm = ms['arms']['A2e']
+    anchor, label = masked.reference('A2e', ix)
+    assert label == arm['reference']
+    cols['masked'] = joint.read_float(masked.bayes.BANK/'076.f32', arm['column_sha256'])[ix].astype(float)-anchor
+    cols['session'] = session_direction(ss, 'probex')
+    return np.column_stack([cols[k] for k in NAMES])
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     save(OUT/'protocol.json', dict(columns=NAMES, parent_sha256=ne.sha(PARENT),
@@ -36,14 +47,7 @@ def main():
     ss = stable.read(contrast.OUT/'selection.json')
     assert ms['selected'] == 'A2e' and ss['selected'] == 'candidate'
     assert src['avg']['selected'] == 'candidate' and src['rbm']['selected'] == 'P4C'
-    ix = ret.map_rows()
-    cols = joint.development(src, ix)
-    arm = ms['arms']['A2e']
-    anchor, label = masked.reference('A2e', ix)
-    assert label == arm['reference']
-    cols['masked'] = joint.read_float(masked.bayes.BANK/'076.f32', arm['column_sha256'])[ix].astype(float)-anchor
-    cols['session'] = session_direction(ss, 'probex')
-    x = np.column_stack([cols[k] for k in NAMES])
+    x = development_matrix(src, ms, ss)
     assert ne.sha(parent['known_vector']) == parent['known_sha256']
     base = np.load(parent['known_vector'])
     y = ne.history('probex', 'ratings').astype(float)
@@ -65,7 +69,7 @@ def main():
         rec['known_sha256'] = ne.sha(OUT/'known-selected.npy')
     save(OUT/'selection.json', rec)
     if ok:
-        del base, x, ix, anchor, cols, held, y, fold
+        del base, x, held, y, fold
         joint.await_freeze(masked.OUT)
         z = previous.masked_qual(ms)
         other = joint.qualifying(['bayes', 'rbm'], src)
