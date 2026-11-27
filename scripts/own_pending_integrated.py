@@ -20,7 +20,7 @@ def adjustment(base, delta, y, fold):
     return held, float(joint.fit(delta[:, None], y-base)[0]), blend.metrics(held, y, fold)
 
 
-def run(parent, output, previous_screen=None, screen_only=False):
+def run(parent, output, previous_screen=None, screen_only=False, receipt=None):
     output.mkdir(exist_ok=True)
     save(output/'protocol.json', dict(parent_receipt_sha256=ne.sha(parent), previous_screen_sha256=ne.sha(previous_screen) if previous_screen else None, rule='Transfer the four frozen pending corrections onto the specified verified parent. Require pooled and four improved folds against both development parents. Screen the I2R minus J1 contrast against this combination, recheck on actual replay, refit its bounded ridge-100 weight and freeze development before reading either qualifying vector.'))
     p = stable.read(parent)
@@ -93,7 +93,23 @@ def run(parent, output, previous_screen=None, screen_only=False):
     spec = importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.verify_audit(output,rec['qualifying_hashes'])
+    scores = mod.verify_audit(output,rec['qualifying_hashes'])['selected']
+    if receipt:
+        frozen = joint.read_float(output/'selected.f32', rec['qualifying_hashes']['selected'])
+        assert len(frozen) == sum(group['rows'] for group in scores.values())
+        for start in range(0, len(frozen), 4096):
+            rows = slice(start, min(start+4096, len(frozen)))
+            correction = np.subtract(four_q[rows], old_q[rows], dtype=np.float64)
+            expected = ne.clipped(parent_q[rows]+correction)
+            if w:
+                idx = slice(len(orig)+rows.start, len(orig)+rows.stop)
+                expected = ne.clipped(expected+w*np.subtract(raw[idx],anchor[idx],dtype=np.float64))
+            np.testing.assert_array_equal(expected.astype('<f4'), frozen[rows])
+        save(receipt, dict(model='Four pending own-model corrections with replay-selected integrated factor correction',
+             parent_sha256=p['selected_sha256'], qualifying=scores, development=rec['candidate'],
+             qualifying_vector=str(output/'selected.f32'), selected_sha256=rec['qualifying_hashes']['selected'],
+             known_vector=str(output/'known-selected.npy'), known_sha256=rec['known_sha256'],
+             reconstructed_rows=len(frozen), different_float32_values=0))
 
 
 if __name__=='__main__':
@@ -103,5 +119,6 @@ if __name__=='__main__':
     parser.add_argument('--output', type=Path, default=OUT)
     parser.add_argument('--previous-screen', type=Path)
     parser.add_argument('--screen-only', action='store_true')
+    parser.add_argument('--receipt', type=Path)
     args = parser.parse_args()
-    run(args.parent, args.output, args.previous_screen, args.screen_only)
+    run(args.parent, args.output, args.previous_screen, args.screen_only, args.receipt)
