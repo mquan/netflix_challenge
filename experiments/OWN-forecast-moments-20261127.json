@@ -1,0 +1,39 @@
+{
+  "model": "Conditional forecast calibration",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563875456136224
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574792032365085
+    }
+  },
+  "development": {
+    "pooled": 0.8536779684549317,
+    "folds": [
+      0.8525875014591668,
+      0.8511870205895153,
+      0.8541102131167525,
+      0.8562574400878494,
+      0.8542477997083109
+    ]
+  },
+  "protocol": {
+    "parent_sha256": "4f2649233605214fc7b8a9f4db5134fc6f0d0825377450877494440098c17dbb",
+    "design": "For each user fold, fit ridge on original Probe star minus common anchor outside the fold. Fit the same ridge on target forecast minus anchor inside the fold using no target ratings. Predict with the difference in coefficients. Explanatory variables are frozen original-training forecasts, disagreements, score, date, activity and popularity.",
+    "ridge_per_row": 0.0025,
+    "dose": 0.35,
+    "maximum_update": 0.063,
+    "gate": "Fixed candidate must lower pooled RMSE and four held-user folds. Freeze the qualifying vector before scoring."
+  },
+  "parent_sha256": "4f2649233605214fc7b8a9f4db5134fc6f0d0825377450877494440098c17dbb",
+  "selected_sha256": "e80151905178fcf9a1625fa9e30fedbe4290dc50ca36c9d9048a2b2ab980e6ff",
+  "qualifying_vector": "artifacts/own-forecast-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-forecast-moments-20261127/known-selected.npy",
+  "known_sha256": "6ae491d85295f80dbcdd7d28c9ad73ba52ae7fffad49df1063f3d8b9cf18b01b",
+  "fit_sha256": "0615b302c24c3ef6d68690ffdb01a0888928abdaff12b993848c6584f509c9dd",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
