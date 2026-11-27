@@ -3,6 +3,7 @@ from pathlib import Path
 import importlib.util
 import numpy as np
 import own_epoch17_export as previous
+import own_gp_support as gp_support
 from own_bayes_activity import contexts
 from own_integrated_snapshot import integrated, inputs, joint, ne, ret, save, stable
 from own_early_integrated import blend
@@ -11,11 +12,14 @@ ROOT = Path('artifacts/own-integrated-activity-20261127')
 RESULT = Path('experiments/OWN-integrated-activity-20261127.json')
 
 
-def main(score_level=False, epoch23=None):
+def main(score_level=False, epoch23=None, neighbors=False):
     root = Path("artifacts/own-integrated-level-20261127") if score_level else ROOT
     result = Path("experiments/OWN-integrated-level-20261127.json") if score_level else RESULT
+    if neighbors:
+        root=Path('artifacts/own-integrated-neighbor-support-20261127')
+        result=Path('experiments/OWN-integrated-neighbor-support-20261127.json')
     incumbent=stable.read(previous.RECEIPT)
-    control = stable.read(RESULT) if score_level or epoch23 else incumbent
+    control = stable.read(RESULT) if score_level or epoch23 or neighbors else incumbent
     parent,_,arm,base,anchor,older,later,y,folds=inputs()
     if epoch23:
         root=Path('artifacts/own-integrated-activity-epoch23-20261127')
@@ -34,6 +38,15 @@ def main(score_level=False, epoch23=None):
         if score_level:
             centered = forecast-3.5
             columns.extend([centered,centered**2])
+        if neighbors:
+            hashes=stable.read(gp_support.OUT/'selection.json')['signals']
+            rows=ret.map_rows() if role=='probex' else slice(1408395,None)
+            def signal(name):
+                path=gp_support.gp.OUT/f'gp.{name}.f32'
+                return joint.read_float(path,hashes[name])[rows].astype(float)
+            columns.extend([np.tanh(np.log1p(signal('support'))-1),
+                            (4*signal('strongest')-1).clip(-1,2),
+                            ((signal('effective-neighbors')-20)/12).clip(-2,1)])
         return np.column_stack(columns)
     d=older-anchor
     g=design('probex',base)
@@ -54,6 +67,8 @@ def main(score_level=False, epoch23=None):
         name=name.replace('Epoch-17','Epoch-23')
     if score_level:
         name+=' and forecast level'
+    if neighbors:
+        name+=" and observed neighbor support"
     rec=dict(model=name,
              parent_sha256=parent['selected_sha256'],incumbent_sha256=control['selected_sha256'],
              control=control['development'],development=score,weights=w.tolist(),accepted=bool(ok))
@@ -110,6 +125,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     modes=parser.add_mutually_exclusive_group()
     modes.add_argument('--epoch23',choices=['screen','replay'])
+    modes.add_argument('--neighbors',action='store_true')
     modes.add_argument('--score-level',action='store_true')
     args=parser.parse_args()
-    main(args.score_level,args.epoch23)
+    main(args.score_level,args.epoch23,args.neighbors)
