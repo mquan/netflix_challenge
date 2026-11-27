@@ -1,0 +1,42 @@
+{
+  "parent_sha256": "e8aee426d738caf64aded686f2a4dab548af0d12bd41c9a97d9b489bb8609083",
+  "development_rows": 1128164,
+  "users": 462858,
+  "comparisons": {
+    "parent": {
+      "rmse_gain": 0.00021241671921856664,
+      "conditional_95_interval": [
+        0.0001713834797932703,
+        0.00025344995864386296
+      ],
+      "improved_folds": 5
+    },
+    "bayes": {
+      "rmse_gain": 9.909624358561686e-05,
+      "conditional_95_interval": [
+        6.94358532524949e-05,
+        0.00012875663391873882
+      ],
+      "improved_folds": 4
+    },
+    "without_rbm": {
+      "rmse_gain": 1.826226970891298e-05,
+      "conditional_95_interval": [
+        5.642036770856201e-06,
+        3.088250264696976e-05
+      ],
+      "improved_folds": 4
+    }
+  },
+  "full": {
+    "pooled": 0.8532177060102951,
+    "folds": [
+      0.85200332868393,
+      0.8507145019681627,
+      0.8536925251746408,
+      0.8558774763435684,
+      0.853801190198809
+    ]
+  },
+  "interpretation": "Paired user-clustered intervals conditional on the selected held-fold forecasts."
+}
