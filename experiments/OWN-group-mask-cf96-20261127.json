@@ -1,0 +1,229 @@
+{
+  "protocol": {
+    "seed": 271196,
+    "train_users": 48000,
+    "development_users": 40000,
+    "reserved_users": 80000,
+    "epochs": 3,
+    "batch_rows": 512,
+    "learning_rate": 0.0001,
+    "common_start": "Locally trained trainx CF96 epoch 95. Update encoder projection, hidden bias and decoder projection only.",
+    "arms": "Identical user order, held ProbeX targets, optimizer and loss. Control uses a uniform random context length from the remaining history. Challenger sees trainx plus the designated visible ProbeX peers.",
+    "training_context": "One fixed mask per training user. Both arms use the same target group throughout.",
+    "weighting": "Match qualifying row mass by original-Probe peer counts 0,1,2,3,4,5+ and nearest peer gap 0,1-7,8-30,31+ days. Normalize over supported cells.",
+    "baseline": "Convex blend of native CF96 with visible peers, random-prefix arm, J2 and five original-Probe masked-history predictions. Fit only on development users.",
+    "decision": "Advance to a frozen current-ensemble qualifying comparison only for lower weighted RMSE both overall and on 2+ peers in the reserved users.",
+    "uncertainty": "1000 paired whole-user bootstrap replicates with frozen development coefficients."
+  },
+  "qualifying_exposure_mass": [
+    0.0,
+    0.0,
+    0.0,
+    0.04313324442491315,
+    0.06186364780338578,
+    0.01901722000148378,
+    0.03893322674735396,
+    0.039486626642495505,
+    0.13767765858243725,
+    0.03954093721591222,
+    0.05698350555937938,
+    0.03886578224441817,
+    0.15574249120825406,
+    0.04173075373491684,
+    0.04667621065545053,
+    0.02570168018455656,
+    0.1057849279994434,
+    0.02634524273099121,
+    0.024506492598320773,
+    0.011637016524968133,
+    0.05879847263048825,
+    0.013149548246070205,
+    0.01018731468291677,
+    0.004237999581844082
+  ],
+  "training_users": 48000,
+  "baseline_inputs": [
+    "peer-visible CF96",
+    "random-prefix CF96",
+    "J2",
+    "A2h-snapshot-4-8",
+    "MT1-fixed10",
+    "MT3-fixed7",
+    "MT8-fixed7",
+    "MH3-fixed4"
+  ],
+  "development": {
+    "replay_error": 4.76837158203125e-06,
+    "rows": 68577,
+    "users": 40000,
+    "exposure_cells": [
+      0,
+      0,
+      0,
+      15720,
+      9764,
+      4240,
+      8613,
+      8393,
+      7090,
+      2105,
+      3015,
+      2004,
+      3299,
+      843,
+      930,
+      470,
+      1079,
+      265,
+      212,
+      125,
+      289,
+      53,
+      43,
+      25
+    ],
+    "qualifying_mass_covered": 1.0,
+    "groups": {
+      "overall": {
+        "rows": 68577,
+        "users": 40000,
+        "control": 0.860089269018327,
+        "challenger": 0.8600716901300467,
+        "change": -1.7578888280356253e-05,
+        "interval95": [
+          -0.00010777503175908865,
+          7.38020649723725e-05
+        ]
+      },
+      "zero": {
+        "rows": 15720,
+        "users": 8886,
+        "control": 0.8631664803464896,
+        "challenger": 0.8630840684092796,
+        "change": -8.241193720992523e-05,
+        "interval95": [
+          -0.00018614022356152338,
+          1.876703175447136e-05
+        ]
+      },
+      "one": {
+        "rows": 31010,
+        "users": 16859,
+        "control": 0.8781771152722574,
+        "challenger": 0.8781419210125625,
+        "change": -3.519425969489287e-05,
+        "interval95": [
+          -0.00010265832276064035,
+          3.6847899020406285e-05
+        ]
+      },
+      "two_plus": {
+        "rows": 21847,
+        "users": 14255,
+        "control": 0.8562633040148656,
+        "challenger": 0.8562528669040559,
+        "change": -1.0437110809724537e-05,
+        "interval95": [
+          -0.00012704014237687188,
+          9.552411064800148e-05
+        ]
+      }
+    },
+    "raw_control_rmse": 0.8757329424192737,
+    "raw_challenger_rmse": 0.8755005550910843
+  },
+  "reserved": {
+    "replay_error": 2.6226043701171875e-06,
+    "rows": 137024,
+    "users": 80000,
+    "exposure_cells": [
+      0,
+      0,
+      0,
+      31199,
+      19268,
+      8461,
+      16967,
+      17371,
+      14216,
+      4289,
+      6025,
+      4064,
+      6484,
+      1724,
+      1907,
+      1012,
+      2025,
+      487,
+      481,
+      207,
+      578,
+      142,
+      91,
+      26
+    ],
+    "qualifying_mass_covered": 1.0,
+    "groups": {
+      "overall": {
+        "rows": 137024,
+        "users": 80000,
+        "control": 0.8715393692168358,
+        "challenger": 0.8715467150198065,
+        "change": 7.345802970681881e-06,
+        "interval95": [
+          -5.398990245892299e-05,
+          6.493741113804962e-05
+        ]
+      },
+      "zero": {
+        "rows": 31199,
+        "users": 17679,
+        "control": 0.8635348894503931,
+        "challenger": 0.8635953485130883,
+        "change": 6.0459062695139565e-05,
+        "interval95": [
+          -1.1555956463402127e-05,
+          0.00013558695694427245
+        ]
+      },
+      "one": {
+        "rows": 62067,
+        "users": 33712,
+        "control": 0.870114347088467,
+        "challenger": 0.8700541126567372,
+        "change": -6.023443172986642e-05,
+        "interval95": [
+          -0.00010851131325654572,
+          -1.1083635733777375e-05
+        ]
+      },
+      "two_plus": {
+        "rows": 43758,
+        "users": 28609,
+        "control": 0.8722543711411536,
+        "challenger": 0.8722723375069482,
+        "change": 1.7966365794652717e-05,
+        "interval95": [
+          -5.869202708700116e-05,
+          9.319597664399493e-05
+        ]
+      }
+    },
+    "raw_control_rmse": 0.8874950709791596,
+    "raw_challenger_rmse": 0.8873246750985686
+  },
+  "coefficient": 0.2711291244514944,
+  "baseline_weights": [
+    1.5858731025494473e-17,
+    0.15505318597691262,
+    0.2500059552466368,
+    0.4177156218310649,
+    6.495323993910358e-19,
+    0.1684789489972626,
+    0.008746287948123125,
+    7.138752377249875e-18
+  ],
+  "advance": false,
+  "checkpoint_manifest_sha256": "be259a6f49f1b6d2fa2dca505988a9dc343fa7af1e467aa2c8c8a9a66a3c47c3",
+  "script_sha256": "4f42308c07009fec54521c4fac51b9aedc4fe057d80cec184dd3590ffb170fd6"
+}
