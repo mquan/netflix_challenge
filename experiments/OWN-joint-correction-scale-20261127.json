@@ -1,0 +1,48 @@
+{
+  "model": "Fit shared scales for the three frozen, activity-dependent corrections.",
+  "parent_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "lineage": [
+    {
+      "receipt": "experiments/OWN-integrated-activity-epoch23-20261127.json",
+      "sha256": "3e4d3a5c44786a32255f1c1389c7f3252fbd60e4471469238333f1eb42d2367c"
+    },
+    {
+      "receipt": "experiments/OWN-epoch23-k1-neighbors-20261127.json",
+      "sha256": "18c17e387b8948b1b44fe368f53d59394ee27a3933ae6ce7119244d9bfa058f8"
+    },
+    {
+      "receipt": "experiments/OWN-epoch23-frequency-factors-20261127.json",
+      "sha256": "7f5f98fe14045d2592f6839e15a1b7765429c02e7eae4f59c3a8427f87dd6e08"
+    },
+    {
+      "receipt": "experiments/OWN-epoch23-factor-regularization-20261127.json",
+      "sha256": "fae25fad4e828b2e57e1c97ff520b96fce08cba4da62cf8528c56fa290438ae2"
+    }
+  ],
+  "control": {
+    "pooled": 0.8533707555141048,
+    "folds": [
+      0.8522515507375726,
+      0.8508460249409586,
+      0.8538683842394786,
+      0.8559316164607668,
+      0.8539568760790612
+    ]
+  },
+  "development": {
+    "pooled": 0.853371513356274,
+    "folds": [
+      0.8522515740272283,
+      0.850847200341147,
+      0.8538677847928267,
+      0.855932386132952,
+      0.8539592895409058
+    ]
+  },
+  "scale_changes": [
+    -0.16388016703401068,
+    0.0013107423728603745,
+    -0.04228681744652634
+  ],
+  "accepted": false
+}
