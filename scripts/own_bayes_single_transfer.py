@@ -7,7 +7,7 @@ from own_session_transfer import PARENT, blend, joint, ne, ret, save, stable
 RECEIPT = Path('experiments/OWN-bayes-single-transfer-screen-20261127.json')
 
 
-def main(export_arm=None):
+def development_inputs():
     parent = stable.read(PARENT)
     assert ne.sha(parent['known_vector']) == parent['known_sha256']
     base = np.load(parent['known_vector'])
@@ -24,6 +24,11 @@ def main(export_arm=None):
     folds = ne.user_folds(ne.history('probex', 'user_idxs'))
     control = blend.metrics(base, y, folds)
     np.testing.assert_allclose(control['folds'], parent['development']['folds'], atol=1e-12, rtol=0)
+    return parent, src, base, directions, y, folds, control
+
+
+def main(export_arm=None):
+    parent, src, base, directions, y, folds, control = development_inputs()
     arms = {}
     columns = np.column_stack(list(directions.values()))
     for name, x in [('B3', columns[:, :1]), ('B4', columns[:, 1:]),
