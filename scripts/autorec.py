@@ -37,6 +37,8 @@ def main():
     ap.add_argument('--patience', type=int, default=5)
     ap.add_argument('--seed', type=int, default=2026)
     ap.add_argument('--device', default='mps' if torch.backends.mps.is_available() else 'cpu')
+    ap.add_argument('--unlabeled-final', action='store_true',
+                    help='Use zero-sentinel query rows and export the fixed final epoch.')
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
@@ -53,6 +55,8 @@ def main():
     p_user = probe['user'].astype(np.int64)
     p_item = torch.from_numpy(probe['item'].astype(np.int64) - 1)
     p_rating = probe['rating'].astype(np.float64)
+    if args.unlabeled_final and np.any(p_rating != 0):
+        raise ValueError('unlabeled inference requires zero-sentinel queries')
     order = np.argsort(p_user, kind='stable')
     po = np.searchsorted(p_user[order], np.arange(users + 1))
     probe_users = np.unique(p_user)
@@ -100,6 +104,8 @@ def main():
                     rows = order[po[u]:po[u + 1]]
                     pred[rows] = out[row, p_item[rows]].numpy() + CENTER
         net.train()
+        if args.unlabeled_final:
+            return pred, None
         return pred, float(np.sqrt(np.mean((p_rating - np.clip(pred, 1, 5)) ** 2)))
 
     print(f'autorec hidden={args.hidden} layers={args.layers} batch={args.batch} lr={args.lr} '
@@ -122,6 +128,14 @@ def main():
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
             sse += float(loss.detach()) * len(vals); n += len(vals)
+        if args.unlabeled_final:
+            print(f'epoch={epoch} train_rmse={np.sqrt(sse / n):.10f}', flush=True)
+            if epoch == args.epochs:
+                pred, _ = evaluate()
+                if not np.isfinite(pred).all():
+                    raise ValueError('non-finite qualifying prediction')
+                pred.astype('<f4').tofile(args.predictions)
+            continue
         pred, score = evaluate()
         if score < best:
             best, stale = score, 0
