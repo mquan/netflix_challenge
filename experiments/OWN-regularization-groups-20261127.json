@@ -1,0 +1,34 @@
+{
+  "model": "Test whether regularization disagreement shared across a viewer, movie, or day predicts residuals.",
+  "parent_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "signals": {
+    "J3-joint128-reg005": "734ab73bfc65e63ee173c202d16adc8b808a69a9573dc6feddebac314dbe7f42",
+    "J2-joint128-reg02": "b078cc3df02a797045e179b9fddf8d149e5d7a9daff2536292bf3ac503bda2a8"
+  },
+  "control": {
+    "pooled": 0.8533707555141048,
+    "folds": [
+      0.8522515507375726,
+      0.8508460249409586,
+      0.8538683842394786,
+      0.8559316164607668,
+      0.8539568760790612
+    ]
+  },
+  "development": {
+    "pooled": 0.8533733512187126,
+    "folds": [
+      0.8522572965260337,
+      0.850853643997362,
+      0.853869998013138,
+      0.8559331388317665,
+      0.8539533534115482
+    ]
+  },
+  "weights": [
+    -0.07559265225601063,
+    0.011262307879472935,
+    0.06958563335620375
+  ],
+  "accepted": false
+}
