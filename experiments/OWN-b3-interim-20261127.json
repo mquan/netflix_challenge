@@ -1,0 +1,31 @@
+{
+  "model": "Apply the frozen B3 transfer weight to its first 16 retained posterior draws.",
+  "parent_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "transferred_weight": 0.08517992017019504,
+  "weight_screen_sha256": "4f42ae3c4ba477a935d952408d86556ff9fb6dde345c2963f31344fe2b119d43",
+  "source_refit_sha256": "34b92a26c8a0f9670cc06774926f3c2c650993b3f49496dfa8fa45be378020eb",
+  "checkpoint_sha256": "d59c98ccbb127b3219a60ef54e3720d205983657ae24a1005e938bd5b5377054",
+  "fingerprint": 14740627341988109723,
+  "sweep": 32,
+  "kept": 16,
+  "source_sha256": "d9bfcf25f4ecb4adb6d8117aede6abcfaa4aeab3842cf3c037b96c9adfeb9cb7",
+  "anchor_sha256": "e3d42142389ce7ab11ad1bfbfe35905e7bf4145e5ea9741d200a7d0486734ac0",
+  "qualifying_hashes": {
+    "selected": "ecdcaef2763fae2d0738a55babae3eed2f7cf0ee1de32d7cf9457025dfc13900"
+  },
+  "selected_sha256": "ecdcaef2763fae2d0738a55babae3eed2f7cf0ee1de32d7cf9457025dfc13900",
+  "qualifying_vector": "artifacts/own-b3-interim-20261127/selected.f32",
+  "matching_development_snapshot_available": false,
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562441896815711
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573439101444217
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
