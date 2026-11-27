@@ -1,0 +1,31 @@
+{
+  "model": "Ordinal versus squared-error session factor correction",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561821408646294
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572871975185133
+    }
+  },
+  "development": {
+    "pooled": 0.8533616702966684,
+    "folds": [
+      0.8522210225957035,
+      0.8508360784368625,
+      0.853863481823562,
+      0.8559546095904161,
+      0.8539338160930627
+    ]
+  },
+  "weight": 0.029091617136128005,
+  "parent_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "selected_sha256": "baf2a4241311d3603a629205311a9c03a3bf009c6ebb96f56da9813e9e55f8f8",
+  "qualifying_vector": "artifacts/own-reg-session-20261127/selected.f32",
+  "known_vector": "artifacts/own-reg-session-20261127/known-selected.npy",
+  "known_sha256": "c7c911c06d51a3b6d314b8bf76134ba76364a1ed07aa0eefad1f0238be0e546d",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
