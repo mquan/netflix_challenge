@@ -1,0 +1,126 @@
+{
+  "selected": "GP-implicit-outputs",
+  "arms": {
+    "GP-C4-temporal-outputs": {
+      "metrics": {
+        "pooled": 0.8536673075311286,
+        "folds": [
+          0.8525267433867129,
+          0.8511317582960322,
+          0.8540529904797602,
+          0.8564441393854233,
+          0.8541800357634234
+        ]
+      },
+      "weight": 0.06259999392317696,
+      "command": [
+        "build/moonshot_gp",
+        "--data",
+        "data/processed/netflix.bin",
+        "--model",
+        "artifacts/joint128-reg005.bin",
+        "--output",
+        "artifacts/gp-c4/full",
+        "--neighbors",
+        "32",
+        "--time-scale",
+        "30",
+        "--persistent",
+        ".5"
+      ],
+      "reference": "J3-joint128-reg005",
+      "original": "artifacts/gp-c4/full.1.f32",
+      "sha256": "b7128078e75c131fece90149ad9bea6d52e7eff60bdd4ab6fe4fa8ecac68d168"
+    },
+    "GP-j2-outputs": {
+      "metrics": {
+        "pooled": 0.853663076611826,
+        "folds": [
+          0.8525364197666992,
+          0.8511394395614825,
+          0.8540621329358442,
+          0.8563871549887406,
+          0.8541896444085716
+        ]
+      },
+      "weight": 0.04486688099690245,
+      "command": [
+        "build/moonshot_gp",
+        "--data",
+        "data/processed/netflix.bin",
+        "--model",
+        "artifacts/joint128-reg02.bin",
+        "--output",
+        "artifacts/gp-c4/j2",
+        "--neighbors",
+        "32",
+        "--time-scale",
+        "30",
+        "--persistent",
+        ".5"
+      ],
+      "reference": "J2-joint128-reg02",
+      "original": "artifacts/gp-c4/j2.1.f32",
+      "sha256": "72653940367aa9454ae1bda1369cb24b16c1a63100b80b995c74d00656561432"
+    },
+    "GP-implicit-outputs": {
+      "metrics": {
+        "pooled": 0.8536386455043974,
+        "folds": [
+          0.8525262682235136,
+          0.8511412178040579,
+          0.854061684828729,
+          0.856282278939508,
+          0.8541816701311902
+        ]
+      },
+      "weight": 0.07904357797088568,
+      "command": [
+        "build/moonshot_gp",
+        "--data",
+        "data/processed/netflix.bin",
+        "--model",
+        "artifacts/joint128-reg005.bin",
+        "--output",
+        "artifacts/gp-c4/implicit",
+        "--neighbors",
+        "32",
+        "--time-scale",
+        "30",
+        "--persistent",
+        ".5",
+        "--implicit-mix",
+        "1"
+      ],
+      "reference": "J3-joint128-reg005",
+      "original": "artifacts/gp-c4/implicit.1.f32",
+      "sha256": "6864fe883dd9b82ff00e382617f4328a790f1cb500fb989b370d4436ec49d77d"
+    }
+  },
+  "control": {
+    "pooled": 0.8536393397800479,
+    "folds": [
+      0.8525610724589598,
+      0.8511463235225145,
+      0.854083766138318,
+      0.8561912709752536,
+      0.8542145399143223
+    ]
+  },
+  "parent_sha256": "73f8dacbb90505d5bcc48884b41e64060a11e29f7a030676001a35fab76645f0",
+  "qualifying_hashes": {
+    "selected": "589d80da009234be2d7d986f3a6a8eb23ff6ff6562e16b728fd92883f589f9de"
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563429757638191
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574289834422497
+    }
+  },
+  "original_probe_values_reproduced": 1408395,
+  "base_values_reproduced": 4225526
+}

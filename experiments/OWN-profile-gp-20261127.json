@@ -1,0 +1,38 @@
+{
+  "model": "Profile-calibrated K1 with implicit Gaussian process",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563110923474185
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573970880982406
+    }
+  },
+  "development": {
+    "pooled": 0.8535807659930302,
+    "folds": [
+      0.8524728179588303,
+      0.851064092657075,
+      0.8540239267154847,
+      0.8562195534739024,
+      0.8541234363647011
+    ]
+  },
+  "parent_sha256": "c617ff15c47e2e63c2d18c19cb6badb2b3fa4d5cbce019758e5a1bcd82bb7938",
+  "selected_sha256": "4ed777eab14634409555ee76ff23ce2f886efbfeb7817a1a8de0bb2987ed5a76",
+  "qualifying_vector": "artifacts/own-profile-gp-20261127/selected.f32",
+  "known_vector": "artifacts/own-profile-gp-20261127/known-selected.npy",
+  "known_sha256": "557c436128febed0b34403052f5d4608400aed9a3ac1c610c5448ba748a1a81c",
+  "weight": 0.07545105923101604,
+  "protocol": {
+    "rule": "Fit the previously selected implicit-kernel GP correction against profile-calibrated K1 with penalty 100, bounded [0,1]. Require lower pooled and four improved user folds.",
+    "parent_sha256": "c617ff15c47e2e63c2d18c19cb6badb2b3fa4d5cbce019758e5a1bcd82bb7938"
+  },
+  "raw_sha256": "ccebe4fc32d5664faf8ddb10beeac0598f249e5a10300d1793817c90f70e3b42",
+  "reference_sha256": "734ab73bfc65e63ee173c202d16adc8b808a69a9573dc6feddebac314dbe7f42",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "original_probe_replay_rows": 1408395
+}
