@@ -1,0 +1,55 @@
+{
+  "model": "J6 frequency factors minus matched J7 continuation by rating support and query-day count",
+  "signals": {
+    "J6-frequency-factors128": "038612951f88691f653c99ceda2e803d0b529c2a96efa4730882587722884196",
+    "J7-continuation-control128": "3770185afd035b4d7603778b77518c68cddfd498d25eb9832ee1da15c979fc93"
+  },
+  "parent_sha256": "c097447ab24d4297c062aaf03548a08bffa8c67918970864373f041b16edf885",
+  "control": {
+    "pooled": 0.853390577166735,
+    "folds": [
+      0.8522580572395091,
+      0.8508617029462121,
+      0.8538822656847948,
+      0.8559606234172702,
+      0.8539908651483215
+    ]
+  },
+  "development": {
+    "pooled": 0.8533896908803424,
+    "folds": [
+      0.8522593883985802,
+      0.8508596336306432,
+      0.8538804900651168,
+      0.8559599287616921,
+      0.8539896256124455
+    ]
+  },
+  "weights": [
+    0.09170282182846992,
+    0.035975690334781825,
+    0.009071748461466434,
+    0.03074186570716174,
+    -0.023721026146134864
+  ],
+  "accepted": true,
+  "qualifying_hashes": {
+    "selected": "b59e7e729f8f186a2b3c822f3741a111c2e337aaa2ce3049d3ee60c715e84aef"
+  },
+  "selected_sha256": "b59e7e729f8f186a2b3c822f3741a111c2e337aaa2ce3049d3ee60c715e84aef",
+  "qualifying_vector": "artifacts/own-epoch23-frequency-factors-20261127/selected.f32",
+  "known_vector": "artifacts/own-epoch23-frequency-factors-20261127/known-selected.npy",
+  "known_sha256": "abe06e34681ec717ce96cca69d67d03e569483ab39c38757aefd4605268abe5d",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8561792045407606
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8572879321121482
+    }
+  },
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

@@ -14,14 +14,14 @@ def gates(role):
     return np.column_stack((np.ones(len(c)),c))
 
 
-def screen(p,base,d):
+def screen(p,base,d,design=gates):
     y=ne.history('probex','ratings').astype(float)
     f=ne.user_folds(ne.history('probex','user_idxs'))
-    g=gates('probex')
+    g=design('probex')
     x=d[:,None]*g
     def fit(mask):
         z=x[mask]
-        return np.linalg.solve(z.T@z+np.diag([100,400,400,400]),z.T@(y-base)[mask])
+        return np.linalg.solve(z.T@z+np.diag([100]+[400]*(x.shape[1]-1)),z.T@(y-base)[mask])
     held=base.copy()
     for k in range(5):
         val=f==k
@@ -35,9 +35,9 @@ def screen(p,base,d):
     return held,ctrl,score,w,ok
 
 
-def freeze(root,rec,held,q,delta,w):
+def freeze(root,rec,held,q,delta,w,design=gates):
     root.mkdir(exist_ok=True)
-    g=gates('qual')
+    g=design('qual')
     path=root/'selected.f32'
     ne.clipped(q+delta*(g@w).clip(-.25,.25)).astype('<f4').tofile(path)
     np.save(root/'known-selected.npy',held)
