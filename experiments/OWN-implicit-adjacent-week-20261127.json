@@ -1,0 +1,35 @@
+{
+  "model": "Observed implicit neighbor weights within seven days, excluding the query day",
+  "parent_sha256": "48b1e1de0e26b31b18280d9764eb35a621a46f1eaf6c8c1176e185f6d2ef5530",
+  "control": {
+    "pooled": 0.8533572209745828,
+    "folds": [
+      0.8522386407468729,
+      0.8508182074297421,
+      0.8538542645242844,
+      0.855934930907361,
+      0.8539406375192355
+    ]
+  },
+  "development": {
+    "pooled": 0.8533579017683178,
+    "folds": [
+      0.8522385913807587,
+      0.8508184949930461,
+      0.8538547306398809,
+      0.8559367569234103,
+      0.8539415068571857
+    ]
+  },
+  "weights": [
+    -0.0004925823481760327,
+    -0.00501135424837938,
+    0.01160755530941998,
+    -0.0050177734077204855
+  ],
+  "accepted": false,
+  "native_effect_check_max": 6.258487701416016e-07,
+  "native_effect_check_rows": 4225526,
+  "development_nonzero": 71527,
+  "qualifying_nonzero": 177485
+}

@@ -1,0 +1,35 @@
+{
+  "model": "Earlier minus later observed implicit neighbor weights, excluding the query day",
+  "parent_sha256": "48b1e1de0e26b31b18280d9764eb35a621a46f1eaf6c8c1176e185f6d2ef5530",
+  "control": {
+    "pooled": 0.8533572209745828,
+    "folds": [
+      0.8522386407468729,
+      0.8508182074297421,
+      0.8538542645242844,
+      0.855934930907361,
+      0.8539406375192355
+    ]
+  },
+  "development": {
+    "pooled": 0.8533527651041762,
+    "folds": [
+      0.8522405468410751,
+      0.8508044454115142,
+      0.8538750175249316,
+      0.8559201817807762,
+      0.853924387534579
+    ]
+  },
+  "weights": [
+    -0.043706350900588595,
+    0.012911247626864037,
+    0.022871703233375857,
+    0.009817951978508342
+  ],
+  "accepted": false,
+  "native_effect_check_max": 6.258487701416016e-07,
+  "native_effect_check_rows": 4225526,
+  "development_nonzero": 903606,
+  "qualifying_nonzero": 2317197
+}

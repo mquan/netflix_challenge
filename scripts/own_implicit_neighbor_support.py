@@ -15,7 +15,7 @@ PARENT = Path('experiments/OWN-neighbor-omit-implicit-20261127.json')
 RESULT = Path('experiments/OWN-implicit-neighbor-support-20261127.json')
 
 
-def main(split=False):
+def main(split=False, temporal=False):
     ROOT.mkdir(exist_ok=True)
     parent = stable.read(PARENT)
     static = joint.read_float(continuation.OUT/'combined.f32',parent['reference_sha256'])
@@ -46,9 +46,10 @@ def main(split=False):
     func = ctypes.CDLL(str(libpath.resolve())).neighbor_support
     address_only = np.empty_like(direct)
     same_day = np.empty_like(direct)
+    direction, adjacent = np.empty_like(direct),np.empty_like(direct)
     query_day = np.r_[data['probe']['day'],queries['day']]
     arrays = [data['implicit_offsets'],data['implicit_items'],offsets,rows,items,adj,similarity,weights,direct,counts,
-              data['train_offsets'],data['train_items'],data['train_days'],query_day,address_only,same_day]
+              data['train_offsets'],data['train_items'],data['train_days'],query_day,address_only,same_day,direction,adjacent]
     assert all(a.flags.c_contiguous for a in arrays)
     func.argtypes = [ctypes.c_int]*2+[ctypes.c_void_p]*len(arrays)
     func.restype = None
@@ -63,9 +64,15 @@ def main(split=False):
         coverage = np.tanh(np.log1p(counts[index].astype(float))-2.)
         return np.column_stack((np.ones(len(coverage)),coverage,coverage**2))
     assert ne.sha(parent['known_vector'])==parent['known_sha256']
-    if split:
+    if split or temporal:
         arms = [('address-only',address_only,'Implicit contribution from neighbors with no observed training rating'),
                 ('same-day',same_day,'Implicit contribution from neighbors with an observed training rating on the query day')]
+        if temporal:
+            p = stable.read(Path('experiments/OWN-implicit-same-day-20261127.json'))
+            assert p['parent_sha256']==parent['selected_sha256'] and ne.sha(p['known_vector'])==p['known_sha256']
+            parent = p
+            arms = [('direction',direction,'Earlier minus later observed implicit neighbor weights, excluding the query day'),
+                    ('adjacent-week',adjacent,'Observed implicit neighbor weights within seven days, excluding the query day')]
         for name,signal,description in arms:
             output = Path(f'artifacts/own-implicit-{name}-20261127')
             result = Path(f'experiments/OWN-implicit-{name}-20261127.json')
@@ -93,4 +100,6 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--split', action='store_true')
-    main(parser.parse_args().split)
+    parser.add_argument('--temporal', action='store_true')
+    args = parser.parse_args()
+    main(args.split,args.temporal)
