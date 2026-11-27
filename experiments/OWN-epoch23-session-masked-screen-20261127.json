@@ -1,0 +1,72 @@
+{
+  "parent_sha256": "695b86f8a6badca73ccbe9556eee8b9b89b497df998585e6a8de7bb00a834ecd",
+  "control": {
+    "pooled": 0.853394666545375,
+    "folds": [
+      0.8522615019422755,
+      0.8508715198525862,
+      0.8538839736348353,
+      0.855958791401652,
+      0.8539981930124482
+    ]
+  },
+  "arms": {
+    "session": {
+      "accepted": true,
+      "development": {
+        "pooled": 0.853376441339508,
+        "folds": [
+          0.8522150452070802,
+          0.850853950314848,
+          0.8538718848440172,
+          0.8559777708225009,
+          0.8539642046593172
+        ]
+      },
+      "weights": [
+        0.03788441974814958
+      ],
+      "known_vector": "artifacts/own-epoch23-session-masked-20261127/session/known-selected.npy",
+      "known_sha256": "a38bcbd8d09e377a332bd76c41b364841e256dcece3e53676a8b905c90711131"
+    },
+    "masked": {
+      "accepted": true,
+      "development": {
+        "pooled": 0.8533258691049042,
+        "folds": [
+          0.852138582027914,
+          0.8507863842015081,
+          0.8538106978428389,
+          0.855933169379239,
+          0.853961091613732
+        ]
+      },
+      "weights": [
+        0.05093419300291001
+      ],
+      "known_vector": "artifacts/own-epoch23-session-masked-20261127/masked/known-selected.npy",
+      "known_sha256": "fa617c9a5bf462d332268ea4f9d61b949a86560d7a9b6aca7e1b0b75323b1fda"
+    },
+    "combined": {
+      "accepted": true,
+      "development": {
+        "pooled": 0.8533085521361327,
+        "folds": [
+          0.8520939853189924,
+          0.8507700189763349,
+          0.8537997491363388,
+          0.8559517057830119,
+          0.8539278844422841
+        ]
+      },
+      "weights": [
+        0.03699874202699711,
+        0.050583893232033605
+      ],
+      "known_vector": "artifacts/own-epoch23-session-masked-20261127/combined/known-selected.npy",
+      "known_sha256": "494c623491f7ea2b42e3764fb3467f4be4d40a92e0c88fe4afb7407e6327d8b1"
+    }
+  },
+  "masked_selection_sha256": "1925505b7609c5f842e179ae6d4eda465f9bd7766e5636198f9968797db794da",
+  "session_selection_sha256": "8069f9cc3280a62d2478e4b213bd8c4afbb14fa4956b01874bbfc07e29631e4d"
+}
