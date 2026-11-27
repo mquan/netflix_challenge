@@ -1,0 +1,47 @@
+{
+  "selected": "control",
+  "candidate": {
+    "pooled": 0.8535855894040878,
+    "folds": [
+      0.8524701649336327,
+      0.851054216409614,
+      0.8540307563838437,
+      0.8562534063334023,
+      0.8541192992695715
+    ]
+  },
+  "control": {
+    "pooled": 0.8535807659930302,
+    "folds": [
+      0.8524728179588303,
+      0.851064092657075,
+      0.8540239267154847,
+      0.8562195534739024,
+      0.8541234363647011
+    ]
+  },
+  "weights": [
+    -0.1152931078040612,
+    -0.02451511561161029,
+    0.032662466706665845,
+    -0.02113717872962164,
+    0.06613546746260648,
+    -0.012629499562744942,
+    -0.06774311202018626
+  ],
+  "signals": {
+    "base": "734ab73bfc65e63ee173c202d16adc8b808a69a9573dc6feddebac314dbe7f42",
+    "0": "129c0d80265e8eff0d6879d9ec6ec0f8b0b3ce5ddf041b9d1c30ca1db5927f99",
+    "1": "ccebe4fc32d5664faf8ddb10beeac0598f249e5a10300d1793817c90f70e3b42",
+    "2": "25fe12c5ce0f812eb818311812631c0f48af21b0be745d2f8abcf354be301b1f",
+    "3": "084c7610cb472029a2d1273f79ba1212fe677ade68a92115a0b1e462af6089e5",
+    "support": "5bfe71c0fda7fe559b1973bd4f5bb78618f51166f4a51e0cff2bb8ec60835fd2",
+    "strongest": "95b69a18c4a61afc57b23ebc24efb924a6604fd2985ad9b730d3bcc2ace41d6b",
+    "effective-neighbors": "b6aa208070a3f06e27d2ee88ee4d03fbce3b80a7e65288d659c28f2b299ae794"
+  },
+  "parent_sha256": "4ed777eab14634409555ee76ff23ce2f886efbfeb7817a1a8de0bb2987ed5a76",
+  "qualifying_hashes": {},
+  "protocol": {
+    "rule": "Add interactions of the implicit GP correction with similarity mass, strongest match, effective neighbors and base score. Include contrasts between the four previously generated GP predictors. Cross-fit ridge 120 on held users, apply half dose and clip the absolute change at .08. Require lower pooled error and at least four improved user folds."
+  }
+}
