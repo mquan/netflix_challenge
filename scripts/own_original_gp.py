@@ -69,7 +69,7 @@ def main():
         dataset=target_dataset()
         # Use the same dataset-equivalence check as the upstream eval-joint command.
         src=Path('src/moonshot_gp.cpp').read_text()
-        old='load_joint(value_after(args, "--model"), d, t, joint_fingerprint(d))'
+        old='const auto fingerprint = joint_fingerprint(d);'
         assert src.count(old)==1
         patched=OUT/'original-gp.cpp'
         patched.write_text(src.replace(old,old.replace('joint_fingerprint(d)','bound_fingerprint(args, d)')))

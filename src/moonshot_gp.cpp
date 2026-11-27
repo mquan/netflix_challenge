@@ -41,10 +41,14 @@ int main(int argc, char **argv) {
       std::cout << "posterior analytic check passed\n"; return 0;
     }
     const auto start = std::chrono::steady_clock::now();
-    const auto d = load_dataset(value_after(args, "--data"));
+    auto d = load_dataset(value_after(args, "--data"));
+    const auto fingerprint = joint_fingerprint(d);
+    const auto known_rows = d.probe.size();
+    const auto extra = optional_value_after(args, "--append-unlabeled-queries");
+    if (!extra.empty()) append_unlabeled_queries(d, extra);
     const auto t = build_temporal_index(d);
     const auto f = joint_features(d, t);
-    const auto m = load_joint(value_after(args, "--model"), d, t, joint_fingerprint(d));
+    const auto m = load_joint(value_after(args, "--model"), d, t, fingerprint);
     const auto prefix = value_after(args, "--output");
     const unsigned cap = uint_after(args, "--neighbors", 32);
     const unsigned modulo = uint_after(args, "--user-modulo", 1);
@@ -106,7 +110,7 @@ int main(int argc, char **argv) {
     std::vector<float> mask(base.size(), 0);
     std::vector<float> support(base.size(), 0), strongest(base.size(), 0), effective_neighbors(base.size(), 0);
     std::vector<double> sse(5, 0);
-    uint64_t count = 0;
+    uint64_t count = 0, scored = 0;
     for (uint32_t u = 0; u < d.header.users; ++u) {
       // Deterministic user sampling, independent of labels and blend folds.
       if ((uint64_t(u)*2654435761ULL % modulo) != 0 || queries[u].empty()) continue;
@@ -150,13 +154,15 @@ int main(int argc, char **argv) {
         }
         pred[3][p] = float(base[p]+num/den);
         mask[p] = 1; ++count;
+        if (p >= known_rows) continue;
+        ++scored;
         for (size_t z = 0; z < 5; ++z) {
           double e = r.rating-clipped(z == 4 ? base[p] : pred[z][p]); sse[z] += e*e;
         }
       }
       if (u % (modulo*10000) == 0) std::cout << "user=" << u << " rows=" << count << std::endl;
     }
-    if (!count) fail("no sampled probe rows");
+    if (!scored) fail("no sampled probe rows");
     auto save = [&](const std::string &suffix, const std::vector<float> &v) {
       std::ofstream out(prefix+suffix, std::ios::binary); write_vector(out, v);
       out.close(); if (!out) fail("output write failed");
@@ -164,13 +170,13 @@ int main(int argc, char **argv) {
     for (size_t z = 0; z < 4; ++z) {
       save("."+std::to_string(z)+".f32", pred[z]);
       std::cout << std::setprecision(10) << "variant=" << z << " sampled_rmse="
-                << std::sqrt(sse[z]/count) << " count=" << count << std::endl;
+                << std::sqrt(sse[z]/scored) << " count=" << scored << std::endl;
     }
     save(".base.f32", base); save(".mask.f32", mask);
     save(".support.f32", support);
     save(".strongest.f32", strongest);
     save(".effective-neighbors.f32", effective_neighbors);
-    std::cout << std::setprecision(10) << "base_sampled_rmse=" << std::sqrt(sse[4]/count)
+    std::cout << std::setprecision(10) << "base_sampled_rmse=" << std::sqrt(sse[4]/scored)
               << " seconds=" << std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()
               << std::endl;
   } catch (const std::exception &e) { std::cerr << e.what() << '\n'; return 1; }
