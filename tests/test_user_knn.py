@@ -121,6 +121,22 @@ class UserKnnTests(unittest.TestCase):
                    '--candidates', 1000, '--neighbors', 1000, '--alpha', 3, '--power', 2,
                    '--shrink', .5, '--min-common', 2, *extra)
 
+    def test_appended_queries_replay_predictions_and_preserve_probe_score(self):
+        _, targets = self.prepare('train')
+        args = ['user-knn', '--data', self.p/'train.bin', '--joint-model', self.p/'train.joint',
+                '--threads', 1]
+        original_log = run(*args, '--predictions', self.p/'original.f32')
+        addresses = self.p/'queries.bin'
+        users = [2, 5, 6]
+        addresses.write_bytes(b''.join(struct.pack('<IHHB3x', u, *targets[u][:2], 0) for u in users))
+        appended_log = run(*args, '--predictions', self.p/'appended.f32',
+                           '--append-unlabeled-queries', addresses)
+        original = floats(self.p/'original.f32')
+        self.assertEqual(floats(self.p/'appended.f32'), original + [original[u] for u in users])
+        def probe_score(log):
+            return log.stdout.split(' probe_rmse=')[-1].split()[0]
+        self.assertEqual(probe_score(original_log), probe_score(appended_log))
+
     def test_matches_exact_reference_when_screen_keeps_every_rater(self):
         train, probe = self.prepare('a')
         self.user_knn('a', 'out', '--screen-rank', 2)

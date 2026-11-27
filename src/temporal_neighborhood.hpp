@@ -57,19 +57,7 @@ void command_temporal_neighborhood(const std::vector<std::string> &args, bool ev
   const size_t scored_rows = d.probe.size();
   if (!extra.empty()) {
     if (!eval_only) fail("additional queries require a fitted temporal neighborhood");
-    std::ifstream input(extra,std::ios::binary | std::ios::ate);
-    if (!input) fail("cannot read additional queries");
-    const auto bytes = static_cast<std::streamoff>(input.tellg());
-    if (bytes <= 0 || bytes % sizeof(ProbeRec)) fail("invalid additional query file size");
-    input.seekg(0);
-    std::vector<ProbeRec> queries;
-    read_vector(input,queries,bytes / sizeof(ProbeRec));
-    for (const auto &row : queries) {
-      if (row.rating || row.user >= d.header.users || !row.item || row.item > d.header.items)
-        fail("invalid unlabeled query");
-    }
-    d.probe.insert(d.probe.end(),queries.begin(),queries.end());
-    d.header.probe_count = d.probe.size();
+    append_unlabeled_queries(d,extra);
   }
   const JointFeatures f = joint_features(d,t);
   const NeighborGraph g = load_graph(value_after(args,"--graph"),d.header.items,data_hash);

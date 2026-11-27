@@ -1629,6 +1629,22 @@ void command_blend_svdpp(const std::vector<std::string> &args) {
             << '\n';
 }
 
+void append_unlabeled_queries(Dataset &d, const std::string &extra) {
+  std::ifstream input(extra,std::ios::binary | std::ios::ate);
+  if (!input) fail("cannot read additional queries");
+  const auto bytes = static_cast<std::streamoff>(input.tellg());
+  if (bytes <= 0 || bytes % sizeof(ProbeRec)) fail("invalid additional query file size");
+  input.seekg(0);
+  std::vector<ProbeRec> queries;
+  read_vector(input,queries,bytes / sizeof(ProbeRec));
+  for (const auto &row : queries) {
+    if (row.rating || row.user >= d.header.users || !row.item || row.item > d.header.items)
+      fail("invalid unlabeled query");
+  }
+  d.probe.insert(d.probe.end(),queries.begin(),queries.end());
+  d.header.probe_count = d.probe.size();
+}
+
 #include "joint.hpp"
 #include "bayes.hpp"
 #include "ensemble.hpp"
@@ -1701,7 +1717,7 @@ void usage() {
       << "  netflix knn --data FILE --graph FILE --time-model FILE "
          "--predictions FILE [--support FILE] [--neighbors N] [--power X] [--shrink X]\n"
       << "  netflix user-knn --data FILE --joint-model FILE --predictions FILE "
-         "[--base-train FILE --base-probe FILE] [--support FILE] [--support-count FILE] "
+         "[--append-unlabeled-queries FILE] [--base-train FILE --base-probe FILE] [--support FILE] [--support-count FILE] "
          "[--factor-predictions FILE] [--factor-support FILE] [--screen-rank N] [--candidates N] [--neighbors N] "
          "[--alpha X] [--power X] [--shrink X] [--time-decay X] [--max-raters N] "
          "[--query-modulo N] [--threads N]\n"

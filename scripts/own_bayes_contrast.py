@@ -17,6 +17,30 @@ BANK=Path("../netflix_independent_ensemble/artifacts/independent-ensemble/bank/c
 MODELS={"B3":("073","B3-full-r128"),"B4":("075","B4r-full-r128")}
 
 
+def refit(out,best,recipe):
+    assert best in MODELS
+    binary=Path(recipe["binary"])
+    assert ne.sha(binary)==recipe["verified_files"][str(binary.relative_to(binary.parents[3]))]
+    data,metadata=validate_dataset("artifacts/qualifying/dataset/manifest.json")
+    d=load(data)
+    assert np.all(d["probe"]["rating"]==0) and len(d["probe"])==metadata["qualifying_count"]
+    del d
+    checkpoint=out/"model.bin"
+    output=out/"model.f32"
+    command=[str(binary),"bayes","--data",str(data),"--model",str(checkpoint),"--predictions",str(output),
+             "--factors","128","--samples","160","--burn-in","16","--checkpoint-every","8",
+             "--threads","4","--seed","7" if best=="B3" else "13"]
+    if best=="B4":
+        command.extend(["--item-bin","2","--drift","2"])
+    save(out/"refit.json",dict(command=command,binary_sha256=ne.sha(binary),data_sha256=metadata["outputs"][data.name]))
+    with (out/"training.log").open("a") as log:
+        if checkpoint.exists():
+            command.extend(["--init-model",str(checkpoint)])
+        subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
+    assert ne.sha(data)==metadata["outputs"][data.name]
+    return output
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     ref=stable.read(stable.RECEIPT)["stable_subspace_diagnostic"]
@@ -71,25 +95,7 @@ def main():
     if best=="control":
         save(OUT/"freeze.json",selection)
         return
-    binary=Path(recipe["binary"])
-    assert ne.sha(binary)==recipe["verified_files"][str(binary.relative_to(binary.parents[3]))]
-    data,metadata=validate_dataset("artifacts/qualifying/dataset/manifest.json")
-    d=load(data)
-    assert np.all(d["probe"]["rating"]==0) and len(d["probe"])==metadata["qualifying_count"]
-    del d
-    checkpoint=OUT/"model.bin"
-    output=OUT/"model.f32"
-    command=[str(binary),"bayes","--data",str(data),"--model",str(checkpoint),"--predictions",str(output),
-             "--factors","128","--samples","160","--burn-in","16","--checkpoint-every","8",
-             "--threads","4","--seed","7" if best=="B3" else "13"]
-    if best=="B4":
-        command.extend(["--item-bin","2","--drift","2"])
-    save(OUT/"refit.json",dict(command=command,binary_sha256=ne.sha(binary),data_sha256=metadata["outputs"][data.name]))
-    with (OUT/"training.log").open("a") as log:
-        if checkpoint.exists():
-            command.extend(["--init-model",str(checkpoint)])
-        subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
-    assert ne.sha(data)==metadata["outputs"][data.name]
+    output=refit(OUT,best,recipe)
     p=Path(ref["qualifying_vector"])
     assert ne.sha(p)==ref["sha256"]
     q2=ret.OUT/"bayes/model.f32"

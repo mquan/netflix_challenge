@@ -150,14 +150,18 @@ void command_user_knn(const std::vector<std::string> &args) {
   auto seconds_since = [](clock::time_point t0) {
     return std::chrono::duration<double>(clock::now()-t0).count();
   };
-  const auto d = load_dataset(value_after(args, "--data"));
+  auto d = load_dataset(value_after(args, "--data"));
+  const uint64_t training_fingerprint = joint_fingerprint(d);
+  const size_t scored_rows = d.probe.size();
+  const auto extra = optional_value_after(args,"--append-unlabeled-queries");
+  if (!extra.empty()) append_unlabeled_queries(d,extra);
   const auto t = build_temporal_index(d);
   const auto f = joint_features(d, t);
   // The joint model always supplies the screen vectors; it is also the base
   // unless --base-train/--base-probe give another model's raw predictions for
   // every training row (training order) and probe row.
   const auto joint_path = value_after(args, "--joint-model");
-  const JointModel m = load_joint(joint_path, d, t, joint_fingerprint(d));
+  const JointModel m = load_joint(joint_path, d, t, training_fingerprint);
   const auto output = value_after(args, "--predictions");
   const auto support_path = optional_value_after(args, "--support");
   const auto count_path = optional_value_after(args, "--support-count");
@@ -405,13 +409,16 @@ void command_user_knn(const std::vector<std::string> &args) {
     gather_cpu += s.gather_seconds; pearson_rows += s.pearson_rows; screen_cpu += s.screen_seconds; rescore_cpu += s.rescore_seconds;
   }
   double sse_base = 0, sse = 0, sse_f = 0, mean_count = 0;
+  size_t scored = 0;
   for (size_t p = 0; p < P; ++p) {
     if (d.probe[p].user % query_modulo) continue;
+    mean_count += count[p];
+    if (p >= scored_rows) continue;
+    ++scored;
     const double y = d.probe[p].rating;
     sse_base += std::pow(y-clipped(base_probe[p]), 2);
     sse += std::pow(y-clipped(pred[p]), 2);
     sse_f += std::pow(y-clipped(fpred[p]), 2);
-    mean_count += count[p];
   }
   auto save = [](const std::string &path, const std::vector<float> &values) {
     if (path.empty()) return;
@@ -421,9 +428,10 @@ void command_user_knn(const std::vector<std::string> &args) {
   save(output, pred); save(support_path, support); save(count_path, count); save(factor_path, fpred);
   save(factor_support_path, fsupport);
   const double nq = double(std::max<size_t>(active, 1));
+  const double nscore = double(std::max<size_t>(scored, 1));
   std::cout << std::setprecision(10) << "user_knn_result queries=" << active
-            << " base_rmse=" << std::sqrt(sse_base/nq) << " probe_rmse=" << std::sqrt(sse/nq)
-            << " factor_rmse=" << std::sqrt(sse_f/nq) << " mean_neighbors=" << mean_count/nq << std::endl;
+            << " base_rmse=" << std::sqrt(sse_base/nscore) << " probe_rmse=" << std::sqrt(sse/nscore)
+            << " factor_rmse=" << std::sqrt(sse_f/nscore) << " mean_neighbors=" << mean_count/nq << std::endl;
   std::cout << std::setprecision(5) << "user_knn_timing knn_seconds=" << knn_seconds
             << " screen_pairs_per_second=" << screen_pairs/std::max(knn_seconds, 1e-9)
             << " screen_cpu_seconds=" << screen_cpu << " (gather " << gather_cpu << ")" << " rescore_cpu_seconds=" << rescore_cpu
