@@ -1,0 +1,47 @@
+{
+  "selected": "B4",
+  "control": {
+    "pooled": 0.8538197205067323,
+    "folds": [
+      0.8527074831715631,
+      0.8512800238163005,
+      0.85417511181372,
+      0.856519391465255,
+      0.854415681751888
+    ]
+  },
+  "arms": {
+    "B3": {
+      "known": {
+        "pooled": 0.8537144385223872,
+        "folds": [
+          0.8525805344542161,
+          0.8511840866501335,
+          0.8540107960339837,
+          0.8565005191749331,
+          0.8542946778418462
+        ]
+      },
+      "weight": 0.09728161986701371,
+      "source": "../netflix_independent_ensemble/artifacts/independent-ensemble/bank/columns/073.f32",
+      "source_sha256": "059041f3d147a84c6d120a9420a7278c9840164ab8f9dfc450ff73d2d37bb1f1"
+    },
+    "B4": {
+      "known": {
+        "pooled": 0.8537143998041364,
+        "folds": [
+          0.8525740468082279,
+          0.8511861797708682,
+          0.8540208720551504,
+          0.8565160663750964,
+          0.8542732991940444
+        ]
+      },
+      "weight": 0.09554000369568744,
+      "source": "../netflix_independent_ensemble/artifacts/independent-ensemble/bank/columns/075.f32",
+      "source_sha256": "c23f0ce97b9902449f69b34d62f2b345e156009784f8ae8e393ae7c192d137ac"
+    }
+  },
+  "parent_sha256": "3a2a078cf1b29e30e7f02a255aa51b0d86e0d7082638304108db1250ae31b9f3",
+  "qualifying_hashes": {}
+}
