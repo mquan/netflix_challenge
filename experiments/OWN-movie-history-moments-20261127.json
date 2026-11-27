@@ -1,0 +1,34 @@
+{
+  "model": "Movie rating history calibration",
+  "development": {
+    "pooled": 0.8535944957140231,
+    "folds": [
+      0.852511348152517,
+      0.8510740340327557,
+      0.8540591646219626,
+      0.8561707313522919,
+      0.8541574884460387
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563290840154981
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.857411273909262
+    }
+  },
+  "protocol": {
+    "design": "Aggregate original training ratings into 14-day bins for each movie. Compare local and lifetime popularity, movie star distributions, audience-adjusted star means, and date percentiles. Match forecast residuals to original Probe donors outside the target user fold. Fixed ridge 0.0025 per row, dose 0.35, cap 0.063. Require lower pooled RMSE and four better user folds."
+  },
+  "parent_sha256": "b46089b9eb2c28a8ebaa3568335b12abfb2ffd887fad0bbd423ad0db30934719",
+  "selected_sha256": "f8e85670d39ae929ac2dc91a640f5ffe711cd4be6ae49e796a742d7fb5653b6d",
+  "qualifying_vector": "artifacts/own-movie-history-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-movie-history-moments-20261127/known-selected.npy",
+  "known_sha256": "5626013aa8c0e9b789f2791416c5f347c6929e35b8526be8fdbf195564194bf5",
+  "fit_sha256": "59813e739cf1bcd67bbc2b555ddd53e63c81762dff8f8a2f04538bf93f4bd13c",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

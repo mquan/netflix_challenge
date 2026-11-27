@@ -5,14 +5,13 @@ import numpy as np
 import own_session_moments as experiment
 
 
-def main():
-    out = experiment.OUT
+def verify(design_type,out,parent_path,name,receipt_path):
     read = experiment.stable.read
     sha = experiment.ne.sha
-    parent = read(experiment.PARENT)
+    parent = read(parent_path)
     rec = read(out/'freeze.json')
     assert rec['selected']=='candidate' and parent['selected_sha256']==rec['parent_sha256']
-    model = experiment.Design()
+    model = design_type()
     with np.load(out/'fit.npz') as fit:
         for role in ('development','qualifying'):
             if role=='development':
@@ -43,12 +42,17 @@ def main():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     audit = mod.verify_audit(out,rec['qualifying_hashes'])['selected']
-    r = dict(model='Rating session calibration',development=rec['candidate'],qualifying=audit,
+    r = dict(model=name,development=rec['candidate'],qualifying=audit,
              protocol=read(out/'protocol.json'),parent_sha256=rec['parent_sha256'],
              selected_sha256=rec['qualifying_hashes']['selected'],qualifying_vector=str(out/'selected.f32'),
              known_vector=str(out/'known-selected.npy'),known_sha256=sha(out/'known-selected.npy'),
              fit_sha256=sha(out/'fit.npz'),reconstructed_rows=len(rows),different_float32_values=0)
-    experiment.save(Path('experiments/OWN-session-moments-20261127.json'),r)
+    experiment.save(receipt_path,r)
+
+
+def main():
+    verify(experiment.Design,experiment.OUT,experiment.PARENT,'Rating session calibration',
+           Path('experiments/OWN-session-moments-20261127.json'))
 
 
 if __name__=='__main__':

@@ -1,0 +1,62 @@
+{
+  "model": "K1 with movie and user rating profile calibration",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563235580272066
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574095737167601
+    }
+  },
+  "development": {
+    "pooled": 0.8535810839261393,
+    "folds": [
+      0.852504879411565,
+      0.8510699383292479,
+      0.8540443207044974,
+      0.8561328079295316,
+      0.8541538356691468
+    ]
+  },
+  "parent_sha256": "b46089b9eb2c28a8ebaa3568335b12abfb2ffd887fad0bbd423ad0db30934719",
+  "order": [
+    "movie",
+    "user"
+  ],
+  "weights": [
+    0.9999999999999999,
+    0.9999999999999999
+  ],
+  "components": [
+    "f8e85670d39ae929ac2dc91a640f5ffe711cd4be6ae49e796a742d7fb5653b6d",
+    "5d00077984260c3d1314a8981d75c4285c55ae97626d4d07334a301bce10a035"
+  ],
+  "protocol": {
+    "rule": "Fit the two previously frozen corrections jointly, from their common K1 baseline. Use ridge penalty eight and bounds zero to one for each coefficient. Require lower pooled RMSE and four improved folds against each of the two individual corrections."
+  },
+  "selected_sha256": "c617ff15c47e2e63c2d18c19cb6badb2b3fa4d5cbce019758e5a1bcd82bb7938",
+  "qualifying_vector": "artifacts/own-profile-pair-20261127/selected.f32",
+  "known_vector": "artifacts/own-profile-pair-20261127/known-selected.npy",
+  "known_sha256": "94d3a67b6f413201798974b9e29eb6fae2adf9943a2b6803bcecef2c735a3fb1",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0,
+  "paired_deltas": {
+    "source0": {
+      "delta": -1.7211461609600853e-05,
+      "conditional_user_clustered_95_interval": [
+        -2.2370091940045567e-05,
+        -1.2052831279156141e-05
+      ]
+    },
+    "source1": {
+      "delta": -1.1126358132607095e-05,
+      "conditional_user_clustered_95_interval": [
+        -1.6280410687392165e-05,
+        -5.972305577822026e-06
+      ]
+    }
+  },
+  "interpretation": "Exploratory model selection. Paired intervals are conditional on the fitted forecasts."
+}

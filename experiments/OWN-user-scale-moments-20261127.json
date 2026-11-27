@@ -1,0 +1,34 @@
+{
+  "model": "User rating scale calibration",
+  "development": {
+    "pooled": 0.8535960353167272,
+    "folds": [
+      0.8525100655617359,
+      0.8511123537064444,
+      0.854054770510716,
+      0.8561385226258507,
+      0.8541649206278287
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8563343986218903
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8574181577745096
+    }
+  },
+  "protocol": {
+    "design": "From original training ratings estimate each user\u2019s smoothed star frequencies, spread, and response to high- and low-rated movies, using movie means with the current observation removed. Match residuals conditional on these features and score interactions, using disjoint donor users. Fixed ridge 0.0025 per row, dose 0.35, cap 0.063, and lower pooled RMSE with four better user folds."
+  },
+  "parent_sha256": "b46089b9eb2c28a8ebaa3568335b12abfb2ffd887fad0bbd423ad0db30934719",
+  "selected_sha256": "5d00077984260c3d1314a8981d75c4285c55ae97626d4d07334a301bce10a035",
+  "qualifying_vector": "artifacts/own-user-scale-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-user-scale-moments-20261127/known-selected.npy",
+  "known_sha256": "189d7cf1482b128679810e883defd0b7b12ad9f1b6728125dc9dd6f4afd35094",
+  "fit_sha256": "bb1d807ec21b33ce632410af42c17aa04d5d6b73d9d1d20403ac11f04030d2f1",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

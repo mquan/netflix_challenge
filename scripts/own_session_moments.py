@@ -53,6 +53,9 @@ def calendar(data,users,days):
 
 
 class Design:
+    def features(self,data,probe,queries,users):
+        return calendar(data,users,np.r_[probe['day'],queries['day']])
+
     def __init__(self):
         path = Path('data/processed/netflix.bin')
         folder = ne.ROOT/'own-joint-cohort-source-20261126'
@@ -65,7 +68,7 @@ class Design:
         self.n = len(probe)
         self.labels = probe['rating'].astype(float)
         users = np.r_[probe['user'],q['user']]
-        self.x = calendar(d,users,np.r_[probe['day'],q['day']])
+        self.x = self.features(d,probe,q,users)
         mapping = np.load(ret.QUAL/'dataset/dense-to-raw-user.npy')
         dense = ne.history('trainx','uidx_to_uid')
         ids = np.searchsorted(dense,mapping)
@@ -83,15 +86,15 @@ class Design:
             (same==0).astype(float),(phase==1).astype(float))),a
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    save(OUT/'protocol.json',dict(design="Match residual means conditional on same-day and nearby rating counts, within-profile date percentile, distances to preceding and following sessions, mean user rating, and shrinkage of same-day rating shifts. Use only the original base training ratings to construct features. Include fixed interactions with the common forecast. Exclude each user fold from donors. Fixed ridge .0025 per row, dose .35, cap .063. Require lower pooled RMSE and four improved folds."))
-    d = Design()
+def run(design_type,output,parent,description):
+    output.mkdir(exist_ok=True)
+    save(output/'protocol.json',dict(design=description))
+    d = design_type()
     ix = ret.map_rows()
     f = d.fold[ix]
     np.testing.assert_array_equal(f,ne.user_folds(ne.history('probex','user_idxs')))
     donor = fm.moments(d,np.arange(d.n),d.labels)
-    p = stable.read(PARENT)
+    p = stable.read(parent)
     known = Path(p['known_vector'])
     assert ne.sha(known)==p['known_sha256']
     base = np.load(known)
@@ -102,22 +105,26 @@ def main():
     ok = ret.qualifies(cand,ctrl)
     rec = dict(selected='candidate' if ok else 'control',candidate=cand,control=ctrl,
                parent_sha256=p['selected_sha256'],qualifying_hashes={})
-    save(OUT/'selection.json',rec)
+    save(output/'selection.json',rec)
     if ok:
         path = Path(p['qualifying_vector'])
         assert ne.sha(path)==p['selected_sha256']
         pred,qw = fm.corrected(d,np.arange(d.n,len(d.fold)),np.fromfile(path,'<f4').astype(float),donor)
-        pred.astype('<f4').tofile(OUT/'selected.f32')
-        np.save(OUT/'known-selected.npy',held)
-        np.savez(OUT/'fit.npz',development=w,qualifying=qw)
-        rec['qualifying_hashes']['selected']=ne.sha(OUT/'selected.f32')
-    save(OUT/'freeze.json',rec)
+        pred.astype('<f4').tofile(output/'selected.f32')
+        np.save(output/'known-selected.npy',held)
+        np.savez(output/'fit.npz',development=w,qualifying=qw)
+        rec['qualifying_hashes']['selected']=ne.sha(output/'selected.f32')
+    save(output/'freeze.json',rec)
     if ok:
-        ne.audit(OUT,ne.LABELS)
+        ne.audit(output,ne.LABELS)
         spec = importlib.util.spec_from_file_location('verify',ne.RANK/'evaluate.py')
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        mod.verify_audit(OUT,rec['qualifying_hashes'])
+        mod.verify_audit(output,rec['qualifying_hashes'])
+
+
+def main():
+    run(Design,OUT,PARENT,'Match residual means conditional on same-day and nearby rating counts, within-profile date percentile, distances to preceding and following sessions, mean user rating, and shrinkage of same-day rating shifts. Use only the original base training ratings to construct features. Include fixed interactions with the common forecast. Exclude each user fold from donors. Fixed ridge .0025 per row, dose .35, cap .063. Require lower pooled RMSE and four improved folds.')
 
 
 if __name__=='__main__':
