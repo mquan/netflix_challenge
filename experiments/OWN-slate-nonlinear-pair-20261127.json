@@ -1,0 +1,45 @@
+{
+  "model": "Neighborhood ensemble with rating-group and nonlinear calibration",
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562900221377029
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573785305764422
+    }
+  },
+  "development": {
+    "pooled": 0.8535162558095323,
+    "folds": [
+      0.8523928328166205,
+      0.8510295835209557,
+      0.8540068106095774,
+      0.85607960389712,
+      0.8540731702012712
+    ]
+  },
+  "parent_sha256": "43ce34afe40c8008d972bff9c371cbebf2c4eb182167217e928d198d98d5c772",
+  "order": [
+    "slate",
+    "nonlinear"
+  ],
+  "weights": [
+    0.9999999999999999,
+    0.9999999999999999
+  ],
+  "components": [
+    "1c56e9609b18427bc60b58f9ffbd22763b45350c49d62195a658e39fe0427d3c",
+    "be81d372941e115e036f1e4b444e5f8d29daac768de6d5ae21d8c9e32afde414"
+  ],
+  "protocol": {
+    "rule": "Fit the two previously frozen corrections jointly, from their common baseline. Use ridge penalty eight and bounds zero to one for each coefficient. Require lower pooled RMSE and four improved folds against each of the two individual corrections."
+  },
+  "selected_sha256": "fe7e09524918e7a79e87c06d262476212b8eb5ca1e16a6aaf906f4b5d2478bab",
+  "qualifying_vector": "artifacts/own-slate-nonlinear-pair-20261127/selected.f32",
+  "known_vector": "artifacts/own-slate-nonlinear-pair-20261127/known-selected.npy",
+  "known_sha256": "5b5236cd3e336e9cbce5470116342f98822ab0b518da52c57fe2e23eb64bd964",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

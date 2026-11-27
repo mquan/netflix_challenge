@@ -1,0 +1,34 @@
+{
+  "model": "Calibration by other movies in the rating group",
+  "development": {
+    "pooled": 0.8535408160360585,
+    "folds": [
+      0.8524388099100957,
+      0.8510368645686385,
+      0.8540099062284241,
+      0.8561251241961113,
+      0.8540937640665534
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562979593400374
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573860794402184
+    }
+  },
+  "protocol": {
+    "design": "Match original Probe donor residuals to unlabeled target residuals conditional on other movies in each user\u2019s evaluation group. Use all original Probe and qualifying addresses together, remove the target, and summarize only dates, training popularity and original-history forecasts. Exclude the target user fold from labeled donors; ridge .0025 per row, dose .35, cap .063. Require lower pooled RMSE and four improving development folds."
+  },
+  "parent_sha256": "43ce34afe40c8008d972bff9c371cbebf2c4eb182167217e928d198d98d5c772",
+  "selected_sha256": "1c56e9609b18427bc60b58f9ffbd22763b45350c49d62195a658e39fe0427d3c",
+  "qualifying_vector": "artifacts/own-slate-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-slate-moments-20261127/known-selected.npy",
+  "known_sha256": "71d9790d880c72ce1109712db4bef689da6aa01c978e0cb637d545281e5e677d",
+  "fit_sha256": "1775ae505400b4a6a2ea45286bc7a09a1002f0877849b684768b251b90af87e7",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}

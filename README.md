@@ -37,9 +37,12 @@ predictions from models we trained on the Netflix ratings.
 | Session calibration plus K1 user-neighborhood correction | 0.85634077 | 0.85742070 |
 | K1 plus movie and user rating profile calibration | 0.85632356 | 0.85740957 |
 | Profile-calibrated K1 plus a local Gaussian process | 0.85631109 | 0.85739709 |
-| Calibration using disagreement between the two neighborhood predictors | **0.85630532** | **0.85738890** |
+| Calibration using disagreement between the two neighborhood predictors | 0.85630532 | 0.85738890 |
+| Rating-group context and nonlinear model disagreements | **0.85629002** | **0.85737853** |
 
-The best frozen ensemble clears source0 and is **0.00013890 above target on source1**. It calibrates forecast errors using disagreement between the user-neighborhood and Gaussian process models, with donor ratings from separate users. [Neighborhood calibration receipt](experiments/OWN-neighbor-moments-20261127.json)
+The best frozen ensemble clears source0 and is **0.00012853 above target on source1**. Two adjustments use the dates and identities of other movies in each user’s evaluation group and nonlinear disagreements among our trained models. Both improved the development score individually and together. [Combined calibration receipt](experiments/OWN-slate-nonlinear-pair-20261127.json)
+
+Its parent calibrates forecast errors using disagreement between the user-neighborhood and Gaussian process models, with donor ratings from separate users. [Neighborhood calibration receipt](experiments/OWN-neighbor-moments-20261127.json)
 
 The local Gaussian process estimates rating errors using 32 movies from the user’s own history, with similarities derived from locally trained implicit movie factors. [Gaussian process receipt](experiments/OWN-profile-gp-20261127.json)
 

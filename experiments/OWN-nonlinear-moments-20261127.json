@@ -1,0 +1,34 @@
+{
+  "model": "Nonlinear forecast disagreement calibration",
+  "development": {
+    "pooled": 0.8535269439087714,
+    "folds": [
+      0.8524039906302604,
+      0.8510392876289011,
+      0.8540169194051636,
+      0.8560945237350295,
+      0.8540806979161772
+    ]
+  },
+  "qualifying": {
+    "source0": {
+      "rows": 1408789,
+      "rmse": 0.8562969933542903
+    },
+    "source1": {
+      "rows": 1408342,
+      "rmse": 0.8573809564401157
+    }
+  },
+  "protocol": {
+    "design": "Use 64 deterministic soft thresholds on random projections of first-generation factor, history-network, RBM, GP and user-neighborhood disagreements, date, activity, popularity and level. Set centers and scales from original Probe forecast covariates only. Match conditional residuals from disjoint donor users and within-fold unlabeled forecasts, at ridge .0025 per row, 35% dose and a .063 cap. Require lower pooled error and at least four improving user folds."
+  },
+  "parent_sha256": "43ce34afe40c8008d972bff9c371cbebf2c4eb182167217e928d198d98d5c772",
+  "selected_sha256": "be81d372941e115e036f1e4b444e5f8d29daac768de6d5ae21d8c9e32afde414",
+  "qualifying_vector": "artifacts/own-nonlinear-moments-20261127/selected.f32",
+  "known_vector": "artifacts/own-nonlinear-moments-20261127/known-selected.npy",
+  "known_sha256": "6fa37e085d8393199c4860424fc77ccb6f28d18e913e4193d8cd90760a916ed0",
+  "fit_sha256": "beaea193b4718b013aec370b9bbcc83e21243dd1df1b3cb1581bb36ae0a7d02f",
+  "reconstructed_rows": 2817131,
+  "different_float32_values": 0
+}
