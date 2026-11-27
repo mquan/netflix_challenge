@@ -1,4 +1,5 @@
 """Freeze successive fits for admitted original-model corrections on the calibrated ensemble."""
+import argparse
 import importlib.util
 from pathlib import Path
 import time
@@ -95,13 +96,13 @@ def qualifying(names,src):
     return np.column_stack([columns[n] for n in names])
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
+def main(parent_path=PARENT, output=OUT):
+    output.mkdir(exist_ok=True)
     stages=[("neighbors",["knn"]),("joint",["bayes","rbm"])]
-    save(OUT/"protocol.json",dict(parent_receipt_sha256=ne.sha(PARENT),stages=stages,
+    save(output/"protocol.json",dict(parent_receipt_sha256=ne.sha(parent_path),stages=stages,
          fit="Fit bounded nonnegative ridge weights on deltas from original own-model pairs, penalty 100. Start each fit from the calibrated parent. The joint stage includes K1 if admitted at stage one.",
          selection="Require lower pooled RMSE and four improving user folds relative to last accepted stage. All weights and decisions fixed before processing qualifying refits."))
-    parent=stable.read(PARENT);src=inputs()
+    parent=stable.read(parent_path);src=inputs()
     assert src["knn"]["selected"]==src["avg"]["selected"]=="candidate"
     assert src["bayes"]["selected"]=="B4" and src["rbm"]["selected"]=="P4C"
     path=Path(parent["known_vector"]);assert ne.sha(path)==parent["known_sha256"]
@@ -113,7 +114,7 @@ def main():
     np.testing.assert_allclose(ctrl["folds"],parent["development"]["folds"],rtol=0,atol=1e-12)
     accepted=[];promoted=[]
     for stage,extra in stages:
-        folder=OUT/stage;folder.mkdir(exist_ok=True)
+        folder=output/stage;folder.mkdir(exist_ok=True)
         names=accepted+extra
         x=np.column_stack([d[n] for n in names])
         held=b.copy()
@@ -132,7 +133,7 @@ def main():
             rec["known_sha256"]=ne.sha(folder/"known-selected.npy")
             promoted.append((folder,rec))
             accepted=names;ctrl=cand
-    save(OUT/"development.json",dict(promoted=[p.name for p,_ in promoted],selected_columns=accepted))
+    save(output/"development.json",dict(promoted=[p.name for p,_ in promoted],selected_columns=accepted))
     qb=read_float(parent["qualifying_vector"],parent["selected_sha256"]).astype(float)
     for folder,rec in promoted:
         x=qualifying(rec["columns"],src)
@@ -147,4 +148,8 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--parent",type=Path,default=PARENT)
+    parser.add_argument("--output",type=Path,default=OUT)
+    args=parser.parse_args()
+    main(args.parent,args.output)

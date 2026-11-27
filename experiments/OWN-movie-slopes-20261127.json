@@ -1,0 +1,47 @@
+{
+  "protocol": {
+    "parent": "403bf0cc2beefcd6108877f627ccda62634d2a4011c4d68db108543b1df2b6df",
+    "design": "Movie-specific local linear regressions of star residual and forecast residual on common anchor. Exclude target user fold from donors. Use harmonic effective counts, 400 slope ridge, 300 mean shrinkage, 0.45 dose and 0.054 maximum update.",
+    "gate": "Lower pooled and four improving development folds before audit."
+  },
+  "freeze": {
+    "selected": "candidate",
+    "control": {
+      "pooled": 0.8536779684549317,
+      "folds": [
+        0.8525875014591668,
+        0.8511870205895153,
+        0.8541102131167525,
+        0.8562574400878494,
+        0.8542477997083109
+      ]
+    },
+    "candidate": {
+      "pooled": 0.8536596478581854,
+      "folds": [
+        0.8525735999832827,
+        0.8511649954970995,
+        0.8541006717094215,
+        0.8562285022717677,
+        0.8542306810822823
+      ]
+    },
+    "parent_sha256": "e80151905178fcf9a1625fa9e30fedbe4290dc50ca36c9d9048a2b2ab980e6ff",
+    "qualifying_hashes": {
+      "selected": "d9697cb4aa4dea2e706f77a9c25b70463708362d7e86178601a54474c2e9cdb6"
+    }
+  },
+  "audit": {
+    "selected": {
+      "source0": {
+        "rows": 1408789,
+        "rmse": 0.8563956588737075
+      },
+      "source1": {
+        "rows": 1408342,
+        "rmse": 0.8574903144167062
+      }
+    }
+  },
+  "conclusion": "Improved all five development folds but raised RMSE on both qualifying groups. Preserve conditional forecast calibration as incumbent."
+}
