@@ -67,3 +67,8 @@ Next: RBM400 LR 0.015 native repackage; bank inventory (`bank.json`); blend code
 - Bank v2 control 0.863155, cumulative (lane-ext/rbmx2-500bp/table.md): +base −0.000222, +snap ep29 −0.000243, +knnf −0.000548, all 5/5. This is the largest gain from one parent after 4800lm (−0.000822). The RBM's diversity pays more than the extra tsvdx5 capacity.
 - Release assets: rcb-rbmx2-500bp (427,791,351 B, 8ad612ed…8db4), rcb-rbmx2-500bp-parents (1,010,623,265 B, e3532311…f6818).
 - tsvdx6-300 (ext E2, 8 threads) started at 17:57Z.
+
+### 2026-11-29T04:00Z — tsvdx6-300 complete (ext E2); ext2 queue running
+- tsvdx6-300 ran 17:57Z → 03:56Z, exit 0, max RSS 55.1 GB, probex 0.87738. Bank v2 (lane-ext/tsvdx6-300/table.md): +base −0.000059, +snaps ep03/12/20 −0.000097, both 5/5. That is small: Tx-family parents add little beyond bank v2 once tsvdx5-300/400 exist.
+- Release asset rcb-tsvdx6-300 (1,001,926,521 B, 23a65ce6…bfec2).
+- ext2 (PLAN amendment 18:38Z): rbmx2-500 phase 1 probex 0.89306; phase 2 at epoch 18/30 at 04:00Z. knnf and knn3 follow, then rbmx2-600. Expected finish ≈09:00Z Nov 29.
