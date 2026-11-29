@@ -78,3 +78,9 @@ Next: RBM400 LR 0.015 native repackage; bank inventory (`bank.json`); blend code
 - Bank v2 control 0.863155, cumulative (lane-ext/rbmx2-500/table.md): +base −0.000292, +knnf −0.000447, +knn3 −0.000488, all 5/5.
 - Release assets: rcb-rbmx2-500 (40,189,589 B, d31ae2e7…2b88), rcb-rbmx2-500-parents (1,341,511,254 B, f9708494…1305).
 - rbmx2-600 (E4) started 07:12Z, alone on the machine. ETA ≈10:30Z.
+
+### 2026-11-29T20:20Z — rbmx2-600 done (ext2 complete); combined eval of all new packages
+- rbmx2-600 exited 0 at 20:04Z, max RSS 10.4 GB, probex 0.89382, ≈13 h alone. Bank v2: +base −0.000252 (5/5). Asset rcb-rbmx2-600 (373,961,879 B, 9bc41aec…16cc1).
+- Every declared queue is complete: driver4d, ext and ext2. No non-zero exits, no guard trips, no failed uploads.
+- Combined eval (lane-combined/): bank v2 + all 25 new columns = **0.861608 (−0.001547, 5/5)**. RBM-only −0.000846, Tx-only −0.001020, x4800+RBM
+  −0.001393. NLPP/tsvdx6 add −0.000154 on top; the nlpp arms are diagnostics because of paropt.
