@@ -1,0 +1,78 @@
+{
+  "verification": {
+    "candidate": {
+      "source0": {
+        "rows": 1408789,
+        "rmse": 0.8561236311584256
+      },
+      "source1": {
+        "rows": 1408342,
+        "rmse": 0.857219347687149
+      }
+    },
+    "published": {
+      "source0": {
+        "rows": 1408789,
+        "rmse": 0.8561452551627128
+      },
+      "source1": {
+        "rows": 1408342,
+        "rmse": 0.8572439540741819
+      }
+    },
+    "candidate_pooled": 0.8566715776760463,
+    "terminal": {
+      "source0": {
+        "rows": 1408789,
+        "rmse": 0.8934033934041224
+      },
+      "source1": {
+        "rows": 1408342,
+        "rmse": 0.8942704759180606
+      }
+    },
+    "terminal_pooled": 0.8938369710113169,
+    "published_pooled": 0.8566946935852874,
+    "independently_rescored": true
+  },
+  "fit": {
+    "parent_sha256": "3e85972af79a2782c77991c8203e8fcb7deeb40d2a6d31868cdadc7e46f11a33",
+    "remote_commit": "b8b62b7821",
+    "names": [
+      "rbmx2-500bp",
+      "rbmx2-500bp_ep29",
+      "rbmx2-500bp__knnf"
+    ],
+    "weights": [
+      -0.027650276214478957,
+      0.020791475722883774,
+      0.036324770638331304
+    ],
+    "ridge": 1000,
+    "control": {
+      "pooled": 0.8533473321144653,
+      "folds": [
+        0.8522709899665377,
+        0.8507956529827618,
+        0.8538418454348903,
+        0.8558955475320388,
+        0.8539331257183056
+      ]
+    },
+    "development": {
+      "pooled": 0.8533205144799486,
+      "folds": [
+        0.8522907568758252,
+        0.8507637601033872,
+        0.8538204854478708,
+        0.8558256646958672,
+        0.8539024372454046
+      ]
+    },
+    "qualifying_hashes": {
+      "candidate": "1603717b6fdfd4091aa75c46fff1f6d09bce2f7e1dfbffbc647257def3eb6ff6",
+      "terminal": "a33aea7ec009bcb4fb6aa7e562f22f003f51eabaad1d15a1943420348d9e4268"
+    },
+    "selection": "Single fixed arm, evaluated regardless of development result."
+  }
+}
