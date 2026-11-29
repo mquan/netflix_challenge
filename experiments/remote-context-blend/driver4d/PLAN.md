@@ -60,3 +60,11 @@ Skipped: `tsvdx5-1000` NLPP chain (#1). Extrapolating 300→53.5 GB and 400→67
 `rbmx2-800bp` (#16): the pinned source sets `n_epochs: 3`, but the pipeline keeps epochs 3/24/27, so the screened bundle is not reproducible
 from the pin. `rbmx2-500__knn-w`/`__knn-m` are unresolved. Same rules as before: same tree and binary (`rbmx2-new` 9c34678f…1a03), STOP honoured,
 one release asset per package, and a bank v2 control.
+
+## Amendment 2026-11-29T20:30Z — extension queue 3 (declared before these jobs run)
+ext2 is complete. rbmx2-500 chain −0.000488 and rbmx2-600 −0.000252 vs bank v2, both 5/5. All 25 new columns together give −0.001547 (5/5,
+`lane-combined/`). The machine is idle until the owner returns (~Nov 30), so `ext3.sh` (tmux `cf-lanes:ext3`) takes the next resolved
+RBM items from the screen ranking. It runs them as two parallel light lanes (≈10 GB each) on the same tree and binary (`rbmx2-new` 9c34678f…1a03):
+* **E5 `rbmx2-400` → `__knnf`** (#25 −0.001097, bundle #26). Eval groups base, knnf.
+* **E6 `rbmx2-300s` → `__knn3` → `__knnf`** (bundle #27 −0.001073; pipeline keeps epochs 24/38/46 of 60). Eval groups base, snaps, knn3, knnf.
+Same rules apply: STOP honoured, guard at 8% free, one release asset per package, bank v2 control, push after each package.
