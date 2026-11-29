@@ -1,0 +1,11 @@
+0 {'bank': 0.86257, 'bank+base': 0.862218, 'bank+base+knnf': 0.86206, 'bank+base+knnf+knn3': 0.862011}
+1 {'bank': 0.860546, 'bank+base': 0.860271, 'bank+base+knnf': 0.860125, 'bank+base+knnf+knn3': 0.860082}
+2 {'bank': 0.863908, 'bank+base': 0.86365, 'bank+base+knnf': 0.863484, 'bank+base+knnf+knn3': 0.863433}
+3 {'bank': 0.864826, 'bank+base': 0.864622, 'bank+base+knnf': 0.864506, 'bank+base+knnf+knn3': 0.864493}
+4 {'bank': 0.863929, 'bank+base': 0.86356, 'bank+base+knnf': 0.86337, 'bank+base+knnf+knn3': 0.863322}
+| arm | pooled | Δ vs bank | folds better |
+|---|---|---|---|
+| bank | 0.863155 |  |  |
+| bank+base | 0.862863 | -0.000292 | 5/5 |
+| bank+base+knnf | 0.862708 | -0.000447 | 5/5 |
+| bank+base+knnf+knn3 | 0.862668 | -0.000488 | 5/5 |
