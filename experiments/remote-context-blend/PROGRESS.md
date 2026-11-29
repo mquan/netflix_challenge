@@ -72,3 +72,9 @@ Next: RBM400 LR 0.015 native repackage; bank inventory (`bank.json`); blend code
 - tsvdx6-300 ran 17:57Z → 03:56Z, exit 0, max RSS 55.1 GB, probex 0.87738. Bank v2 (lane-ext/tsvdx6-300/table.md): +base −0.000059, +snaps ep03/12/20 −0.000097, both 5/5. That is small: Tx-family parents add little beyond bank v2 once tsvdx5-300/400 exist.
 - Release asset rcb-tsvdx6-300 (1,001,926,521 B, 23a65ce6…bfec2).
 - ext2 (PLAN amendment 18:38Z): rbmx2-500 phase 1 probex 0.89306; phase 2 at epoch 18/30 at 04:00Z. knnf and knn3 follow, then rbmx2-600. Expected finish ≈09:00Z Nov 29.
+
+### 2026-11-29T07:15Z — rbmx2-500 → knnf → knn3 complete (ext2 E3)
+- rbmx2-500 exited 0 at 07:04Z, max RSS 10.3 GB, probex 0.89306. knnf probex 0.89169, knn3 probex 0.88551; all exit 0.
+- Bank v2 control 0.863155, cumulative (lane-ext/rbmx2-500/table.md): +base −0.000292, +knnf −0.000447, +knn3 −0.000488, all 5/5.
+- Release assets: rcb-rbmx2-500 (40,189,589 B, d31ae2e7…2b88), rcb-rbmx2-500-parents (1,341,511,254 B, f9708494…1305).
+- rbmx2-600 (E4) started 07:12Z, alone on the machine. ETA ≈10:30Z.
