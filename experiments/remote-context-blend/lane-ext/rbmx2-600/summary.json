@@ -1,0 +1,92 @@
+{
+ "preds_dir": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new",
+ "groups": {
+  "base": [
+   "rbmx2-600"
+  ]
+ },
+ "missing_groups": [],
+ "columns": {
+  "rbmx2-600": {
+   "group": "base",
+   "probex": {
+    "path": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new/rbmx2-600.probex.npy",
+    "sha256": "db290d69871d2ece47d231cbcd93e4c8a8b77e0f10b8ec2e2598195138952711",
+    "shape": [
+     1128164
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "ok": true,
+    "mtime_utc": "2026-11-29T13:35:13Z",
+    "min": 1.0,
+    "max": 5.0
+   },
+   "qual": {
+    "path": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new/rbmx2-600.qual.npy",
+    "sha256": "8bb99e71b713f979d48d28bb50917b1c500cc777af3f6520b76917cf9e3f7827",
+    "shape": [
+     2817131
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "ok": true,
+    "mtime_utc": "2026-11-29T20:04:42Z",
+    "min": 1.0,
+    "max": 5.0
+   },
+   "probex_rmse_raw": 0.8938207030296326
+  }
+ },
+ "pooled": {
+  "bank": 0.8631551888911532,
+  "bank+base": 0.8629033717926854
+ },
+ "per_fold": {
+  "bank": [
+   0.8625701656138197,
+   0.8605459123563716,
+   0.8639080501081021,
+   0.864826012154056,
+   0.8639289542717694
+  ],
+  "bank+base": [
+   0.8622679932532302,
+   0.8602653537582828,
+   0.8636953055384695,
+   0.8646743087070851,
+   0.8636171990679234
+  ]
+ },
+ "steps": {
+  "bank+base vs bank": {
+   "delta": -0.000251817098467777,
+   "fold_deltas": [
+    -0.00030217236058949215,
+    -0.0002805585980887315,
+    -0.0002127445696326058,
+    -0.00015170344697090776,
+    -0.0003117552038459648
+   ],
+   "folds_better": 5
+  }
+ },
+ "vs_bank": {
+  "bank+base vs bank": {
+   "delta": -0.000251817098467777,
+   "fold_deltas": [
+    -0.00030217236058949215,
+    -0.0002805585980887315,
+    -0.0002127445696326058,
+    -0.00015170344697090776,
+    -0.0003117552038459648
+   ],
+   "folds_better": 5
+  }
+ },
+ "bank": "bank v2 (65 native columns), known probex rows",
+ "rows": 1128164,
+ "protocol": "global ridge lambda=1000, unpenalized intercept, 5 user folds seed 20261116, outer-train fit only",
+ "qualifying_labels_read": false,
+ "generated_utc": "2026-11-29T20:05:17Z"
+}
