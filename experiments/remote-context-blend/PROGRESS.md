@@ -90,3 +90,10 @@ Next: RBM400 LR 0.015 native repackage; bank inventory (`bank.json`); blend code
 - Bank v2 (lane-ext/rbmx2-400/table.md): +base −0.000230, +knnf −0.000498, both 5/5.
 - Release assets: rcb-rbmx2-400 (26,791,008 B, b7b85ea6…be63), rcb-rbmx2-400-parents (944,610,872 B, 6fe19232…ac44).
 - rbmx2-300s (E6) is in phase 2 and now running alone. ETA ≈11:00Z.
+
+### 2026-11-30T12:40Z — ext3 complete; all queues done; final combined eval
+- rbmx2-300s exited 0 at 12:2xZ, max RSS 9.6 GB, probex 0.89325. knn3 0.88512 and knnf 0.88652, both exit 0. Bank v2: +base −0.000231, +snaps −0.000244,
+  +knn3 −0.000305, +knnf −0.000539, all 5/5. Assets: rcb-rbmx2-300s (80,301,847 B, d4bcd9b5…f59c), rcb-rbmx2-300s-parents (1,679,847,743 B, 22d7b990…d3b5).
+- Final combined eval (lane-combined-final/, 33 new columns): **0.861546 (−0.001609 vs bank v2, 5/5)**. The no-NLPP arm (clean of paropt label use) gives
+  0.861649 (−0.001506, 5/5). RBM-only gives −0.000934. The RBMs overlap heavily, so rbm400 and rbm300s add −0.000069 after the first three.
+- Every declared queue (driver4d, ext, ext2, ext3) is complete: 0 non-zero exits, 0 guard trips, 0 failed uploads. The machine is idle.
