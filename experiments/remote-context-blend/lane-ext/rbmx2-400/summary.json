@@ -1,0 +1,155 @@
+{
+ "preds_dir": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new",
+ "groups": {
+  "base": [
+   "rbmx2-400"
+  ],
+  "knnf": [
+   "rbmx2-400__knnf"
+  ]
+ },
+ "missing_groups": [],
+ "columns": {
+  "rbmx2-400": {
+   "group": "base",
+   "probex": {
+    "path": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new/rbmx2-400.probex.npy",
+    "sha256": "01b937130deb08ceaeb884e4fedc6c7b8d90e610bd42e5315a7fe9a6b2bff744",
+    "shape": [
+     1128164
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "ok": true,
+    "mtime_utc": "2026-11-30T01:07:58Z",
+    "min": 1.0,
+    "max": 5.0
+   },
+   "qual": {
+    "path": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new/rbmx2-400.qual.npy",
+    "sha256": "01bcad83668556800d828ea08a8c0d1e0ec7d1be1f3bb5ee377a42083b32b3cb",
+    "shape": [
+     2817131
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "ok": true,
+    "mtime_utc": "2026-11-30T06:17:13Z",
+    "min": 1.0,
+    "max": 5.0
+   },
+   "probex_rmse_raw": 0.8929225206375122
+  },
+  "rbmx2-400__knnf": {
+   "group": "knnf",
+   "probex": {
+    "path": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new/rbmx2-400__knnf.probex.npy",
+    "sha256": "c23c6b979f6ad93ebf83082f474d2abdb13cb9a8b4b7963a30c3f278818b1a9c",
+    "shape": [
+     1128164
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "ok": true,
+    "mtime_utc": "2026-11-30T06:18:05Z",
+    "min": -0.0003304481506347656,
+    "max": 6.218222141265869
+   },
+   "qual": {
+    "path": "/Users/quan/workspace/netflix_remote_context_blend/artifacts/rcb-rbm500bp/source/preds_new/rbmx2-400__knnf.qual.npy",
+    "sha256": "e36f5d965982ffadeb4fce5bb77805afd4d0dbea542ca16358392aeae4847097",
+    "shape": [
+     2817131
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "ok": true,
+    "mtime_utc": "2026-11-30T06:18:53Z",
+    "min": -0.6491265296936035,
+    "max": 6.4431352615356445
+   },
+   "probex_rmse_raw": 0.8842610716819763
+  }
+ },
+ "pooled": {
+  "bank": 0.8631551888911532,
+  "bank+base": 0.8629247181922644,
+  "bank+base+knnf": 0.8626574987357057
+ },
+ "per_fold": {
+  "bank": [
+   0.8625701656138197,
+   0.8605459123563716,
+   0.8639080501081021,
+   0.864826012154056,
+   0.8639289542717694
+  ],
+  "bank+base": [
+   0.86237387051632,
+   0.8602936312127777,
+   0.8636725068213549,
+   0.8646435878427238,
+   0.8636428283953437
+  ],
+  "bank+base+knnf": [
+   0.8621308515298337,
+   0.8600384283777637,
+   0.8633730427215397,
+   0.8644013321213869,
+   0.8633463317050383
+  ]
+ },
+ "steps": {
+  "bank+base vs bank": {
+   "delta": -0.00023047069888881833,
+   "fold_deltas": [
+    -0.0001962950974997435,
+    -0.0002522811435938799,
+    -0.0002355432867472418,
+    -0.0001824243113321966,
+    -0.0002861258764257357
+   ],
+   "folds_better": 5
+  },
+  "bank+base+knnf vs bank+base": {
+   "delta": -0.00026721945655860946,
+   "fold_deltas": [
+    -0.0002430189864862653,
+    -0.0002552028350140123,
+    -0.0002994640998151832,
+    -0.00024225572133684814,
+    -0.0002964966903054034
+   ],
+   "folds_better": 5
+  }
+ },
+ "vs_bank": {
+  "bank+base vs bank": {
+   "delta": -0.00023047069888881833,
+   "fold_deltas": [
+    -0.0001962950974997435,
+    -0.0002522811435938799,
+    -0.0002355432867472418,
+    -0.0001824243113321966,
+    -0.0002861258764257357
+   ],
+   "folds_better": 5
+  },
+  "bank+base+knnf vs bank": {
+   "delta": -0.0004976901554474278,
+   "fold_deltas": [
+    -0.0004393140839860088,
+    -0.0005074839786078922,
+    -0.000535007386562425,
+    -0.00042468003266904475,
+    -0.0005826225667311391
+   ],
+   "folds_better": 5
+  }
+ },
+ "bank": "bank v2 (65 native columns), known probex rows",
+ "rows": 1128164,
+ "protocol": "global ridge lambda=1000, unpenalized intercept, 5 user folds seed 20261116, outer-train fit only",
+ "qualifying_labels_read": false,
+ "generated_utc": "2026-11-30T06:20:08Z"
+}
