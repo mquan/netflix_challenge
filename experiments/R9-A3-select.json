@@ -1,0 +1,63 @@
+{
+  "name": "R9-A3-select",
+  "strategy": "A2e matched architecture; context is 50% relevant, 25% recent, 25% random; P2-only retrieval geometry",
+  "command": [
+    "/Users/quan/.cache/netflix-venv/bin/python",
+    "scripts/masked_sequence.py",
+    "--data",
+    "data/processed/netflix.bin",
+    "--patience",
+    "3",
+    "--threads",
+    "1",
+    "--seed",
+    "20260928",
+    "--device",
+    "mps",
+    "--suffix-prob",
+    "0",
+    "--seq-len",
+    "768",
+    "--retrieval-frac",
+    ".5",
+    "--selection-data",
+    "artifacts/validation/train-matched-20260927.bin",
+    "--selection-only",
+    "--output",
+    "artifacts/r9/A3-retrieval-select",
+    "--epochs",
+    "14",
+    "--retrieval-table",
+    "artifacts/r9/retrieval-p2.npy"
+  ],
+  "started_utc": "2026-10-08T22:01:40.848664+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "git_commit": "91fde00c2a7141b8f5bd802e767793f02b586815",
+  "sources": {
+    "src/moonshot_user_kernel.cpp": "494f0749477fb179609b11df2e405d718aebf53947a4ca04826f543e913fa4f4",
+    "src/bayes.hpp": "aecef3234b0df0c515815e8aaa8efff8f78ea1d29c4f8257885db41114811c6b",
+    "src/neighborhood.hpp": "c270df82e8fbde721737a8fd19f2778f914175b2c9be0e86d23c5a98af9ffeed",
+    "src/integrated.hpp": "95f7dfbf82a20bb1d730535149cf3066188c4b52dbaf5217c1292248e4df5860",
+    "src/rbm.hpp": "388646ffda0a0fcf86e2723d41983beb7c6d45db6477d3a749845bddb22a10d0",
+    "src/netflix.cpp": "438c1936e436b0eb0eebe1d46b529bd07743d43c7433710790491a6444765d0b",
+    "src/ensemble.hpp": "9c32c60c188cde52994f5c7015b441d2074697c31665e077a58c9a5fb3466872",
+    "src/moonshot_local.cpp": "3f7d8fe74d8f6c2c5aa9afaac8f0bed146b4daf844001a40ccf19e81ca5f130b",
+    "src/moonshot_gp.cpp": "da3072d8a5a44637cd36183086ed60a116ecbb10cce925741e50db8f452d0fe0",
+    "src/joint.hpp": "d5268b40074899ad32ccdfbf13ffcdb0e30d298f5f060fa595f53f0ee3661dbf"
+  },
+  "binary_sha256": "57cf3be3dbf9a808f1be48b8eebb91bd69c04512d4a4c0e5b618cff33ac44850",
+  "metric": "Full Netflix probe development RMSE; no independent test claim",
+  "inputs": {
+    "data/processed/netflix.bin": {
+      "sha256": "08b417f7601339c95727cd02af4f839b6043c326a5fb0350245a1f6f2054c673",
+      "bytes": 933134948
+    }
+  },
+  "launched_utc": "2026-10-08T22:01:41.314770+00:00",
+  "events_path": "experiments/R9-A3-select.events.jsonl",
+  "exit_code": -9,
+  "elapsed_seconds": 6227.280006000015,
+  "finished_utc": "2026-10-09T01:32:36.889381+00:00",
+  "log_sha256": "3cc49af4efc8d174316582a008e614a749b408a79370f2da655aa2adf87d37fb",
+  "events_sha256": "19fcb1e5d459ee417471ac4b5ff596d36e969ec1885ec41164d1d57572870986"
+}
