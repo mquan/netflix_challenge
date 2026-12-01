@@ -1,0 +1,26 @@
+{
+  "pid": 20942,
+  "updated_utc": "2026-10-31T14:27:43.835147+00:00",
+  "state": "complete",
+  "decision": "stop: frozen P2 gate failed",
+  "primary": {
+    "rows": 281504,
+    "users": 92500,
+    "control_rmse": 0.8470131553621849,
+    "treatment_rmse": 0.846985635143625,
+    "delta_rmse": -2.7520218559895504e-05,
+    "fold_deltas": [
+      -2.7520218559895504e-05,
+      null,
+      null,
+      null,
+      null
+    ],
+    "delta_mse": -4.661921695483281e-05,
+    "cluster_normal_95_mse_interval": [
+      -0.00011335803621277263,
+      2.0119602303107008e-05
+    ],
+    "all_folds_improve": false
+  }
+}

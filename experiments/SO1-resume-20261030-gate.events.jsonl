@@ -1,0 +1,61 @@
+{"observed_utc": "2026-10-31T14:27:42.972319+00:00", "line": "{"}
+{"observed_utc": "2026-10-31T14:27:42.972474+00:00", "line": "  \"primary\": {"}
+{"observed_utc": "2026-10-31T14:27:42.972497+00:00", "line": "    \"rows\": 281504,"}
+{"observed_utc": "2026-10-31T14:27:42.972510+00:00", "line": "    \"users\": 92500,"}
+{"observed_utc": "2026-10-31T14:27:42.972522+00:00", "line": "    \"control_rmse\": 0.8470131553621849,"}
+{"observed_utc": "2026-10-31T14:27:42.972533+00:00", "line": "    \"treatment_rmse\": 0.846985635143625,"}
+{"observed_utc": "2026-10-31T14:27:42.972543+00:00", "line": "    \"delta_rmse\": -2.7520218559895504e-05,"}
+{"observed_utc": "2026-10-31T14:27:42.972553+00:00", "line": "    \"fold_deltas\": ["}
+{"observed_utc": "2026-10-31T14:27:42.972562+00:00", "line": "      -2.7520218559895504e-05,"}
+{"observed_utc": "2026-10-31T14:27:42.972572+00:00", "line": "      null,"}
+{"observed_utc": "2026-10-31T14:27:42.972581+00:00", "line": "      null,"}
+{"observed_utc": "2026-10-31T14:27:42.972590+00:00", "line": "      null,"}
+{"observed_utc": "2026-10-31T14:27:42.972599+00:00", "line": "      null"}
+{"observed_utc": "2026-10-31T14:27:42.972608+00:00", "line": "    ],"}
+{"observed_utc": "2026-10-31T14:27:42.972617+00:00", "line": "    \"delta_mse\": -4.661921695483281e-05,"}
+{"observed_utc": "2026-10-31T14:27:42.972626+00:00", "line": "    \"cluster_normal_95_mse_interval\": ["}
+{"observed_utc": "2026-10-31T14:27:42.972635+00:00", "line": "      -0.00011335803621277263,"}
+{"observed_utc": "2026-10-31T14:27:42.972646+00:00", "line": "      2.0119602303107008e-05"}
+{"observed_utc": "2026-10-31T14:27:42.972655+00:00", "line": "    ],"}
+{"observed_utc": "2026-10-31T14:27:42.972664+00:00", "line": "    \"all_folds_improve\": false"}
+{"observed_utc": "2026-10-31T14:27:42.972673+00:00", "line": "  },"}
+{"observed_utc": "2026-10-31T14:27:42.972682+00:00", "line": "  \"replacement_diagnostic\": {"}
+{"observed_utc": "2026-10-31T14:27:42.972690+00:00", "line": "    \"rows\": 281504,"}
+{"observed_utc": "2026-10-31T14:27:42.972699+00:00", "line": "    \"users\": 92500,"}
+{"observed_utc": "2026-10-31T14:27:42.972708+00:00", "line": "    \"control_rmse\": 0.8470131569116545,"}
+{"observed_utc": "2026-10-31T14:27:42.972717+00:00", "line": "    \"treatment_rmse\": 0.8469850657101594,"}
+{"observed_utc": "2026-10-31T14:27:42.972726+00:00", "line": "    \"delta_rmse\": -2.8091201495050733e-05,"}
+{"observed_utc": "2026-10-31T14:27:42.972735+00:00", "line": "    \"fold_deltas\": ["}
+{"observed_utc": "2026-10-31T14:27:42.972744+00:00", "line": "      -2.8091201495050733e-05,"}
+{"observed_utc": "2026-10-31T14:27:42.972754+00:00", "line": "      null,"}
+{"observed_utc": "2026-10-31T14:27:42.972763+00:00", "line": "      null,"}
+{"observed_utc": "2026-10-31T14:27:42.972772+00:00", "line": "      null,"}
+{"observed_utc": "2026-10-31T14:27:42.972780+00:00", "line": "      null"}
+{"observed_utc": "2026-10-31T14:27:42.972789+00:00", "line": "    ],"}
+{"observed_utc": "2026-10-31T14:27:42.972798+00:00", "line": "    \"delta_mse\": -4.7586445403695766e-05,"}
+{"observed_utc": "2026-10-31T14:27:42.972807+00:00", "line": "    \"cluster_normal_95_mse_interval\": ["}
+{"observed_utc": "2026-10-31T14:27:42.972816+00:00", "line": "      -0.00010175440129547798,"}
+{"observed_utc": "2026-10-31T14:27:42.972824+00:00", "line": "      6.581510488086451e-06"}
+{"observed_utc": "2026-10-31T14:27:42.972833+00:00", "line": "    ],"}
+{"observed_utc": "2026-10-31T14:27:42.972842+00:00", "line": "    \"all_folds_improve\": false"}
+{"observed_utc": "2026-10-31T14:27:42.972850+00:00", "line": "  },"}
+{"observed_utc": "2026-10-31T14:27:42.972859+00:00", "line": "  \"selected_penalties\": {"}
+{"observed_utc": "2026-10-31T14:27:42.972868+00:00", "line": "    \"duplicate_control\": 1,"}
+{"observed_utc": "2026-10-31T14:27:42.972876+00:00", "line": "    \"control_plus_treatment\": 1,"}
+{"observed_utc": "2026-10-31T14:27:42.972885+00:00", "line": "    \"control_only\": 1,"}
+{"observed_utc": "2026-10-31T14:27:42.972894+00:00", "line": "    \"treatment_only\": 1"}
+{"observed_utc": "2026-10-31T14:27:42.972902+00:00", "line": "  },"}
+{"observed_utc": "2026-10-31T14:27:42.972916+00:00", "line": "  \"plan_sha256\": \"c0490e6e0d9099cbd3745637cf9a11af3796e6339c88fcf3fd5c9f61c6c1866e\","}
+{"observed_utc": "2026-10-31T14:27:42.972927+00:00", "line": "  \"arms\": {"}
+{"observed_utc": "2026-10-31T14:27:42.972937+00:00", "line": "    \"control\": {"}
+{"observed_utc": "2026-10-31T14:27:42.972945+00:00", "line": "      \"report_sha256\": \"ea27e651d83bcb87e82209dfb73c752462db034caf077c95f69120604b8db606\","}
+{"observed_utc": "2026-10-31T14:27:42.972954+00:00", "line": "      \"prediction_sha256\": \"c1f31c35fca7224782d9d8a3cdab1df66b2fd932c0716fba502f4a3432158295\""}
+{"observed_utc": "2026-10-31T14:27:42.972964+00:00", "line": "    },"}
+{"observed_utc": "2026-10-31T14:27:42.972972+00:00", "line": "    \"treatment\": {"}
+{"observed_utc": "2026-10-31T14:27:42.972981+00:00", "line": "      \"report_sha256\": \"84e90b4cf3bbde115bffe7eff1c2ecebd9f7e8b334982c083e1f93a58b1fa707\","}
+{"observed_utc": "2026-10-31T14:27:42.972989+00:00", "line": "      \"prediction_sha256\": \"1e669518906d5a5aab84dc3d59836b3cdcd0958dc73dbca458c32c4f27032722\""}
+{"observed_utc": "2026-10-31T14:27:42.972997+00:00", "line": "    }"}
+{"observed_utc": "2026-10-31T14:27:42.973006+00:00", "line": "  },"}
+{"observed_utc": "2026-10-31T14:27:42.973014+00:00", "line": "  \"passes_full_refit_gate\": false,"}
+{"observed_utc": "2026-10-31T14:27:42.973022+00:00", "line": "  \"metric\": \"Reused P2 development gate. Epoch 2 fixed in advance; no untouched-test or full-bank score claim.\""}
+{"observed_utc": "2026-10-31T14:27:42.973032+00:00", "line": "}"}

@@ -1,0 +1,25 @@
+{
+  "comparison": {
+    "rows": 1408395,
+    "users": 462858,
+    "control_rmse": 0.8668706424233039,
+    "treatment_rmse": 0.8667006276575644,
+    "delta_rmse": -0.00017001476573952345,
+    "fold_deltas": [
+      -0.0002264009884355156,
+      3.775739425349034e-05,
+      -0.0002106395576628728,
+      -0.0002745006913374981,
+      -0.0001758344852929028
+    ],
+    "delta_mse": -0.0002947327133754517,
+    "cluster_normal_95_mse_interval": [
+      -0.00037001832253280353,
+      -0.00021944710421809992
+    ],
+    "all_folds_improve": false
+  },
+  "passes_promotion_rule": false,
+  "substantial_continuation": false,
+  "metric": "Development evidence; no hidden-test claim"
+}
