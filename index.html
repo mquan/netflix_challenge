@@ -230,8 +230,7 @@
     });
     projectCheckpoints.forEach(d=>{const xx=x(elapsedProject(d)),yy=y(d.score),day=Math.round(elapsedProject(d)),mark=svgEl('g',{role:'button',tabindex:0,'aria-label':`${d.id}, day ${day}, ${metric[d.metric]} RMSE ${fmt(d.score)}, ${checkpointLabel(d)}, ${milestoneStatus(d)}`});
       if(d.status==='screen')mark.classList.add('unpromoted');
-      if(firstBothGroups(d) || crownedClaudeMilestones.includes(d))mark.append(qualifyingLogo(xx,yy,d));
-      else mark.append(svgEl('circle',{cx:xx,cy:yy,r:competitionZoom?7:5,class:`project-dot${d.status==='screen'?' screen':''}${d===selectedOverlay?' selected':''}`}));mark.append(svgEl('circle',{cx:xx,cy:yy,r:competitionZoom?13:9,class:'competition-hit'}));
+      mark.append(svgEl('circle',{cx:xx,cy:yy,r:competitionZoom?7:5,class:`project-dot${d.status==='screen'?' screen':''}${d===selectedOverlay?' selected':''}`}));mark.append(svgEl('circle',{cx:xx,cy:yy,r:competitionZoom?13:9,class:'competition-hit'}));
       mark.addEventListener('click',()=>setOverlayDetail(d));mark.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOverlayDetail(d);}});
       mark.addEventListener('mouseenter',()=>{const shell=$('competition-shell');showTip($('competition-tip'),shell,`<strong>${esc(d.id)} · ${fmt(d.score)}</strong>${esc(checkpointLabel(d))}<br>Day ${day} · ${esc(localDate(d.time))} Pacific<br>${esc(milestoneStatus(d))}<br>${esc(milestoneGain(d))}`,xx/960*svg.getBoundingClientRect().width-shell.scrollLeft,yy/390*svg.getBoundingClientRect().height);});mark.addEventListener('mouseleave',()=>hideTip($('competition-tip')));svg.append(mark);
     });
