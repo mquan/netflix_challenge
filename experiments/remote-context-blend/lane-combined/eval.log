@@ -1,0 +1,18 @@
+0 {'bank': 0.86257, 'bank+x4800': 0.861676, 'bank+x4800+rbm500bp': 0.861403, 'bank+x4800+rbm500bp+rbm500': 0.861139, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.861077, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400': 0.861011, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300': 0.861, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300+tx6': 0.860904, 'bank+rbm': 0.861686, 'bank+tx': 0.861458, 'bank+x4800+rbm': 0.861077}
+1 {'bank': 0.860546, 'bank+x4800': 0.859682, 'bank+x4800+rbm500bp': 0.859344, 'bank+x4800+rbm500bp+rbm500': 0.859158, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.859093, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400': 0.859024, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300': 0.859026, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300+tx6': 0.858948, 'bank+rbm': 0.85967, 'bank+tx': 0.859493, 'bank+x4800+rbm': 0.859093}
+2 {'bank': 0.863908, 'bank+x4800': 0.863032, 'bank+x4800+rbm500bp': 0.862716, 'bank+x4800+rbm500bp+rbm500': 0.862524, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.86249, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400': 0.862451, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300': 0.862456, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300+tx6': 0.862362, 'bank+rbm': 0.863083, 'bank+tx': 0.862864, 'bank+x4800+rbm': 0.86249}
+3 {'bank': 0.864826, 'bank+x4800': 0.864193, 'bank+x4800+rbm500bp': 0.863826, 'bank+x4800+rbm500bp+rbm500': 0.863724, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.86371, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400': 0.863624, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300': 0.863611, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300+tx6': 0.863539, 'bank+rbm': 0.864108, 'bank+tx': 0.863981, 'bank+x4800+rbm': 0.86371}
+4 {'bank': 0.863929, 'bank+x4800': 0.863085, 'bank+x4800+rbm500bp': 0.862785, 'bank+x4800+rbm500bp+rbm500': 0.862506, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.862445, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400': 0.862382, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300': 0.862371, 'bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300+tx6': 0.86229, 'bank+rbm': 0.863002, 'bank+tx': 0.862884, 'bank+x4800+rbm': 0.862445}
+| arm | pooled | Δ vs bank | folds better |
+|---|---|---|---|
+| bank | 0.863155 |  |  |
+| bank+x4800 | 0.862333 | -0.000822 | 5/5 |
+| bank+x4800+rbm500bp | 0.862014 | -0.001141 | 5/5 |
+| bank+x4800+rbm500bp+rbm500 | 0.861810 | -0.001346 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600 | 0.861762 | -0.001393 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+nlpp400 | 0.861698 | -0.001457 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300 | 0.861692 | -0.001463 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+nlpp400+nlpp300+tx6 | 0.861608 | -0.001547 | 5/5 |
+| bank+rbm | 0.862309 | -0.000846 | 5/5 |
+| bank+tx | 0.862135 | -0.001020 | 5/5 |
+| bank+x4800+rbm | 0.861762 | -0.001393 | 5/5 |

@@ -1,0 +1,19 @@
+0 {'bank': 0.86257, 'bank+x4800': 0.861676, 'bank+x4800+rbm500bp': 0.861403, 'bank+x4800+rbm500bp+rbm500': 0.861139, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.861077, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400': 0.861082, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s': 0.861057, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400': 0.860996, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300': 0.860985, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300+tx6': 0.860889, 'bank+rbm': 0.86165, 'bank+no-nlpp': 0.861011}
+1 {'bank': 0.860546, 'bank+x4800': 0.859682, 'bank+x4800+rbm500bp': 0.859344, 'bank+x4800+rbm500bp+rbm500': 0.859158, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.859093, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400': 0.859071, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s': 0.859026, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400': 0.858964, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300': 0.858966, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300+tx6': 0.85889, 'bank+rbm': 0.859587, 'bank+no-nlpp': 0.858991}
+2 {'bank': 0.863908, 'bank+x4800': 0.863032, 'bank+x4800+rbm500bp': 0.862716, 'bank+x4800+rbm500bp+rbm500': 0.862524, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.86249, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400': 0.862452, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s': 0.862392, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400': 0.862361, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300': 0.862366, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300+tx6': 0.862272, 'bank+rbm': 0.862966, 'bank+no-nlpp': 0.862329}
+3 {'bank': 0.864826, 'bank+x4800': 0.864193, 'bank+x4800+rbm500bp': 0.863826, 'bank+x4800+rbm500bp+rbm500': 0.863724, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.86371, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400': 0.863692, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s': 0.863634, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400': 0.863555, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300': 0.863543, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300+tx6': 0.863472, 'bank+rbm': 0.864014, 'bank+no-nlpp': 0.863598}
+4 {'bank': 0.863929, 'bank+x4800': 0.863085, 'bank+x4800+rbm500bp': 0.862785, 'bank+x4800+rbm500bp+rbm500': 0.862506, 'bank+x4800+rbm500bp+rbm500+rbm600': 0.862445, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400': 0.862405, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s': 0.862357, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400': 0.862303, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300': 0.862291, 'bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300+tx6': 0.862211, 'bank+rbm': 0.862889, 'bank+no-nlpp': 0.862318}
+| arm | pooled | Δ vs bank | folds better |
+|---|---|---|---|
+| bank | 0.863155 |  |  |
+| bank+x4800 | 0.862333 | -0.000822 | 5/5 |
+| bank+x4800+rbm500bp | 0.862014 | -0.001141 | 5/5 |
+| bank+x4800+rbm500bp+rbm500 | 0.861810 | -0.001346 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600 | 0.861762 | -0.001393 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+rbm400 | 0.861740 | -0.001415 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s | 0.861693 | -0.001462 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400 | 0.861635 | -0.001520 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300 | 0.861630 | -0.001525 | 5/5 |
+| bank+x4800+rbm500bp+rbm500+rbm600+rbm400+rbm300s+nlpp400+nlpp300+tx6 | 0.861546 | -0.001609 | 5/5 |
+| bank+rbm | 0.862221 | -0.000934 | 5/5 |
+| bank+no-nlpp | 0.861649 | -0.001506 | 5/5 |
