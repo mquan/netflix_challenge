@@ -1,0 +1,36 @@
+{
+  "model": "Train a time-decayed neighborhood branch matched to the static epoch-32 continuation.",
+  "protocol_sha256": "7b56c72592fccb703cf7012b19dece774d635fc3e31432029641005c5d1d94f0",
+  "parent_sha256": "280990f4ef4221b950c762075b520606e26e6626adfff22442d53516314a8e6e",
+  "endpoint_hashes": [
+    "c48e83a5eb2508ee9a0aff0054afc26e2b35d29c041e6fa7f8bdb27792afd681",
+    "98d08cda9a4ee3ac1de64f8515d300c0817ec8ababb5a1a9ade2918950ff2d73"
+  ],
+  "control": {
+    "pooled": 0.8533707555141048,
+    "folds": [
+      0.8522515507375726,
+      0.8508460249409586,
+      0.8538683842394786,
+      0.8559316164607668,
+      0.8539568760790612
+    ]
+  },
+  "development": {
+    "pooled": 0.8533707572733078,
+    "folds": [
+      0.8522514538248784,
+      0.8508453297179169,
+      0.8538684461358648,
+      0.8559320790851922,
+      0.8539571499322467
+    ]
+  },
+  "weights": [
+    0.04370300114670673,
+    0.004301821710829731,
+    0.006139791735085447,
+    0.0016436519665489419
+  ],
+  "accepted": false
+}
