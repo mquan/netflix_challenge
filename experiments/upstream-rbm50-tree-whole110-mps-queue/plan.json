@@ -1,0 +1,20 @@
+{
+  "created": "2026-11-19T19:32:10.367415+00:00",
+  "script_sha256": "6afb4606db255d462fa8121e801f0e9f75b6d795fa2a9823dd8eb41d5e99f9bf",
+  "origins": [
+    [
+      "tree",
+      "upstream-rbm50-tree"
+    ],
+    [
+      "nn",
+      "upstream-whole110-mps-context"
+    ]
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "qualifying_labels_read": false,
+  "rule": "Fixed mean declared before full own110 MPS result. Require complete actual saved-model replays and all originating fold artifact hashes; no weight search."
+}

@@ -1,0 +1,18 @@
+{
+  "state": "complete_all_five_original_budget_RBM400_neural_folds_pending_actual_model_replay",
+  "arm": "latent",
+  "manifest_sha256": "b20bde68ca39da631ddca91c38c1169e8fe080e2243a17ffaed9100e50d907a2",
+  "fold_proof_sha256": {
+    "experiments/upstream-own-rbm400-latent-h128-mps-reference-v4/nn/0.json": "104185c7f5ff584e68e57e17b341814b6c339b09ff9d2f0db6708f494581a441",
+    "experiments/upstream-own-rbm400-latent-h128-mps-reference-v4/nn/1.json": "6be5cd5451032675b1024e00611f0b7441b0e6ea60d66c603f1338377209974f",
+    "experiments/upstream-own-rbm400-latent-h128-mps-reference-v4/nn/2.json": "0221d132a1b8a28611464090682fc1c0b090feee8bbfe108a5366fadf8450f84",
+    "experiments/upstream-own-rbm400-latent-h128-mps-reference-v4/nn/3.json": "1b2eb4f731afd2379aed70a5c87f418ba1d2d61931fcc156777a0d8be714abf4",
+    "experiments/upstream-own-rbm400-latent-h128-mps-reference-v4/nn/4.json": "174111e47f121eab2793b751922508f259c79015e83c0a2899837803a3b5f9ae"
+  },
+  "all_five_folds_complete": true,
+  "all_three_seed_slots_each_fold": true,
+  "actual_MPS_fit": true,
+  "selected_zero_iteration_slots_retained": true,
+  "qualifying_labels_read": false,
+  "remaining": "Full independent actual-model/scaler/input/prediction replay and canonical known-only scoring"
+}

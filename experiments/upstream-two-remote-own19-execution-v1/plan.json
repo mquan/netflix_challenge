@@ -1,0 +1,113 @@
+{
+  "source_sha256": {
+    "scripts/upstream_two_remote_trajectories_execution_v1.py": "7cb6f21f25313f1df84606b3134090071d61441499f8e1ce135f4fd86a2864eb",
+    "scripts/upstream_two_remote_trajectories_study_v1.py": "03fcadf50e5f5eada38f6846f38228f6d81720d99151966e2c5353316f38cf5f",
+    "scripts/upstream_two_remote_trajectories_inputs_v1.py": "1e669ee0e71db0a8a18feea06f8ac5e6cb4d86bb7829564bc206bb5c8bc30a1d",
+    "scripts/upstream_two_remote_trajectories_sources_v1.py": "9113f0aad810fea01b882aef2872b9785a40d86892a14e121e7faf6fa51986f1",
+    "scripts/upstream_two_remote_trajectories_ridge_v1.py": "ffc980c2d48e738e46a8d86d4db54f87eaa3c0d8b6559a23ab0ee31bac43260a",
+    "scripts/verify_upstream_two_remote_trajectories_ridge_v1.py": "6140c386c232ec577f253a628d2541e95ffee5719d82955b4f0e532f3e547f44",
+    "scripts/upstream_remote_weekend_override_runtime.py": "6d404499e93f4c98bf75085bbad147ec964656657aaa6f627b44b3f7d9837342",
+    "scripts/upstream_full_context_catboost_supervision.py": "0f098521a5c9bfb6a0e9d1f051e97805908c339c4a37920e69e1d51a90f03f08",
+    "scripts/upstream_full_context_catboost_family.py": "f1a39a7e2e7c05dd1c496aaf5b761a9ad29b7325400a6e2c1d5daef8fb1f9083",
+    "scripts/upstream_research_footprints_native_original_scope.py": "5e483af2c6d0514b339d759b5d5d9d2fb7ce1ebc3678f839bc5ac29b05c0845b",
+    "scripts/upstream_research_footprints_native.py": "98ee33573318e12bb5ae9819c18f6f9d9b5e6345dadf2f1939e416c0c5d40ea8",
+    "scripts/upstream_factored_rbm_terminal.py": "810a77d6f45876f1082559bb3b6ef37d70e7d758efade56462eebe1691bd152a",
+    "scripts/upstream_full_context_catboost_study.py": "b726dd3e44081835fbd90a984643a4a3c92d775349d2b2323f8f7d387e376daf",
+    "scripts/upstream_cf96_memory_resume.py": "e27b27aa691504c7fd6649198206c32fb267c9a3f7aaa5887391a1f5d49456ac",
+    "scripts/upstream_cf96_primary_lane.py": "4ecfc8cc3a6217224abcb159ada1c0094d85218122767a478fa7c39c96217a6c",
+    "scripts/upstream_complete_trajectory_ops.py": "4631e37584164c467afbd6bceca31b81c849c5dcc3e67dd5af54aa4795bf63ca",
+    "experiments/upstream-factored-rbm-execution-deterministic-metal/first-scientific-baseline.json": "689232383581ed51cbdffc8a1da5ae047ee94d690ea51b64bccbbab20b447168",
+    "scripts/upstream_factored_rbm_inputs.py": "e1e2b09e605c9acababc5f2d1d5bbc527b971ec156f28d7c59d0ad6c69a2249c",
+    "scripts/upstream_factored_rbm_admission.py": "93009eaf46590cdaf16268e2b3e719b1a4fd6329588026d046ad7a985267da81",
+    "scripts/upstream_rbm400_latent_cache_reference_v2.py": "3ae5bada067a4a6d243a7499553b1df6014551c85e4c8413f6e9b8642d69cd31",
+    "scripts/upstream_nonlinear.py": "dc350b0c25301064eca690a19f8aff44ad7bae66645d6e5c6cb73860ca98c2f0",
+    "scripts/verify_upstream_remote_weekend_return.py": "44609cb7563e76ba57a423e4b887bed5b1004f8491515a6c5a111e8f4ea51ace",
+    "scripts/upstream_two_remote_own19_execution_v1.py": "ee41575273901d2aeee987cf31c93e2b8fb6d73aa68d619a20c907daae257471",
+    "scripts/upstream_two_remote_own19_study_v1.py": "1181dc6f9a95b788c1112687d3965405323c7a8d09a576b557b20f2a2cf64d67",
+    "scripts/upstream_two_remote_own19_math_v1.py": "4970cf1ae92ed956a1e4a18ce05cac800b09be3337eba8f927b2c8a15f685f08",
+    "scripts/verify_upstream_two_remote_own19_math_v1.py": "24f4b05e43985f22eb20667407b1cbbeaf6026079cd18b6339b82ccbfde2deb7",
+    "scripts/upstream_two_remote_own19_sources_v1.py": "bc1f9b891692471fc144423f91f88aa9c82c8d28a96c336df4c742e4c11794b0",
+    "scripts/upstream_tree_own18_calibration_v1.py": "6ddcad056b4f8ba948d82bae4ab1a7e1a8f51aec00ba6e04840218739584716c",
+    "scripts/upstream_tree_own18_execution_v1.py": "1815856259842d64956743b1376451889f09620f21c7c24b477a31d1efb38a4c",
+    "scripts/verify_upstream_tree_own18_calibration_v1.py": "07dd06ba246d72f945da5f0882ad46c85fcc2256e005f5968533746b4d401ab7",
+    "scripts/verify_upstream_tree_own18_arithmetic_v1.py": "2661c43c2e3677f9107679694cbfdf735f9ba89debb24d3eafa323670259d5a7",
+    "scripts/verify_upstream_own15_complete_trajectory_calibration.py": "e1859278ba1175103347aa651d0d142e6094cb3d6aba2e4cdcd37c5f9c917a1e"
+  },
+  "original_baseline_sha256": "689232383581ed51cbdffc8a1da5ae047ee94d690ea51b64bccbbab20b447168",
+  "phases": [
+    "known",
+    "freeze",
+    "preaudit",
+    "audit",
+    "canonical"
+  ],
+  "primary": "remote-ridge-own19-simplex",
+  "candidates": [
+    "remote-ridge-own19-simplex",
+    "remote-ridge-own19-ridge10",
+    "remote-trajectory-ridge-control"
+  ],
+  "simplex_supports": 524287,
+  "ridge_equations": 20,
+  "qualifying_labels_after_preaudit": true,
+  "target": 0.85725,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "PYTHONUNBUFFERED": "1"
+  },
+  "output_reserve": 268435456,
+  "cpu_memory_limit": 3221225472,
+  "local_resource_policy": {
+    "phases": [
+      "known",
+      "freeze",
+      "independent"
+    ],
+    "source_sha256": {
+      "scripts/upstream_two_remote_trajectories_execution_v1.py": "7cb6f21f25313f1df84606b3134090071d61441499f8e1ce135f4fd86a2864eb",
+      "scripts/upstream_two_remote_trajectories_study_v1.py": "03fcadf50e5f5eada38f6846f38228f6d81720d99151966e2c5353316f38cf5f",
+      "scripts/upstream_two_remote_trajectories_inputs_v1.py": "1e669ee0e71db0a8a18feea06f8ac5e6cb4d86bb7829564bc206bb5c8bc30a1d",
+      "scripts/upstream_two_remote_trajectories_sources_v1.py": "9113f0aad810fea01b882aef2872b9785a40d86892a14e121e7faf6fa51986f1",
+      "scripts/upstream_two_remote_trajectories_ridge_v1.py": "ffc980c2d48e738e46a8d86d4db54f87eaa3c0d8b6559a23ab0ee31bac43260a",
+      "scripts/verify_upstream_two_remote_trajectories_ridge_v1.py": "6140c386c232ec577f253a628d2541e95ffee5719d82955b4f0e532f3e547f44",
+      "scripts/upstream_remote_weekend_override_runtime.py": "6d404499e93f4c98bf75085bbad147ec964656657aaa6f627b44b3f7d9837342",
+      "scripts/upstream_full_context_catboost_supervision.py": "0f098521a5c9bfb6a0e9d1f051e97805908c339c4a37920e69e1d51a90f03f08",
+      "scripts/upstream_full_context_catboost_family.py": "f1a39a7e2e7c05dd1c496aaf5b761a9ad29b7325400a6e2c1d5daef8fb1f9083",
+      "scripts/upstream_research_footprints_native_original_scope.py": "5e483af2c6d0514b339d759b5d5d9d2fb7ce1ebc3678f839bc5ac29b05c0845b",
+      "scripts/upstream_research_footprints_native.py": "98ee33573318e12bb5ae9819c18f6f9d9b5e6345dadf2f1939e416c0c5d40ea8",
+      "scripts/upstream_factored_rbm_terminal.py": "810a77d6f45876f1082559bb3b6ef37d70e7d758efade56462eebe1691bd152a",
+      "scripts/upstream_full_context_catboost_study.py": "b726dd3e44081835fbd90a984643a4a3c92d775349d2b2323f8f7d387e376daf",
+      "scripts/upstream_cf96_memory_resume.py": "e27b27aa691504c7fd6649198206c32fb267c9a3f7aaa5887391a1f5d49456ac",
+      "scripts/upstream_cf96_primary_lane.py": "4ecfc8cc3a6217224abcb159ada1c0094d85218122767a478fa7c39c96217a6c",
+      "scripts/upstream_complete_trajectory_ops.py": "4631e37584164c467afbd6bceca31b81c849c5dcc3e67dd5af54aa4795bf63ca",
+      "experiments/upstream-factored-rbm-execution-deterministic-metal/first-scientific-baseline.json": "689232383581ed51cbdffc8a1da5ae047ee94d690ea51b64bccbbab20b447168",
+      "scripts/upstream_factored_rbm_inputs.py": "e1e2b09e605c9acababc5f2d1d5bbc527b971ec156f28d7c59d0ad6c69a2249c",
+      "scripts/upstream_factored_rbm_admission.py": "93009eaf46590cdaf16268e2b3e719b1a4fd6329588026d046ad7a985267da81",
+      "scripts/upstream_rbm400_latent_cache_reference_v2.py": "3ae5bada067a4a6d243a7499553b1df6014551c85e4c8413f6e9b8642d69cd31",
+      "scripts/upstream_nonlinear.py": "dc350b0c25301064eca690a19f8aff44ad7bae66645d6e5c6cb73860ca98c2f0",
+      "scripts/verify_upstream_remote_weekend_return.py": "44609cb7563e76ba57a423e4b887bed5b1004f8491515a6c5a111e8f4ea51ace"
+    },
+    "original_baseline_sha256": "689232383581ed51cbdffc8a1da5ae047ee94d690ea51b64bccbbab20b447168",
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "2",
+      "VECLIB_MAXIMUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "PYTHONUNBUFFERED": "1"
+    },
+    "numpy_version": "2.2.6",
+    "worker_memory_limit_bytes": 3221225472,
+    "aggregate_memory_limit_bytes": 25769803776,
+    "disk_floor_bytes": 20132659200,
+    "output_inventory_bytes": 268435456,
+    "headroom_samples": 3,
+    "headroom_sample_interval_seconds": 10,
+    "original_local_lanes": [
+      "experiments/full-upstream-reproduction/runner.lock",
+      "experiments/upstream-source-extension/run.lock"
+    ]
+  }
+}

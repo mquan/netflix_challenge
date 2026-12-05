@@ -1,0 +1,21 @@
+{
+  "script_sha256": "dd1c9709870d4c8ec6ff9573e58436094264e19335570c7c59c4fb688938f6f6",
+  "new_predictions": [
+    "cfnade-12",
+    "attn-32",
+    "attn-32-t",
+    "aex-16",
+    "aex-64",
+    "aex-128"
+  ],
+  "development_reference": {
+    "rmse": 0.8600300601883686,
+    "report": "/Users/quan/workspace/netflix_upstream_repro/experiments/upstream-cf12-tree",
+    "evaluation_sha256": "dde668dc1d5043b7d624de264765b6fb4e0d04b38b3864e7023e361374444c9e",
+    "verification_sha256": "7b37545f92432d69fcf7f1b8ee44062087203fd1da1120ef4d56785c4a4692e3",
+    "manifest_sha256": "fc6ede9b4d1a9d0566b23ef17e6d4b9d6e0f363bcff7e1d9967fde7672170768"
+  },
+  "manifest_sha256": "24933a00eecd67f788ad4328c70c107cb6a1c7a36af63fafd28c09e36e17b803",
+  "source_rule": "Fixed all-six fresh native extension. Known-ProbeX user folds select budgets and continuation. Qualifying residuals/scores do not choose predictors, hyperparameters or weights; the prior frozen audit only checks whether the goal already passed.",
+  "production_gate": "Fixed equal tree/NN development average must improve the strongest completed independently verified CF12 context/matching-tree average on identical known rows."
+}

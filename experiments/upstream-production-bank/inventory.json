@@ -902,15 +902,150 @@
         "qual": "2b82b1b0a8fdf672eabe5172f330bac845ac8b002173a1be199fb11897c36247"
       }
     },
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
+    {
+      "name": "bknbrx-100",
+      "clip": true,
+      "producer": "bknbrx-100",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/bknbrx-100.json",
+      "receipt_sha256": "bc0286bff9016c78df59bed734fc9b64167dd6a30ee6aadee824805241f77b40",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/bknbrx-100.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/bknbrx-100.qual.npy"
+      },
+      "sha256": {
+        "probex": "31850506c2045e512e58d6b6823b72e2608fb2cd2612dccb3272d58cc37946b5",
+        "qual": "07c33d521eaba41a30a4194cecd8cf777e6ffefac1af2126f1d0e8927a50743c"
+      }
+    },
+    {
+      "name": "bknbrx-100_ep01",
+      "clip": true,
+      "producer": "bknbrx-100",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/bknbrx-100.json",
+      "receipt_sha256": "bc0286bff9016c78df59bed734fc9b64167dd6a30ee6aadee824805241f77b40",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/bknbrx-100_ep01.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/bknbrx-100_ep01.qual.npy"
+      },
+      "sha256": {
+        "probex": "21415bfbcc1d723b5aba2a080d44c53eb110beab28885c9ed35f2933b30e5d43",
+        "qual": "e23fe03bb1439250a258cbe7de68f7bd6f56f560bee53624edee4690d7fe5b08"
+      }
+    },
+    {
+      "name": "als8-8",
+      "clip": true,
+      "producer": "als8-8",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/als8-8.json",
+      "receipt_sha256": "a02d51b7d50ba7bf7b6db077579e5c5f264804239a50d5fe49a9b885ebad9d68",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/als8-8.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/als8-8.qual.npy"
+      },
+      "sha256": {
+        "probex": "1d2a24670e53e073a9affb9ff7fc7846e111dff4f738a8ce12c78981e9ca7ec2",
+        "qual": "f75e11b2488ff6d4c3e7ee0f8a2af4efe83b35ac30768fe885e76561548eb51d"
+      }
+    },
+    {
+      "name": "als8-8__knn3",
+      "clip": true,
+      "producer": "als8-8__knn3",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/als8-8__knn3.json",
+      "receipt_sha256": "bd7b3568deffbb36c94f9c873a68daa03c1f63b3c7a95eeb7d4bdce162d23da1",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/als8-8__knn3.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/als8-8__knn3.qual.npy"
+      },
+      "sha256": {
+        "probex": "8892ecb6aa638516c2a6f9f19195dbae091a16b4382a89c3797e18c125650784",
+        "qual": "4250f130352e5ffb1d91909daa536349d77a6dbf73151445391998c094b4b15a"
+      }
+    },
+    {
+      "name": "bknbrx-50",
+      "clip": true,
+      "producer": "bknbrx-50",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/bknbrx-50.json",
+      "receipt_sha256": "c21de926505f23fff9baee2ecde60ccfbef4852beec346334f9f062f8633c1b1",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50.qual.npy"
+      },
+      "sha256": {
+        "probex": "55824288a8d0db64d34b95a81d4d0616a011502b5767a9178125d2d3cd2b9db8",
+        "qual": "975c1afe023ef914a8a04bab150848abeea8a658739e846a2bdab948f15f1cad"
+      }
+    },
+    {
+      "name": "bknbrx-50_ep05",
+      "clip": true,
+      "producer": "bknbrx-50",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/bknbrx-50.json",
+      "receipt_sha256": "c21de926505f23fff9baee2ecde60ccfbef4852beec346334f9f062f8633c1b1",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep05.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep05.qual.npy"
+      },
+      "sha256": {
+        "probex": "15385caf162c082ceaa8966109da16a968b75b7597bb79a4d1ecc992fbac7398",
+        "qual": "cf01a9c1be691f664fe9871e93ed58906556db0e61e4518a2bc6c7f7feab989b"
+      }
+    },
+    {
+      "name": "bknbrx-50_ep09",
+      "clip": true,
+      "producer": "bknbrx-50",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/bknbrx-50.json",
+      "receipt_sha256": "c21de926505f23fff9baee2ecde60ccfbef4852beec346334f9f062f8633c1b1",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep09.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep09.qual.npy"
+      },
+      "sha256": {
+        "probex": "a0950ee3ec7993acd2ea507946cd390d03adae8fe95747f7900eafbfe93634bf",
+        "qual": "7cabd92ee955ecbfb56f19fdb5e266ae88834d8613b4d9f8189722a27933e384"
+      }
+    },
+    {
+      "name": "bknbrx-50_ep17",
+      "clip": true,
+      "producer": "bknbrx-50",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/bknbrx-50.json",
+      "receipt_sha256": "c21de926505f23fff9baee2ecde60ccfbef4852beec346334f9f062f8633c1b1",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep17.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep17.qual.npy"
+      },
+      "sha256": {
+        "probex": "60a305c54ab1739992319d60c7b8bc11d673684d4aa01037c4007fc21a323131",
+        "qual": "511c5498e6467b7692ec273b36c80d59bb3d19ae4be3a96602618ae380ce017d"
+      }
+    },
+    {
+      "name": "bknbrx-50_ep21",
+      "clip": true,
+      "producer": "bknbrx-50",
+      "kind": "native",
+      "receipt": "artifacts/upstream-repro/fresh-receipts/bknbrx-50.json",
+      "receipt_sha256": "c21de926505f23fff9baee2ecde60ccfbef4852beec346334f9f062f8633c1b1",
+      "files": {
+        "probex": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep21.probex.npy",
+        "qual": "artifacts/upstream-repro/fresh/preds_new/bknbrx-50_ep21.qual.npy"
+      },
+      "sha256": {
+        "probex": "36d0c0c843828ea34bb755f4c152738e812685ea0e7f877a1b5aec7feb6411ee",
+        "qual": "e9a06c3b00d1252c9e3e69a82d62242467cbfe49ed45408651b13f18d9adc1d3"
+      }
+    },
     null,
     null,
     null,
@@ -987,7 +1122,7 @@
     }
   ],
   "total": 85,
-  "complete": 60,
+  "complete": 69,
   "missing": [
     "tsvdx4-60__knns",
     "rbmx2-40",
@@ -995,15 +1130,6 @@
     "dnn-24__knn3",
     "dnn-24__dnn-16p50",
     "dnn-24__dnn-16p50__knn3",
-    "bknbrx-100",
-    "bknbrx-100_ep01",
-    "als8-8",
-    "als8-8__knn3",
-    "bknbrx-50",
-    "bknbrx-50_ep05",
-    "bknbrx-50_ep09",
-    "bknbrx-50_ep17",
-    "bknbrx-50_ep21",
     "dnn-24__asym-16p75__knn3",
     "dnn-24__dnn-16__knn3",
     "dnn-24__dnn-16p50__asym-16p50",
